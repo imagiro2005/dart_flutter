@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hệ thống Ôn tập Lý thuyết Cơ bản & Trắc nghiệm Cuối kỳ Lập trình Đa nền tảng (Dart & Flutter) - DUT.">
+  <meta name="theme-color" content="#ffffff" id="meta-theme-color">
+  <title>Ôn Thi Lập Trình Đa Nền Tảng - Dart & Flutter | DUT</title>
+  <link rel="icon" type="image/x-icon" href="assets/icons/book_icon.ico">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/icons/book_icon.png">
+  <link rel="manifest" href="manifest.json">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('ON_THI_DART_THEME') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-info">
+          <span class="brand-badge">DUT • ĐH BÁCH KHOA ĐÀ NẴNG</span>
+          <h1>LẬP TRÌNH ĐA NỀN TẢNG (DART & FLUTTER)</h1>
+          <p>Hệ thống Ôn tập Lý thuyết & Ngân hàng Trắc nghiệm Cuối kỳ — TS. Nguyễn Duy Nhật Viễn</p>
+        </div>
+      </div>
+
+      <!-- Segmented Tri-color Progress Bar (Correct / Wrong / Unanswered) -->
+      <div class="header-progress-wrap" title="Thanh tiến độ: Xanh (Đúng), Đỏ (Sai), Xám (Chưa làm)">
+        <div class="seg-progress-bar">
+          <div class="seg-correct" id="seg-bar-correct" style="width: 0%;"></div>
+          <div class="seg-wrong" id="seg-bar-wrong" style="width: 0%;"></div>
+        </div>
+        <span class="header-progress-text" id="global-progress-text">Tiến độ: 0/377 (0%)</span>
+        <div class="progress-legend">
+          <span class="leg-item"><span class="leg-dot dot-correct"></span>Đúng</span>
+          <span class="leg-item"><span class="leg-dot dot-wrong"></span>Sai</span>
+          <span class="leg-item"><span class="leg-dot dot-unanswered"></span>Chưa làm</span>
+        </div>
+      </div>
+
+      <!-- Theme Switcher & Navigation Tabs -->
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button class="btn-theme-toggle" id="btn-theme-toggle" aria-label="Chuyển chế độ sáng/tối" title="Chuyển đổi giao diện Sáng / Tối">
+          <svg id="theme-icon-sun" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Điều hướng chính">
+          <button class="tab-btn active" id="tab-btn-learn" data-tab="learn" role="tab" aria-selected="true" aria-controls="learn-tab">
+            <span>Học & Luyện Tập</span>
+          </button>
+          <button class="tab-btn" id="tab-btn-exam" data-tab="mock-exam" role="tab" aria-selected="false" aria-controls="mock-exam-tab">
+            <span>Phòng Thi Thử</span>
+          </button>
+          <button class="tab-btn" id="tab-btn-cheatsheet" data-tab="cheatsheet" role="tab" aria-selected="false" aria-controls="cheatsheet-tab">
+            <span>Sổ Tay Lý Thuyết</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Nav Toggle -->
+      <button class="mobile-nav-toggle" id="btn-mobile-sidebar" aria-label="Mở danh mục chuyên đề">
+        <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Chuyên đề</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div class="mobile-drawer-overlay" id="mobile-overlay"></div>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- ====================================================================
+         TAB 1: HỌC & LUYỆN TẬP TỪNG CHƯƠNG (LÝ THUYẾT TRÊN, BÀI TẬP DƯỚI)
+         ==================================================================== -->
+    <section id="learn-tab" class="tab-content active" role="tabpanel" aria-labelledby="tab-btn-learn">
+      <div class="theory-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="learn-sidebar">
+          <div class="sidebar-header">
+            <h3>Danh mục chuyên đề</h3>
+            <span style="font-size: 0.78rem; color: var(--accent-cyan); font-weight: 700;" id="sidebar-total-cat-pill">11 CHƯƠNG</span>
+          </div>
+
+          <!-- Quick Search in Sidebar -->
+          <div class="search-box-wrap">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="sidebar-search-input" class="search-input" placeholder="Tìm chuyên đề, từ khóa..." aria-label="Tìm kiếm chuyên đề">
+          </div>
+
+          <div class="topic-list" id="learn-topic-list">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="sidebar-footer-box">
+            <div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">
+              Phương pháp học nhanh
+            </div>
+            Đọc phần <b>Lý thuyết trọng tâm</b> trước, sau đó lướt xuống làm <b>các câu trắc nghiệm</b>. Có thể bấm phím <b>1-4</b> hoặc <b>A-D</b> để chọn đáp án nhanh.
+            <div style="margin-top: 10px; font-size: 0.82rem; color: var(--text-muted);">
+              Tiến độ &amp; đánh dấu tự động lưu trên máy.
+            </div>
+            <div class="storage-actions" style="margin-top: 12px;">
+              <button class="btn-storage" id="btn-export-progress" title="Xuất tiến độ ra file JSON để sao lưu">
+                <span>Xuất JSON</span>
+              </button>
+              <button class="btn-storage" id="btn-import-progress" title="Nhập tiến độ từ file JSON">
+                <span>Nhập JSON</span>
+              </button>
+              <input type="file" id="file-import-progress" accept=".json" style="display: none;">
+            </div>
+            <button id="btn-clear-all-progress" class="btn-secondary" style="width: 100%; margin-top: 8px; font-size: 0.82rem; padding: 6px 10px; color: var(--error);">
+              Đặt lại toàn bộ tiến độ
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Content Area: Lý thuyết trên, Bài tập dưới -->
+        <article class="theory-body">
+          
+          <!-- Resume Learning Banner -->
+          <div class="resume-banner" id="resume-banner">
+            <div class="resume-banner-info">
+              <span>Tiếp tục từ chỗ đang học: <b id="resume-title">Chương 1</b> (<span id="resume-q-label">Câu 1</span>)</span>
+            </div>
+            <button class="btn-resume" id="btn-resume-action">Tiếp tục ngay →</button>
+          </div>
+          
+          <!-- Top Bar -->
+          <div class="learn-header-bar">
+            <div>
+              <span class="q-topic-tag" id="current-cat-badge">Chương 1</span>
+              <h2 id="theory-title">Tiêu đề chuyên đề</h2>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button id="btn-jump-to-quiz" class="btn-primary" style="padding: 9px 18px; font-size: 0.9rem;">
+                <span>Xuống phần bài tập (<span id="jump-q-count">30</span> câu)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PHẦN 1: LÝ THUYẾT TRỌNG TÂM (Ở TRÊN) -->
+          <div id="theory-section">
+            <div class="objectives-box">
+              <h4>
+                <span>Mục tiêu cần đạt &amp; Lý thuyết trọng tâm của chuyên đề</span>
+              </h4>
+              <ul id="theory-objectives">
+                <!-- Rendered by JS -->
+              </ul>
+            </div>
+            <div id="theory-content-body" class="theory-text">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- ĐƯỜNG PHÂN CÁCH NỔI BẬT -->
+          <div class="section-divider" id="practice-anchor">
+            <div class="divider-line"></div>
+            <div class="divider-badge">
+              <span>BÀI TẬP TRẮC NGHIỆM ÁP DỤNG (<span id="topic-quiz-count">30</span> CÂU)</span>
+            </div>
+            <div class="divider-line"></div>
+          </div>
+
+          <!-- PHẦN 2: BÀI TẬP TRẮC NGHIỆM (NGAY PHÍA DƯỚI) -->
+          <div id="practice-section">
+            <!-- Practice Toolbar (Stats + Filter + Mini Palette) -->
+            <div class="practice-toolbar">
+              <div class="practice-toolbar-top">
+                <div class="inline-stats">
+                  <span class="stat-chip total" id="topic-total-badge">Tổng: 30 câu</span>
+                  <span class="stat-chip correct" id="topic-correct-badge">Đúng: 0</span>
+                  <span class="stat-chip incorrect" id="topic-wrong-badge">Sai: 0</span>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                  <button id="btn-reset-topic-quiz" class="btn-secondary" style="font-size: 0.84rem; padding: 6px 14px;">
+                    <span>Làm lại chuyên đề này</span>
+                  </button>
+                  <button id="btn-jump-to-top" class="btn-secondary" style="font-size: 0.84rem; padding: 6px 14px;">
+                    <span>Lên lại lý thuyết</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Filter Bar (All, Theory, Syntax, Multi, Unanswered, Wrong, Correct, Bookmarked, Spaced Repetition) -->
+              <div class="filter-bar" id="practice-filter-bar">
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">Tất cả (<span id="count-all">30</span>)</button>
+                <button class="filter-btn" data-filter="theory" aria-pressed="false">Lý thuyết nền tảng (<span id="count-theory">0</span>)</button>
+                <button class="filter-btn" data-filter="syntax" aria-pressed="false">Syntax Dart (<span id="count-syntax">0</span>)</button>
+                <button class="filter-btn" data-filter="multi" aria-pressed="false">Nhiều đáp án (<span id="count-multi">0</span>)</button>
+                <button class="filter-btn" data-filter="unanswered" aria-pressed="false">Chưa làm (<span id="count-unanswered">30</span>)</button>
+                <button class="filter-btn" data-filter="wrong" aria-pressed="false">Làm sai (<span id="count-wrong">0</span>)</button>
+                <button class="filter-btn" data-filter="correct" aria-pressed="false">Làm đúng (<span id="count-correct">0</span>)</button>
+                <button class="filter-btn" data-filter="bookmarked" aria-pressed="false">Đã đánh dấu (<span id="count-bookmarked">0</span>)</button>
+                <button class="filter-btn" data-filter="spaced" aria-pressed="false" title="Câu sai cần ôn lại">Cần ôn lại (<span id="count-spaced">0</span>)</button>
+              </div>
+
+              <!-- Interactive Mini Palette for instant jumping -->
+              <div class="mini-palette-wrap">
+                <div class="mini-palette-title">
+                  <span>Bảng chuyển câu nhanh (1 - 30):</span>
+                  <span style="color: var(--text-muted); font-size: 0.82rem;">Phím tắt: <b>1-4</b> (hoặc A-D) để chọn • Mũi tên <b>← / →</b> để qua câu</span>
+                </div>
+                <div class="mini-palette" id="practice-mini-palette">
+                  <!-- Rendered by JS: 1 to 30 buttons -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Danh sách câu hỏi của chuyên đề này -->
+            <div id="topic-questions-container">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: THI THỬ CUỐI KỲ (MOCK EXAM SIMULATOR)
+         ==================================================================== -->
+    <section id="mock-exam-tab" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-exam">
+      <!-- Setup Screen -->
+      <div id="exam-setup" class="exam-setup-card">
+        <h2>Phòng Luyện Thi Thử Cuối Kỳ</h2>
+        <p>Mô phỏng sát đề thi cuối kỳ của <b>TS. Nguyễn Duy Nhật Viễn (DUT)</b>: <b>40 câu / 30 phút</b>, tập trung tỷ trọng lớn (~65% câu) vào <b>Lý thuyết cơ bản các chủ đề Flutter, Isolate &amp; Kiến trúc (dạng chọn nhiều đáp án)</b>, kết hợp ôn chắc <b>Lý thuyết &amp; Syntax Dart cơ bản</b> (~35% câu).</p>
+
+        <!-- Multi-select Notice Box -->
+        <div class="exam-notice-box">
+          <div style="font-weight: 700; color: var(--primary); margin-bottom: 4px;">
+            Cấu trúc đề thi chuẩn cuối kỳ
+          </div>
+          <div>
+            • <b>Phân bổ trọng tâm:</b> Phần lớn câu hỏi tập trung vào <b>Lý thuyết cơ bản Flutter, Isolate, Bố cục, Lifecycle, Provider, MVVM</b> (nhiều câu <b>Multi-select</b>) + kết hợp câu hỏi <b>Dart &amp; Syntax cơ bản</b>.<br>
+            • <b>Thời gian &amp; Hình thức:</b> <b>40 câu hỏi / 30 phút</b> (45 giây/câu) — <b>Multi-select checkbox</b>.
+          </div>
+        </div>
+
+        <div class="exam-form">
+          <div class="form-group">
+            <label for="exam-q-preset">Chọn cấu trúc đề thi:</label>
+            <select id="exam-q-preset" class="select-custom" style="width: 100%;">
+              <option value="40_30_final" selected>Đề thi chuẩn cuối kỳ: 40 câu (30 phút — Trọng tâm Flutter/Isolate Multi-select + Dart cơ bản)</option>
+              <option value="40_30_flutter">Đề chuyên sâu Flutter, Isolate &amp; State (40 câu - 30 phút — 100% Lý thuyết)</option>
+              <option value="30_20_multi">Đề luyện phản xạ Multi-Select chọn nhiều đáp án (30 câu - 20 phút)</option>
+              <option value="40_30_dart_all">Đề ôn Dart cơ bản: Lý thuyết + Syntax (40 câu - 30 phút)</option>
+              <option value="all_flutter_theory">Toàn bộ lý thuyết Flutter, Isolate &amp; Async (Không giới hạn giờ)</option>
+              <option value="377_0">Toàn bộ ngân hàng 377 câu (Không giới hạn giờ)</option>
+              <option value="custom_cat">Thi theo một chuyên đề cụ thể...</option>
+            </select>
+          </div>
+
+          <!-- Specific Category Selector -->
+          <div class="form-group" id="group-custom-cat" style="display: none;">
+            <label for="exam-select-cat">Chọn chuyên đề muốn thi:</label>
+            <select id="exam-select-cat" class="select-custom" style="width: 100%;">
+              <!-- Rendered by JS -->
+            </select>
+          </div>
+
+          <!-- Mode Selector (Thi thật vs Luyện thi) -->
+          <div class="form-group">
+            <label>Chế độ thi:</label>
+            <div class="mode-selector" role="radiogroup" aria-label="Lựa chọn chế độ thi">
+              <button type="button" class="mode-card active" data-mode="strict" role="radio" aria-checked="true" tabindex="0">
+                <div class="mode-card-header">
+                  <span>Chế độ Thi Thật (Multi-select)</span>
+                </div>
+                <p>Form thi thật: chọn một hoặc nhiều đáp án (checkbox). Nộp bài mới hiển thị kết quả &amp; lời giải. Có đánh dấu câu khó để xem lại.</p>
+              </button>
+              <button type="button" class="mode-card" data-mode="instant" role="radio" aria-checked="false" tabindex="0">
+                <div class="mode-card-header">
+                  <span>Chế độ Luyện Thi</span>
+                </div>
+                <p>Hiện kết quả Đúng/Sai và giải thích chi tiết ngay khi chọn phương án để ôn bài nhanh.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-start-exam" class="btn-primary" style="padding: 12px 30px; font-size: 1rem;">
+          <span>Bắt đầu làm bài thi</span>
+        </button>
+      </div>
+
+      <!-- Active Exam Screen -->
+      <div id="exam-running" class="exam-running">
+        <div class="exam-timer-bar">
+          <div class="timer-box" id="exam-timer-box">
+            <span>Thời gian còn lại: <span id="exam-timer-display">35:00</span></span>
+          </div>
+          <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+            <span id="exam-answered-count" style="font-size: 0.92rem; color: var(--text-muted); font-weight: 700;">Đã làm: 0/50</span>
+            <span id="exam-flagged-count" style="font-size: 0.88rem; color: var(--flag-color); font-weight: 700; display: none;">0 câu cần xem lại</span>
+            <button id="btn-submit-exam" class="btn-primary" style="padding: 8px 20px; font-size: 0.92rem;">
+              <span>Nộp bài &amp; Chấm điểm</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Navigation Palette -->
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 14px 20px; margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted);">
+            <span>Bảng danh sách câu hỏi:</span>
+            <span style="font-size: 0.82rem;">Ô xanh dương: Đã chọn | Chấm góc phải: Cần xem lại</span>
+          </div>
+          <div class="palette-grid" id="exam-palette">
+            <!-- Palette buttons rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Exam Questions List -->
+        <div id="exam-questions-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Exam Result Screen -->
+      <div id="exam-result" class="result-card">
+        <h2>Kết Quả Bài Thi Cuối Kỳ</h2>
+        <div class="score-circle">
+          <div class="score-val" id="result-score-val">8.5</div>
+          <div class="score-total">Thang điểm 10</div>
+        </div>
+        <p id="result-message" style="font-size: 1.08rem; color: var(--primary); font-weight: 700;"></p>
+
+        <div class="result-stats-row">
+          <div class="r-box">
+            <div class="num" style="color: var(--success);" id="res-correct-count">42</div>
+            <div class="label">Câu đúng</div>
+          </div>
+          <div class="r-box">
+            <div class="num" style="color: var(--error);" id="res-wrong-count">8</div>
+            <div class="label">Câu sai</div>
+          </div>
+          <div class="r-box">
+            <div class="num" style="color: var(--primary);" id="res-total-count">50</div>
+            <div class="label">Tổng số câu</div>
+          </div>
+        </div>
+
+        <!-- Thống Kê Điểm Số Theo Chuyên Đề (Breakdown by Category) -->
+        <div class="cat-breakdown-section" id="exam-cat-breakdown">
+          <h3>
+            <span>Phân tích điểm số theo từng chuyên đề (Điểm mạnh &amp; Điểm yếu)</span>
+          </h3>
+          <div class="cat-breakdown-grid" id="cat-breakdown-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+          <button id="btn-review-exam" class="btn-secondary">
+            <span>Xem lại chi tiết &amp; Lời giải</span>
+          </button>
+          <button id="btn-retry-wrongs" class="btn-secondary" style="color: var(--error);">
+            <span>Làm lại các câu sai</span>
+          </button>
+          <button id="btn-restart-exam" class="btn-primary">
+            <span>Thi đề mới</span>
+          </button>
+        </div>
+
+        <!-- Exam History & Progress Trendline -->
+        <div class="exam-history-wrap" id="exam-history-section">
+          <h4>
+            <span>Lịch sử các lần thi thử &amp; Xu hướng tiến bộ</span>
+          </h4>
+          <div id="exam-history-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Review Container -->
+        <div id="exam-review-container" style="display: none; text-align: left; margin-top: 28px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <h3 style="color: var(--text-main); font-size: 1.2rem;">Chi tiết bài thi &amp; Phân tích đáp án</h3>
+            <div class="filter-bar" id="review-filter-bar">
+              <button class="filter-btn active" data-review-filter="all">Tất cả</button>
+              <button class="filter-btn" data-review-filter="wrong">Chỉ xem câu sai</button>
+              <button class="filter-btn" data-review-filter="correct">Chỉ xem câu đúng</button>
+            </div>
+          </div>
+          <div id="exam-review-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: SỔ TAY LÝ THUYẾT TRỌNG TÂM (CHEATSHEET)
+         ==================================================================== -->
+    <section id="cheatsheet-tab" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-cheatsheet">
+      <div class="cheatsheet-toolbar">
+        <div>
+          <h2 style="color: var(--text-main); font-size: 1.55rem; font-weight: 700;">Sổ Tay Tóm Tắt Lý Thuyết Trọng Tâm</h2>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">Tổng hợp ngắn gọn các khái niệm nền tảng và bảng đối chiếu quan trọng giúp ôn tập nhanh trước giờ thi.</p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button id="btn-print-cheatsheet" class="btn-secondary" title="In hoặc Xuất Sổ tay ra PDF">
+            <span>In / Xuất PDF Sổ Tay</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Search in Cheatsheet -->
+      <div class="search-box-wrap" style="max-width: 500px;">
+        <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="cheatsheet-search-input" class="search-input" placeholder="Tìm kiếm nhanh bẫy cú pháp (VD: const, late, extends...)" aria-label="Tìm kiếm sổ tay">
+      </div>
+
+      <div class="cheatsheet-grid" id="cheatsheet-cards-container">
+        <!-- Card 1 -->
+        <div class="cheatsheet-card" data-keywords="final const late dynamic var bien">
+          <div class="cheatsheet-card-header">
+            <h3>Phân biệt final vs const vs late vs dynamic</h3>
+            <button class="btn-cs-link" data-jump-cat="c1">Luyện tập Chương 1 →</button>
+          </div>
+          <table class="table-data">
+            <tr><th>Từ khóa</th><th>Thời điểm gán</th><th>Vùng nhớ</th></tr>
+            <tr><td><b>final</b></td><td>Runtime / 1 lần duy nhất</td><td>Tạo object mới mỗi lần gọi</td></tr>
+            <tr><td><b>const</b></td><td>Compile-time (bắt buộc)</td><td>Canonicalized (dùng chung 1 ô nhớ duy nhất)</td></tr>
+            <tr><td><b>late</b></td><td>Lazy Runtime (trì hoãn)</td><td>Non-nullable, ném lỗi nếu gọi trước khi gán</td></tr>
+            <tr><td><b>dynamic</b></td><td>Mọi lúc, mọi kiểu</td><td>Tắt kiểm tra kiểu, rủi ro crash runtime</td></tr>
+          </table>
+          <p style="font-size: 0.9rem; color: var(--warning); margin-top: 8px;"><i>Lưu ý quan trọng: <code>final List l = [1, 2]; l.add(3);</code> là HỢP LỆ. Nhưng <code>const List c = [1, 2]; c.add(3);</code> sẽ ném UnsupportedError!</i></p>
+          <div class="code-wrap" style="position: relative; margin-top: 10px;">
+            <button class="btn-copy-code" aria-label="Sao chép code mẫu">Sao chép</button>
+            <pre class="code-block"><code>final list1 = [1, 2];
+list1.add(3); // Hợp lệ: biến final trỏ tới List có thể thay đổi nội dung
+
+const list2 = [1, 2];
+// list2.add(3); // CRASH: Unsupported operation: Cannot add to an unmodifiable list (UnsupportedError)</code></pre>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="cheatsheet-card" data-keywords="null safety bang operator coalescing">
+          <div class="cheatsheet-card-header">
+            <h3>Bộ 5 Toán Tử Sound Null Safety</h3>
+            <button class="btn-cs-link" data-jump-cat="c5">Luyện tập Chương 5 →</button>
+          </div>
+          <table class="table-data">
+            <tr><th>Toán tử</th><th>Ý nghĩa</th><th>Hành vi</th></tr>
+            <tr><td><code>Type?</code></td><td>Nullable type</td><td>Cho phép nhận giá trị null</td></tr>
+            <tr><td><code>?.</code></td><td>Null-aware access</td><td>Nếu null trả về null ngay, không ném lỗi</td></tr>
+            <tr><td><code>??</code></td><td>Null coalescing</td><td>Fallback giá trị mặc định nếu vế trái null</td></tr>
+            <tr><td><code>??=</code></td><td>Assign if null</td><td>Chỉ gán nếu biến đang mang giá trị null</td></tr>
+            <tr><td><code>!</code></td><td>Bang operator</td><td>Ép non-null, crash app nếu thực sự null!</td></tr>
+          </table>
+          <p style="font-size: 0.9rem; color: var(--warning); margin-top: 8px;"><i>Lưu ý quan trọng: Chuỗi rỗng <code>""</code> KHÔNG PHẢI là null. <code>"" ?? "Default"</code> vẫn cho ra <code>""</code>!</i></p>
+          <div class="code-wrap" style="position: relative; margin-top: 10px;">
+            <button class="btn-copy-code" aria-label="Sao chép code mẫu">Sao chép</button>
+            <pre class="code-block"><code>String? name;
+print(name?.length ?? 0); // An toàn: in ra 0 (Null-aware & Coalescing)
+name ??= "Sinh viên DUT";  // Gán giá trị mặc định nếu null (name được type-promoted thành non-null String)
+
+String? other = fetchName(); // Biến nullable từ hàm trả về
+int len = other!.length;     // Bang operator: ép kiểu non-null (ném lỗi nếu other thực sự là null!)</code></pre>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="cheatsheet-card" data-keywords="constructor generative named factory initializer list redirecting const oop">
+          <div class="cheatsheet-card-header">
+            <h3>Các Biến Thể Constructor Trong Dart</h3>
+            <button class="btn-cs-link" data-jump-cat="c7">Luyện tập Chương 7 →</button>
+          </div>
+          <table class="table-data">
+            <tr><th>Constructor</th><th>Cú pháp mẫu</th><th>Đặc điểm cốt lõi</th></tr>
+            <tr><td><b>Generative</b></td><td><code>Point(this.x, this.y);</code></td><td>Luôn tạo instance mới</td></tr>
+            <tr><td><b>Named</b></td><td><code>Point.origin() : x = 0;</code></td><td>Khởi tạo có tên phân biệt mục đích</td></tr>
+            <tr><td><b>Initializer List</b></td><td><code>Point(x) : _x = x;</code></td><td>Chạy TRƯỚC thân hàm constructor</td></tr>
+            <tr><td><b>Redirecting</b></td><td><code>Point.x(x) : this(x, 0);</code></td><td>Ủy quyền sang constructor khác</td></tr>
+            <tr><td><b>Factory</b></td><td><code>factory Point.json(...)</code></td><td>Có thể return instance cũ từ Cache/Lớp con</td></tr>
+            <tr><td><b>Constant</b></td><td><code>const Point(this.x);</code></td><td>Mọi fields phải là final</td></tr>
+          </table>
+          <div class="code-wrap" style="position: relative; margin-top: 10px;">
+            <button class="btn-copy-code" aria-label="Sao chép code mẫu">Sao chép</button>
+            <pre class="code-block"><code>class Singleton {
+  static final Singleton _cache = Singleton._internal();
+  factory Singleton() => _cache; // Factory có thể trả về cache
+  Singleton._internal();         // Named constructor riêng tư
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="cheatsheet-card" data-keywords="extends implements with mixin interface oop da hinh">
+          <div class="cheatsheet-card-header">
+            <h3>Kế Thừa (extends) vs Interface (implements) vs Mixin (with)</h3>
+            <button class="btn-cs-link" data-jump-cat="c7">Luyện tập Chương 7 →</button>
+          </div>
+          <table class="table-data">
+            <tr><th>Cú pháp</th><th>Số lượng</th><th>Quy tắc code</th></tr>
+            <tr><td><code>extends A</code></td><td>Chỉ 1 lớp cha</td><td>Tái sử dụng mã nguồn có sẵn của cha</td></tr>
+            <tr><td><code>implements B, C</code></td><td>Nhiều interface</td><td>BẮT BUỘC @override lại 100% thuộc tính & hàm</td></tr>
+            <tr><td><code>with M1, M2</code></td><td>Nhiều Mixins</td><td>Nhúng tính năng dùng chung, không theo phả hệ</td></tr>
+          </table>
+          <p style="font-size: 0.9rem; color: var(--success); margin-top: 8px;"><i>Ghi chú: Dart cho phép kết hợp <code>class C extends A with M implements B</code>.</i></p>
+          <div class="code-wrap" style="position: relative; margin-top: 10px;">
+            <button class="btn-copy-code" aria-label="Sao chép code mẫu">Sao chép</button>
+            <pre class="code-block"><code>mixin Logger { void log(String s) => print("[LOG] $s"); }
+abstract class Animal { void speak(); }
+class Dog extends Animal with Logger implements Comparable<Dog> {
+  @override void speak() => log("Gâu gâu");
+  @override int compareTo(Dog o) => 0;
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Card 5 (SỬA LỖI \to THÀNH →) -->
+        <div class="cheatsheet-card" data-keywords="event loop async microtask queue future timer stream">
+          <div class="cheatsheet-card-header">
+            <h3>Event Loop: Thứ Tự Thực Thi Bất Đồng Bộ</h3>
+            <button class="btn-cs-link" data-jump-cat="c8">Luyện tập Chương 8 →</button>
+          </div>
+          <div style="background: var(--bg-elevated); padding: 12px 14px; border-radius: var(--radius-md); font-family: var(--font-code); font-size: 0.9rem; color: var(--primary); margin-bottom: 8px; border: 1px solid var(--border-color);">
+            1. Mã Đồng bộ (Sync) chạy đầu tiên<br>
+            2. Microtask Queue chạy tiếp theo (dọn sạch 100%)<br>
+            3. Event Queue (Future, Timer, I/O) chạy cuối cùng
+          </div>
+          <p style="font-size: 0.9rem; color: var(--warning);"><i>Lưu ý: Thứ tự in của <code>print('1'); scheduleMicrotask(...'2'); Future(...'3'); print('4');</code> là <b>1 → 4 → 2 → 3</b>.</i></p>
+          <div class="code-wrap" style="position: relative; margin-top: 10px;">
+            <button class="btn-copy-code" aria-label="Sao chép code mẫu">Sao chép</button>
+            <pre class="code-block"><code>import 'dart:async'; // Bắt buộc import để dùng scheduleMicrotask
+
+print('1'); // 1. Sync
+scheduleMicrotask(() => print('2')); // 2. Microtask Queue
+Future(() => print('3')); // 3. Event Queue
+print('4'); // 4. Sync
+// Console output: 1 → 4 → 2 → 3</code></pre>
+          </div>
+        </div>
+
+        <!-- Card 6 (SỬA LỖI $O(1)$ THÀNH <code>O(1)</code>) -->
+        <div class="cheatsheet-card" data-keywords="flutter widget state setstate inheritedwidget provider watch read lifecycle">
+          <div class="cheatsheet-card-header">
+            <h3>Bẫy Vòng Đời Widget &amp; Quản Lý Trạng Thái Flutter</h3>
+            <button class="btn-cs-link" data-jump-cat="c11">Luyện tập Chương 11 →</button>
+          </div>
+          <table class="table-data">
+            <tr><th>Vấn đề</th><th>Quy tắc chuẩn</th><th>Giải thích lý do</th></tr>
+            <tr><td><b>context.watch()</b></td><td>Chỉ dùng trong <code>build()</code></td><td>CẤM dùng trong <code>initState()</code> hoặc <code>onPressed()</code></td></tr>
+            <tr><td><b>context.read()</b></td><td>Dùng trong các hàm callback</td><td>Chỉ đọc để gọi hàm, không đăng ký rebuild</td></tr>
+            <tr><td><b>InheritedWidget</b></td><td>Tra cứu <code>O(1)</code></td><td>Nhờ bảng băm <code>_inheritedElements</code> ở Element</td></tr>
+            <tr><td><b>didUpdateWidget</b></td><td>Gọi khi widget cha rebuild</td><td>Giữ nguyên State nhưng đổi thuộc tính cấu hình</td></tr>
+          </table>
+          <div class="code-wrap" style="position: relative; margin-top: 10px;">
+            <button class="btn-copy-code" aria-label="Sao chép code mẫu">Sao chép</button>
+            <pre class="code-block"><code>@override
+Widget build(BuildContext context) {
+  // ĐÚNG: watch() dùng trong build() để rebuild khi state đổi
+  final count = context.watch<CounterModel>().count;
+  return ElevatedButton(
+    // ĐÚNG: read() dùng trong callback để gọi action
+    onPressed: () => context.read<CounterModel>().increment(),
+    child: Text("Đếm: $count"),
+  );
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Card 7: Bố Cục Flutter & RenderFlex Overflow -->
+        <div class="cheatsheet-card" data-keywords="renderflex overflow expanded flexible listview builder singlechildscrollview layout column row stack">
+          <div class="cheatsheet-card-header">
+            <h3>Bố Cục Flutter &amp; Bẫy RenderFlex Overflow</h3>
+            <button class="btn-cs-link" data-jump-cat="c10">Luyện tập Chương 10 →</button>
+          </div>
+          <table class="table-data">
+            <tr><th>Hiện tượng / Widget</th><th>Bẫy nguy hiểm</th><th>Giải pháp chuẩn mực</th></tr>
+            <tr><td><b>RenderFlex Overflowed</b></td><td>Dải sọc vàng đen khi nội dung vượt màn hình</td><td>Bọc widget con bằng <code>Expanded</code> hoặc bọc khung bằng <code>SingleChildScrollView</code></td></tr>
+            <tr><td><b>ListView thường</b></td><td><code>ListView(children: [...])</code> dựng hết widget gây tràn RAM</td><td>Bắt buộc dùng <code>ListView.builder</code> (Lazy Rendering O(1))</td></tr>
+            <tr><td><b>Row / Column lồng nhau</b></td><td>Lỗi Unbounded height / width</td><td>Bọc Row/Column con bằng <code>Expanded</code> hoặc <code>Flexible</code></td></tr>
+            <tr><td><b>InkWell không có sóng</b></td><td>Bấm không thấy hiệu ứng gợn sóng</td><td>Bắt buộc phải có tổ tiên <code>Material</code> và không bị <code>Container(color)</code> đè</td></tr>
+          </table>
+          <div class="code-wrap" style="position: relative; margin-top: 10px;">
+            <button class="btn-copy-code" aria-label="Sao chép code mẫu">Sao chép</button>
+            <pre class="code-block"><code>// XỬ LÝ LỖI SỌC VÀNG ĐEN KHI NHẬP LIỆU HOẶC DÙNG ROW
+Scaffold(
+  body: SingleChildScrollView( // Cho phép cuộn khi bàn phím ảo đẩy lên
+    child: Column(
+      children: [
+        Row(
+          children: [
+            Icon(Icons.star),
+            // Dùng Expanded trong Row để chuỗi dài tự xuống dòng, không overflow
+            Expanded(child: Text("Tiêu đề rất dài không bao giờ bị vỡ giao diện...")),
+          ],
+        ),
+      ],
+    ),
+  ),
+);</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Floating Bottom Bar for Quick Navigation -->
+  <div class="mobile-bottom-bar" id="mobile-bottom-bar">
+    <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-sub);">
+      Câu hiện tại: <span id="mobile-cur-q">1</span>/<span id="mobile-total-q">30</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn-secondary" id="btn-mobile-prev" style="padding: 4px 10px; font-size: 0.82rem;" aria-label="Câu trước">← Câu trước</button>
+      <button class="btn-primary" id="btn-mobile-next" style="padding: 4px 10px; font-size: 0.82rem;" aria-label="Câu kế">Câu kế →</button>
+    </div>
+  </div>
+
+  <!-- Load Data and App Scripts -->
+  <script defer src="src/data/data.js"></script>
+  <script defer src="src/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Ôn Thi Lập Trình Đa Nền Tảng - Dart & Flutter",
+  "short_name": "Ôn Thi Dart",
+  "description": "Ứng dụng ôn tập lý thuyết, thực hành ngân hàng 270 câu hỏi và thi thử trắc nghiệm Dart & Flutter - DUT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f9fb",
+  "theme_color": "#1e40af",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icons/book_icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
