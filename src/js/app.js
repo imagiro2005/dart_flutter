@@ -17,7 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const THEME_STORAGE_KEY = "ON_THI_DART_THEME";
 
   let currentCatId = "c1";
-  let topicStats = {}; // { catId: { correct: 0, wrong: 0, answers: { qId: optionIndex } } }
+  let topicStats = {}; // { catId: { correct: 0, wrong: 0, answers: { qId: number | number[] } } }
+  let pendingPracticeAnswers = {}; // { [qId]: number[] } - unchecked selections in Tab 1
   let bookmarkedQuestions = {}; // { [qId]: true }
   let wrongTimestamps = {}; // { [qId]: timestamp }
   let practiceFilter = "all"; // 'all' | 'theory' | 'unanswered' | 'wrong' | 'correct' | 'bookmarked' | 'spaced'
@@ -27,12 +28,31 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeExamQuestions = [];
   let examAnswers = {};     // { index: [optionIndex] }
   let examFlagged = {};     // { index: true/false }
+  let examInstantChecked = {}; // { index: true } - checked questions in instant mode
   let examTimerInterval = null;
   let examRemainingSeconds = 0;
   let examMode = "strict";   // 'strict' (thi thật) | 'instant' (luyện thi)
   let lastExamResults = null;
   let isExamActive = false;
   let currentPresetTitle = "Đề Chuẩn Lý Thuyết Cơ Bản 40 câu";
+
+  // Unified Answer Helpers (Single & Multi-select Exact Matching)
+  function getCorrectList(q) {
+    const raw = Array.isArray(q.answer) ? q.answer : (Array.isArray(q.answers) ? q.answers : [q.answer]);
+    return raw.filter(v => v !== undefined && v !== null).map(Number).sort((a, b) => a - b);
+  }
+
+  function normalizeAnswerList(ans) {
+    if (ans === undefined || ans === null) return [];
+    const list = Array.isArray(ans) ? ans : [ans];
+    return [...new Set(list.filter(v => v !== undefined && v !== null).map(Number))].sort((a, b) => a - b);
+  }
+
+  function isAnswerExact(userAns, q) {
+    const correctList = getCorrectList(q);
+    const userList = normalizeAnswerList(userAns);
+    return userList.length === correctList.length && userList.every((val, i) => val === correctList[i]);
+  }
 
   // Active question index for Keyboard Navigation & Mobile Bar
   let currentFocusedQIndex = 0;
@@ -425,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
         answeredKeys.forEach(qId => {
           const q = APP_DATA.questions.find(item => (item.id || item.qId) === qId);
           if (q) {
-            if (stats.answers[qId] === q.answer) {
+            if (isAnswerExact(stats.answers[qId], q)) {
               totalCorrect++;
             } else {
               totalWrong++;
@@ -457,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let catCorrect = 0;
       Object.keys(curStats.answers || {}).forEach(qId => {
         const q = catQuestions.find(item => (item.id || item.qId) === qId);
-        if (q && curStats.answers[qId] === q.answer) catCorrect++;
+        if (q && isAnswerExact(curStats.answers[qId], q)) catCorrect++;
       });
 
       const pctComplete = catQuestions.length > 0 ? Math.round((answeredCount / catQuestions.length) * 100) : 0;
@@ -586,8 +606,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pBtn.id = `mini-p-btn-${qId}`;
 
       if (isAnswered) {
-        const isHit = Array.isArray(savedAnswer) ? savedAnswer.some(a => correctList.includes(a)) : correctList.includes(savedAnswer);
-        if (isHit) {
+        if (isAnswerExact(savedAnswer, q)) {
           pBtn.classList.add("correct");
         } else {
           pBtn.classList.add("wrong");
@@ -637,9 +656,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const savedAnswer = curStats.answers ? curStats.answers[qId] : undefined;
       const isAnswered = (savedAnswer !== undefined);
       const isBookmarked = !!bookmarkedQuestions[qId];
-      const correctList = Array.isArray(q.answer) ? q.answer : (Array.isArray(q.answers) ? q.answers : [q.answer]);
+      const correctList = getCorrectList(q);
       const isMulti = correctList.length > 1;
-      const isAnswerCorrect = isAnswered && (Array.isArray(savedAnswer) ? savedAnswer.some(a => correctList.includes(a)) : correctList.includes(savedAnswer));
+      const isAnswerCorrect = isAnswered && isAnswerExact(savedAnswer, q);
+      const pendingList = !isAnswered ? normalizeAnswerList(pendingPracticeAnswers[qId]) : [];
+      const activeSelectedList = isAnswered ? normalizeAnswerList(savedAnswer) : pendingList;
 
       if (q.theory) theoryCount++;
       if (q.syntax) syntaxCount++;
@@ -699,11 +720,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
+      const defaultHint = isMulti
+        ? (pendingList.length > 0 ? `Đã chọn ${pendingList.length} đáp án` : `Chọn ${correctList.length} đáp án rồi bấm kiểm tra`)
+        : (pendingList.length > 0 ? `Đã chọn đáp án ${prefixes[pendingList[0]]}` : "Chọn một đáp án rồi bấm kiểm tra");
+
       card.innerHTML = `
         <div class="q-badge-row">
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span class="q-topic-tag">Câu ${idx + 1} / ${topicQuestions.length}</span>
-            ${isMulti ? `<span class="q-topic-tag q-multiselect-badge">Nhiều đáp án đúng (${correctList.map(i => prefixes[i]).join(", ")})</span>` : ""}
+            ${isMulti ? `<span class="q-topic-tag q-multiselect-badge">Chọn nhiều đáp án (${correctList.length} đáp án đúng)</span>` : ""}
             ${q.syntax ? `<span class="q-topic-tag q-tag-subtle">Syntax Dart cơ bản</span>` : `<span class="q-topic-tag q-tag-subtle">Lý thuyết nền tảng</span>`}
             <button class="btn-bookmark-card ${isBookmarked ? "bookmarked" : ""}" id="btn-bm-${qId}" title="Đánh dấu để ôn lại sau" aria-label="Đánh dấu câu hỏi này">
               ${isBookmarked ? "Đã lưu" : "Lưu lại"}
@@ -716,6 +741,14 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="q-title">${formattedTitle}</div>
         <div class="options-container" id="topic-opts-${qId}"></div>
+        ${!isAnswered ? `
+          <div class="q-check-row" id="topic-check-row-${qId}">
+            <span class="q-check-hint" id="topic-check-hint-${qId}">${defaultHint}</span>
+            <button type="button" class="btn-primary btn-check-answer" id="btn-check-${qId}" ${pendingList.length === 0 ? "disabled" : ""}>
+              Kiểm tra đáp án
+            </button>
+          </div>
+        ` : ""}
         <div class="explain-box" id="topic-explain-${qId}" style="display: ${isAnswered ? "block" : "none"};">
           <div class="explain-title">
             Giải thích chi tiết:
@@ -731,10 +764,10 @@ document.addEventListener("DOMContentLoaded", () => {
           e.stopPropagation();
           if (bookmarkedQuestions[qId]) {
             delete bookmarkedQuestions[qId];
-            showToast("Đã hủy đánh dấu câu hỏi", "⭐");
+            showToast("Đã hủy đánh dấu câu hỏi");
           } else {
             bookmarkedQuestions[qId] = true;
-            showToast("Đã đánh dấu câu hỏi vào danh sách ôn lại sau!", "⭐");
+            showToast("Đã đánh dấu câu hỏi vào danh sách ôn lại sau!");
           }
           saveProgressToStorage();
           renderTopicQuestions(catId);
@@ -742,42 +775,118 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const optsContainer = card.querySelector(`#topic-opts-${qId}`);
+      const checkBtn = card.querySelector(`#btn-check-${qId}`);
+      const checkHint = card.querySelector(`#topic-check-hint-${qId}`);
 
       q.options.forEach((optText, optIdx) => {
         const optBtn = document.createElement("button");
-        optBtn.className = "option-btn";
+        optBtn.type = "button";
+        optBtn.className = `option-btn ${isMulti ? "multi-opt" : "single-opt"}`;
         optBtn.setAttribute("data-opt-index", optIdx);
+        optBtn.setAttribute("role", isMulti ? "checkbox" : "radio");
 
-        const isSelected = isAnswered && (Array.isArray(savedAnswer) ? savedAnswer.includes(optIdx) : savedAnswer === optIdx);
-        const isRightOpt = isAnswered && correctList.includes(optIdx);
+        const isSelected = activeSelectedList.includes(optIdx);
+        const isRightOpt = correctList.includes(optIdx);
 
+        optBtn.setAttribute("aria-checked", isSelected ? "true" : "false");
+        if (isSelected) optBtn.classList.add("selected");
+
+        let tagHtml = "";
         if (isAnswered) {
           if (isRightOpt) optBtn.classList.add("correct");
           if (isSelected && !isRightOpt) optBtn.classList.add("wrong");
+          if (isMulti) {
+            if (isSelected && isRightOpt) {
+              tagHtml = `<span class="chk-tag correct">Bạn chọn đúng</span>`;
+            } else if (isSelected && !isRightOpt) {
+              tagHtml = `<span class="chk-tag wrong">Bạn chọn sai</span>`;
+            } else if (!isSelected && isRightOpt) {
+              tagHtml = `<span class="chk-tag missed">Đáp án đúng (bỏ sót)</span>`;
+            }
+          }
           optBtn.disabled = true;
         }
 
         const formattedOpt = formatQuestionTitle(optText);
+        const indicatorHtml = isMulti
+          ? `<span class="chk-indicator" aria-hidden="true">${isSelected ? "✓" : ""}</span>`
+          : `<span class="radio-indicator" aria-hidden="true"></span>`;
 
         optBtn.innerHTML = `
+          ${indicatorHtml}
           <div class="option-prefix">${prefixes[optIdx]}</div>
-          <div class="option-text">${formattedOpt}</div>
+          <div class="option-text">${formattedOpt} ${tagHtml}</div>
         `;
 
-        optBtn.addEventListener("click", () => {
+        if (!isAnswered) {
+          optBtn.addEventListener("click", () => {
+            let currentSel = normalizeAnswerList(pendingPracticeAnswers[qId]);
+            if (isMulti) {
+              if (currentSel.includes(optIdx)) {
+                currentSel = currentSel.filter(i => i !== optIdx);
+              } else {
+                currentSel.push(optIdx);
+                currentSel.sort((a, b) => a - b);
+              }
+            } else {
+              currentSel = [optIdx];
+            }
+
+            if (currentSel.length > 0) {
+              pendingPracticeAnswers[qId] = currentSel;
+            } else {
+              delete pendingPracticeAnswers[qId];
+            }
+
+            // Update option states on this card without revealing answer
+            optsContainer.querySelectorAll(".option-btn").forEach((btn, bIdx) => {
+              const sel = currentSel.includes(bIdx);
+              btn.classList.toggle("selected", sel);
+              btn.setAttribute("aria-checked", sel ? "true" : "false");
+              if (isMulti) {
+                const chk = btn.querySelector(".chk-indicator");
+                if (chk) chk.textContent = sel ? "✓" : "";
+              }
+            });
+
+            if (checkBtn) checkBtn.disabled = currentSel.length === 0;
+            if (checkHint) {
+              if (currentSel.length === 0) {
+                checkHint.textContent = isMulti
+                  ? `Chọn ${correctList.length} đáp án rồi bấm kiểm tra`
+                  : "Chọn một đáp án rồi bấm kiểm tra";
+              } else if (isMulti) {
+                checkHint.textContent = `Đã chọn ${currentSel.length} đáp án (${currentSel.map(i => prefixes[i]).join(", ")})`;
+              } else {
+                checkHint.textContent = `Đã chọn đáp án ${prefixes[currentSel[0]]}`;
+              }
+            }
+          });
+        }
+
+        optsContainer.appendChild(optBtn);
+      });
+
+      // Per-question Check Answer Handler
+      if (checkBtn) {
+        checkBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const selectedList = normalizeAnswerList(pendingPracticeAnswers[qId]);
+          if (selectedList.length === 0) return;
+
           if (!curStats.answers) curStats.answers = {};
-          curStats.answers[qId] = optIdx;
+          curStats.answers[qId] = isMulti ? selectedList : selectedList[0];
+          delete pendingPracticeAnswers[qId];
 
-          const isHit = correctList.includes(optIdx);
-
+          const isHit = isAnswerExact(curStats.answers[qId], q);
           if (isHit) {
             curStats.correct = (curStats.correct || 0) + 1;
             delete wrongTimestamps[qId];
-            showToast("Chính xác! +1 câu đúng", "🎉");
+            showToast("Chính xác! +1 câu đúng");
           } else {
             curStats.wrong = (curStats.wrong || 0) + 1;
             wrongTimestamps[qId] = Date.now();
-            showToast("Sai rồi! Xem lời giải bên dưới", "❌");
+            showToast("Chưa chính xác! Xem đáp án và lời giải bên dưới");
           }
 
           topicStats[catId] = curStats;
@@ -787,10 +896,10 @@ document.addEventListener("DOMContentLoaded", () => {
           updateSidebarProgress();
           renderPracticeMiniPalette(catId);
           renderTopicQuestions(catId);
+          const updatedCard = document.getElementById(`topic-q-card-${qId}`);
+          if (updatedCard) highlightActiveKBCard(updatedCard);
         });
-
-        optsContainer.appendChild(optBtn);
-      });
+      }
 
       // Individual Retry Handler
       const retryBtn = card.querySelector(".btn-retry-card");
@@ -798,6 +907,7 @@ document.addEventListener("DOMContentLoaded", () => {
         retryBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           delete curStats.answers[qId];
+          delete pendingPracticeAnswers[qId];
           delete wrongTimestamps[qId];
           topicStats[catId] = curStats;
           saveProgressToStorage();
@@ -859,10 +969,7 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.keys(curStats.answers || {}).forEach(qId => {
       const q = topicQuestions.find(item => (item.id || item.qId) === qId);
       if (q) {
-        const ans = curStats.answers[qId];
-        const correctList = Array.isArray(q.answer) ? q.answer : (Array.isArray(q.answers) ? q.answers : [q.answer]);
-        const isHit = Array.isArray(ans) ? ans.some(a => correctList.includes(a)) : correctList.includes(ans);
-        if (isHit) correct++;
+        if (isAnswerExact(curStats.answers[qId], q)) correct++;
         else wrong++;
       }
     });
@@ -962,6 +1069,7 @@ document.addEventListener("DOMContentLoaded", () => {
     activeExamQuestions = draft.activeQuestions;
     examAnswers = draft.answers || {};
     examFlagged = draft.flagged || {};
+    examInstantChecked = {};
     examRemainingSeconds = draft.remainingSeconds;
     examMode = draft.mode || "strict";
     currentPresetTitle = draft.presetTitle || "Đề thi";
@@ -1080,6 +1188,7 @@ document.addEventListener("DOMContentLoaded", () => {
     activeExamQuestions = shuffled.slice(0, Math.min(count, shuffled.length));
     examAnswers = {};
     examFlagged = {};
+    examInstantChecked = {};
     isExamActive = true;
     currentFocusedQIndex = 0;
 
@@ -1223,14 +1332,20 @@ document.addEventListener("DOMContentLoaded", () => {
       const formattedTitle = formatQuestionTitle(q.question);
       const isFlagged = examFlagged[idx];
 
-      const correctList = Array.isArray(q.answer) ? q.answer : (Array.isArray(q.answers) ? q.answers : [q.answer]);
+      const correctList = getCorrectList(q);
       const isMulti = correctList.length > 1;
+      const isInstantChecked = (examMode === "instant" && !!examInstantChecked[idx]);
+      const initSelected = normalizeAnswerList(examAnswers[idx]);
+
+      const defaultHint = isMulti
+        ? (initSelected.length > 0 ? `Đã chọn ${initSelected.length} đáp án (${initSelected.map(i => prefixes[i]).join(", ")})` : `Chọn ${correctList.length} đáp án rồi bấm kiểm tra`)
+        : (initSelected.length > 0 ? `Đã chọn đáp án ${prefixes[initSelected[0]]}` : "Chọn một đáp án rồi bấm kiểm tra");
 
       card.innerHTML = `
         <div class="q-badge-row">
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span class="q-topic-tag">Câu ${idx + 1} / ${activeExamQuestions.length}</span>
-            <span class="q-topic-tag q-multiselect-badge">${isMulti ? `Chọn ${correctList.length} đáp án đúng` : "Chọn một hoặc nhiều đáp án"}</span>
+            <span class="q-topic-tag q-multiselect-badge">${isMulti ? `Chọn nhiều đáp án (${correctList.length} đáp án đúng)` : "Chọn một đáp án đúng"}</span>
             <span class="q-topic-tag q-tag-subtle">Kỹ thuật cốt lõi</span>
           </div>
           <div style="display: flex; gap: 8px;">
@@ -1241,7 +1356,15 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="q-title">${formattedTitle}</div>
         <div class="options-container" id="exam-opts-${idx}"></div>
-        <div class="explain-box" id="exam-instant-explain-${idx}" style="display: none;">
+        ${examMode === "instant" && !isInstantChecked ? `
+          <div class="q-check-row" id="exam-check-row-${idx}">
+            <span class="q-check-hint" id="exam-check-hint-${idx}">${defaultHint}</span>
+            <button type="button" class="btn-primary btn-check-answer" id="exam-check-${idx}" ${initSelected.length === 0 ? "disabled" : ""}>
+              Kiểm tra đáp án
+            </button>
+          </div>
+        ` : ""}
+        <div class="explain-box" id="exam-instant-explain-${idx}" style="display: ${isInstantChecked ? "block" : "none"};">
           <div class="explain-title">
             Giải thích chi tiết:
           </div>
@@ -1267,71 +1390,130 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const optsContainer = card.querySelector(`#exam-opts-${idx}`);
+      const examCheckBtn = card.querySelector(`#exam-check-${idx}`);
+      const examCheckRow = card.querySelector(`#exam-check-row-${idx}`);
+      const examCheckHint = card.querySelector(`#exam-check-hint-${idx}`);
+
+      const applyInstantFeedback = (selectedList) => {
+        optsContainer.querySelectorAll(".option-btn").forEach((btn, bIdx) => {
+          const isCorrectOpt = correctList.includes(bIdx);
+          const isUserSel = selectedList.includes(bIdx);
+          btn.classList.remove("correct", "wrong");
+          if (isCorrectOpt) btn.classList.add("correct");
+          if (isUserSel && !isCorrectOpt) btn.classList.add("wrong");
+          btn.disabled = true;
+
+          if (isMulti) {
+            const textEl = btn.querySelector(".option-text");
+            if (textEl && !textEl.querySelector(".chk-tag")) {
+              if (isUserSel && isCorrectOpt) {
+                textEl.insertAdjacentHTML("beforeend", ` <span class="chk-tag correct">Bạn chọn đúng</span>`);
+              } else if (isUserSel && !isCorrectOpt) {
+                textEl.insertAdjacentHTML("beforeend", ` <span class="chk-tag wrong">Bạn chọn sai</span>`);
+              } else if (!isUserSel && isCorrectOpt) {
+                textEl.insertAdjacentHTML("beforeend", ` <span class="chk-tag missed">Đáp án đúng (bỏ sót)</span>`);
+              }
+            }
+          }
+        });
+        const explainEl = card.querySelector(`#exam-instant-explain-${idx}`);
+        if (explainEl) explainEl.style.display = "block";
+        if (examCheckRow) examCheckRow.style.display = "none";
+      };
 
       q.options.forEach((optText, optIdx) => {
         const optBtn = document.createElement("button");
-        optBtn.className = "option-btn exam-opt";
+        optBtn.type = "button";
+        optBtn.className = `option-btn exam-opt ${isMulti ? "multi-opt" : "single-opt"}`;
         optBtn.id = `exam-opt-${idx}-${optIdx}`;
         optBtn.setAttribute("data-opt-index", optIdx);
+        optBtn.setAttribute("role", isMulti ? "checkbox" : "radio");
 
-        const currentAns = examAnswers[idx];
-        const isSelected = Array.isArray(currentAns) ? currentAns.includes(optIdx) : (currentAns === optIdx);
-
+        const isSelected = initSelected.includes(optIdx);
+        optBtn.setAttribute("aria-checked", isSelected ? "true" : "false");
         if (isSelected) {
           optBtn.classList.add("selected");
         }
 
         const formattedOpt = formatQuestionTitle(optText);
+        const indicatorHtml = isMulti
+          ? `<span class="chk-indicator" aria-hidden="true">${isSelected ? "✓" : ""}</span>`
+          : `<span class="radio-indicator" aria-hidden="true"></span>`;
 
         optBtn.innerHTML = `
-          <div class="chk-indicator">${isSelected ? "✓" : ""}</div>
+          ${indicatorHtml}
           <div class="option-prefix">${prefixes[optIdx]}</div>
           <div class="option-text">${formattedOpt}</div>
         `;
 
         optBtn.addEventListener("click", () => {
-          // Multi-select toggle
-          if (!Array.isArray(examAnswers[idx])) {
-            examAnswers[idx] = (examAnswers[idx] !== undefined) ? [examAnswers[idx]] : [];
-          }
+          if (examMode === "instant" && examInstantChecked[idx]) return;
 
-          if (examAnswers[idx].includes(optIdx)) {
-            examAnswers[idx] = examAnswers[idx].filter(i => i !== optIdx);
+          let nowSelected = normalizeAnswerList(examAnswers[idx]);
+          if (isMulti) {
+            if (nowSelected.includes(optIdx)) {
+              nowSelected = nowSelected.filter(i => i !== optIdx);
+            } else {
+              nowSelected.push(optIdx);
+              nowSelected.sort((a, b) => a - b);
+            }
           } else {
-            examAnswers[idx].push(optIdx);
-            examAnswers[idx].sort((a, b) => a - b);
+            nowSelected = [optIdx];
           }
 
-          if (examAnswers[idx].length === 0) {
+          if (nowSelected.length === 0) {
             delete examAnswers[idx];
+          } else {
+            examAnswers[idx] = nowSelected;
           }
 
           updatePaletteStatus(idx);
 
-          // Update UI for all options of this question
-          const nowSelected = Array.isArray(examAnswers[idx]) ? examAnswers[idx] : [];
+          // Update UI for all options of this question (no premature answer reveal)
           optsContainer.querySelectorAll(".option-btn").forEach((btn, bIdx) => {
             const isBtnSel = nowSelected.includes(bIdx);
             btn.classList.toggle("selected", isBtnSel);
-            const chk = btn.querySelector(".chk-indicator");
-            if (chk) chk.textContent = isBtnSel ? "✓" : "";
+            btn.setAttribute("aria-checked", isBtnSel ? "true" : "false");
+            if (isMulti) {
+              const chk = btn.querySelector(".chk-indicator");
+              if (chk) chk.textContent = isBtnSel ? "✓" : "";
+            }
           });
 
-          // In Instant Practice Mode, show result immediately
-          if (examMode === "instant") {
-            const isExact = (nowSelected.length === correctList.length) && nowSelected.every(v => correctList.includes(v));
-            optsContainer.querySelectorAll(".option-btn").forEach((btn, bIdx) => {
-              const isCorrectOpt = correctList.includes(bIdx);
-              if (isCorrectOpt) btn.classList.add("correct");
-              if (nowSelected.includes(bIdx) && !isCorrectOpt) btn.classList.add("wrong");
-            });
-            const explainEl = card.querySelector(`#exam-instant-explain-${idx}`);
-            if (explainEl && nowSelected.length > 0) explainEl.style.display = "block";
+          if (examCheckBtn) examCheckBtn.disabled = nowSelected.length === 0;
+          if (examCheckHint) {
+            if (nowSelected.length === 0) {
+              examCheckHint.textContent = isMulti
+                ? `Chọn ${correctList.length} đáp án rồi bấm kiểm tra`
+                : "Chọn một đáp án rồi bấm kiểm tra";
+            } else if (isMulti) {
+              examCheckHint.textContent = `Đã chọn ${nowSelected.length} đáp án (${nowSelected.map(i => prefixes[i]).join(", ")})`;
+            } else {
+              examCheckHint.textContent = `Đã chọn đáp án ${prefixes[nowSelected[0]]}`;
+            }
           }
         });
 
         optsContainer.appendChild(optBtn);
       });
+
+      if (examCheckBtn) {
+        examCheckBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const selectedList = normalizeAnswerList(examAnswers[idx]);
+          if (selectedList.length === 0) return;
+
+          examInstantChecked[idx] = true;
+          applyInstantFeedback(selectedList);
+
+          const isExact = isAnswerExact(selectedList, q);
+          showToast(isExact ? "Chính xác!" : "Chưa chính xác! Xem đáp án và lời giải bên dưới");
+        });
+      }
+
+      if (isInstantChecked) {
+        applyInstantFeedback(initSelected);
+      }
 
       examQuestionsList.appendChild(card);
     });
@@ -1932,6 +2114,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // 1.5 Check Answer with Enter on focused card (when not focused directly on another button)
+    if (key === "Enter" && activeEl && activeEl.tagName !== "BUTTON") {
+      const focusedCard = (examRunning && examRunning.style.display !== "none")
+        ? (document.getElementById(`exam-q-card-${currentFocusedQIndex}`) || document.querySelector(".question-card.active-kb-card"))
+        : (document.querySelector(".question-card.active-kb-card") || document.querySelector(".question-card"));
+      if (focusedCard) {
+        const checkBtn = focusedCard.querySelector(".btn-check-answer");
+        if (checkBtn && !checkBtn.disabled) {
+          e.preventDefault();
+          checkBtn.click();
+          return;
+        }
+      }
+    }
+
     // 2. Navigate Between Questions: Arrow Keys
     if (key === "ArrowDown" || key === "ArrowRight") {
       navigateQuestion(1);
@@ -2035,6 +2232,10 @@ document.addEventListener("DOMContentLoaded", () => {
     btnResetTopicQuiz.addEventListener("click", () => {
       if (confirm(`Bạn có chắc muốn xóa lịch sử làm bài của chuyên đề này để làm lại không?`)) {
         delete topicStats[currentCatId];
+        APP_DATA.questions.filter(q => q.cat === currentCatId).forEach((q, idx) => {
+          const qId = q.id || `${currentCatId}_${idx + 1}`;
+          delete pendingPracticeAnswers[qId];
+        });
         saveProgressToStorage();
         updateTopicStatsBadge(currentCatId);
         updateSidebarProgress();
@@ -2049,6 +2250,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btnClearAllProgress.addEventListener("click", () => {
       if (confirm("⚠️ CẢNH BÁO: Thao tác này sẽ xóa toàn bộ lịch sử và tiến độ đã làm của tất cả các chương.\n\n(Bạn có thể bấm 'Xuất JSON' ở trên để sao lưu trước khi xóa).\n\nBạn có chắc chắn muốn xóa không?")) {
         topicStats = {};
+        pendingPracticeAnswers = {};
         wrongTimestamps = {};
         saveProgressToStorage();
         updateTopicStatsBadge(currentCatId);

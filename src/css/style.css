@@ -2195,34 +2195,140 @@ button.mode-card.active {
   gap: 8px;
 }
 
-/* Multi-Select Exam Checkbox Styles & Badges */
-.option-btn.exam-opt {
+/* Multi-Select Square Checkbox, Single-Select Radio & Check Action Bar */
+.option-btn.exam-opt,
+.option-btn.multi-opt,
+.option-btn.single-opt {
   position: relative;
   cursor: pointer;
   user-select: none;
 }
 
+.option-btn:disabled {
+  cursor: default;
+}
+
 .chk-indicator {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
   border: 1.5px solid var(--border-light);
   background: var(--bg-secondary);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1;
   color: transparent;
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: 3px;
   transition: var(--transition);
+}
+
+.option-btn:hover:not(:disabled) .chk-indicator,
+.option-btn:hover:not(:disabled) .radio-indicator {
+  border-color: var(--primary);
 }
 
 .option-btn.selected .chk-indicator {
   border-color: var(--primary);
   background: var(--primary);
   color: #ffffff;
+}
+
+.option-btn.correct .chk-indicator {
+  border-color: var(--success);
+  background: var(--bg-secondary);
+  color: var(--success);
+}
+
+.option-btn.correct.selected .chk-indicator {
+  border-color: var(--success);
+  background: var(--success);
+  color: #ffffff;
+}
+
+.option-btn.wrong .chk-indicator {
+  border-color: var(--error);
+  background: var(--error);
+  color: #ffffff;
+}
+
+.radio-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+  transition: var(--transition);
+}
+
+.radio-indicator::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: var(--transition);
+}
+
+.option-btn.selected .radio-indicator {
+  border-color: var(--primary);
+}
+
+.option-btn.selected .radio-indicator::after {
+  background: var(--primary);
+}
+
+.option-btn.correct .radio-indicator {
+  border-color: var(--success);
+}
+
+.option-btn.correct .radio-indicator::after {
+  background: var(--success);
+}
+
+.option-btn.wrong .radio-indicator {
+  border-color: var(--error);
+}
+
+.option-btn.wrong .radio-indicator::after {
+  background: var(--error);
+}
+
+.q-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.q-check-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-check-answer {
+  padding: 8px 16px;
+  font-size: 0.88rem;
+}
+
+.btn-check-answer:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-check-answer:disabled:hover {
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 .q-multiselect-badge {
