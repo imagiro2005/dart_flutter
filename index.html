@@ -41,7 +41,7 @@
           <div class="seg-correct" id="seg-bar-correct" style="width: 0%;"></div>
           <div class="seg-wrong" id="seg-bar-wrong" style="width: 0%;"></div>
         </div>
-        <span class="header-progress-text" id="global-progress-text">Tiến độ: 0/377 (0%)</span>
+        <span class="header-progress-text" id="global-progress-text">Tiến độ: 0/309 (0%)</span>
         <div class="progress-legend">
           <span class="leg-item"><span class="leg-dot dot-correct"></span>Đúng</span>
           <span class="leg-item"><span class="leg-dot dot-wrong"></span>Sai</span>
@@ -108,7 +108,7 @@
         <aside class="sidebar" id="learn-sidebar">
           <div class="sidebar-header">
             <h3>Danh mục chuyên đề</h3>
-            <span style="font-size: 0.78rem; color: var(--accent-cyan); font-weight: 700;" id="sidebar-total-cat-pill">11 CHƯƠNG</span>
+            <span style="font-size: 0.78rem; color: var(--accent-cyan); font-weight: 700;" id="sidebar-total-cat-pill">10 CHƯƠNG</span>
           </div>
 
           <!-- Quick Search in Sidebar -->
@@ -277,9 +277,9 @@
               <option value="40_30_final" selected>Đề thi chuẩn cuối kỳ: 40 câu (30 phút — Trọng tâm Flutter/Isolate Multi-select + Dart cơ bản)</option>
               <option value="40_30_flutter">Đề chuyên sâu Flutter, Isolate &amp; State (40 câu - 30 phút — 100% Lý thuyết)</option>
               <option value="30_20_multi">Đề luyện phản xạ Multi-Select chọn nhiều đáp án (30 câu - 20 phút)</option>
-              <option value="40_30_dart_all">Đề ôn Dart cơ bản: Lý thuyết + Syntax (40 câu - 30 phút)</option>
+              <option value="40_30_dart_all">Đề ôn 4 Slide Dart &amp; Đa nền tảng (40 câu - 30 phút)</option>
               <option value="all_flutter_theory">Toàn bộ lý thuyết Flutter, Isolate &amp; Async (Không giới hạn giờ)</option>
-              <option value="377_0">Toàn bộ ngân hàng 377 câu (Không giới hạn giờ)</option>
+              <option value="all_bank">Toàn bộ ngân hàng 309 câu (Không giới hạn giờ)</option>
               <option value="custom_cat">Thi theo một chuyên đề cụ thể...</option>
             </select>
           </div>
@@ -451,7 +451,7 @@
         <div class="cheatsheet-card" data-keywords="final const late dynamic var bien">
           <div class="cheatsheet-card-header">
             <h3>Phân biệt final vs const vs late vs dynamic</h3>
-            <button class="btn-cs-link" data-jump-cat="c1">Luyện tập Chương 1 →</button>
+            <button class="btn-cs-link" data-jump-cat="c2">Luyện tập Slide 2 (P1) →</button>
           </div>
           <table class="table-data">
             <tr><th>Từ khóa</th><th>Thời điểm gán</th><th>Vùng nhớ</th></tr>
@@ -475,7 +475,7 @@ const list2 = [1, 2];
         <div class="cheatsheet-card" data-keywords="null safety bang operator coalescing">
           <div class="cheatsheet-card-header">
             <h3>Bộ 5 Toán Tử Sound Null Safety</h3>
-            <button class="btn-cs-link" data-jump-cat="c5">Luyện tập Chương 5 →</button>
+            <button class="btn-cs-link" data-jump-cat="c2">Luyện tập Slide 2 (P1) →</button>
           </div>
           <table class="table-data">
             <tr><th>Toán tử</th><th>Ý nghĩa</th><th>Hành vi</th></tr>
@@ -501,7 +501,7 @@ int len = other!.length;     // Bang operator: ép kiểu non-null (ném lỗi n
         <div class="cheatsheet-card" data-keywords="constructor generative named factory initializer list redirecting const oop">
           <div class="cheatsheet-card-header">
             <h3>Các Biến Thể Constructor Trong Dart</h3>
-            <button class="btn-cs-link" data-jump-cat="c7">Luyện tập Chương 7 →</button>
+            <button class="btn-cs-link" data-jump-cat="c5">Luyện tập Slide 3 (P1) →</button>
           </div>
           <table class="table-data">
             <tr><th>Constructor</th><th>Cú pháp mẫu</th><th>Đặc điểm cốt lõi</th></tr>
@@ -526,7 +526,7 @@ int len = other!.length;     // Bang operator: ép kiểu non-null (ném lỗi n
         <div class="cheatsheet-card" data-keywords="extends implements with mixin interface oop da hinh">
           <div class="cheatsheet-card-header">
             <h3>Kế Thừa (extends) vs Interface (implements) vs Mixin (with)</h3>
-            <button class="btn-cs-link" data-jump-cat="c7">Luyện tập Chương 7 →</button>
+            <button class="btn-cs-link" data-jump-cat="c6">Luyện tập Slide 3 (P2) →</button>
           </div>
           <table class="table-data">
             <tr><th>Cú pháp</th><th>Số lượng</th><th>Quy tắc code</th></tr>
@@ -550,7 +550,7 @@ class Dog extends Animal with Logger implements Comparable<Dog> {
         <div class="cheatsheet-card" data-keywords="event loop async microtask queue future timer stream">
           <div class="cheatsheet-card-header">
             <h3>Event Loop: Thứ Tự Thực Thi Bất Đồng Bộ</h3>
-            <button class="btn-cs-link" data-jump-cat="c8">Luyện tập Chương 8 →</button>
+            <button class="btn-cs-link" data-jump-cat="c7">Luyện tập Slide 4 →</button>
           </div>
           <div style="background: var(--bg-elevated); padding: 12px 14px; border-radius: var(--radius-md); font-family: var(--font-code); font-size: 0.9rem; color: var(--primary); margin-bottom: 8px; border: 1px solid var(--border-color);">
             1. Mã Đồng bộ (Sync) chạy đầu tiên<br>
@@ -574,7 +574,7 @@ print('4'); // 4. Sync
         <div class="cheatsheet-card" data-keywords="flutter widget state setstate inheritedwidget provider watch read lifecycle">
           <div class="cheatsheet-card-header">
             <h3>Bẫy Vòng Đời Widget &amp; Quản Lý Trạng Thái Flutter</h3>
-            <button class="btn-cs-link" data-jump-cat="c11">Luyện tập Chương 11 →</button>
+            <button class="btn-cs-link" data-jump-cat="c10">Luyện tập Flutter (P3) →</button>
           </div>
           <table class="table-data">
             <tr><th>Vấn đề</th><th>Quy tắc chuẩn</th><th>Giải thích lý do</th></tr>
@@ -602,7 +602,7 @@ Widget build(BuildContext context) {
         <div class="cheatsheet-card" data-keywords="renderflex overflow expanded flexible listview builder singlechildscrollview layout column row stack">
           <div class="cheatsheet-card-header">
             <h3>Bố Cục Flutter &amp; Bẫy RenderFlex Overflow</h3>
-            <button class="btn-cs-link" data-jump-cat="c10">Luyện tập Chương 10 →</button>
+            <button class="btn-cs-link" data-jump-cat="c9">Luyện tập Flutter (P2) →</button>
           </div>
           <table class="table-data">
             <tr><th>Hiện tượng / Widget</th><th>Bẫy nguy hiểm</th><th>Giải pháp chuẩn mực</th></tr>

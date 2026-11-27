@@ -1124,48 +1124,57 @@ document.addEventListener("DOMContentLoaded", () => {
         minutes = Math.max(15, Math.round(qCount * 0.75));
         currentPresetTitle = `Chuyên đề: ${selectedCat.toUpperCase()}`;
       } else if (presetVal === "40_30_final") {
-        // Weighted Final Exam Simulation (65% Flutter/Isolate/Async Theory + Multi-select, 35% Dart Core Theory & Syntax)
+        // Weighted Final Exam Simulation (Flutter/Async + 4 Slides Dart) without duplicates
         const shuffleArr = (arr) => [...arr].sort(() => 0.5 - Math.random());
-        const flAll = APP_DATA.questions.filter(q => ["c8", "c9", "c10", "c11"].includes(q.cat));
-        const flMulti = shuffleArr(flAll.filter(q => Array.isArray(q.answer) && q.answer.length > 1));
-        const flSingle = shuffleArr(flAll.filter(q => !Array.isArray(q.answer)));
+        const flAll = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10"].includes(q.cat));
+        const flMulti = shuffleArr(flAll.filter(q => getCorrectList(q).length > 1));
+        const flSingle = shuffleArr(flAll.filter(q => getCorrectList(q).length === 1));
         const pickedFl = [...flMulti.slice(0, 14), ...flSingle.slice(0, 12)];
 
-        const dartAll = APP_DATA.questions.filter(q => !["c8", "c9", "c10", "c11"].includes(q.cat));
-        const dartTheory = shuffleArr(dartAll.filter(q => q.theory === true));
-        const dartSyntax = shuffleArr(dartAll.filter(q => q.syntax === true));
-        const pickedDart = [...dartTheory.slice(0, 8), ...dartSyntax.slice(0, 6)];
+        const dartAll = APP_DATA.questions.filter(q => ["c1", "c2", "c3", "c4", "c5", "c6"].includes(q.cat));
+        const dartMulti = shuffleArr(dartAll.filter(q => getCorrectList(q).length > 1));
+        const dartSingle = shuffleArr(dartAll.filter(q => getCorrectList(q).length === 1));
+        const pickedDart = [...dartMulti.slice(0, 5), ...dartSingle.slice(0, 9)];
 
-        pool = shuffleArr([...pickedFl, ...pickedDart]);
+        const seen = new Set();
+        pool = shuffleArr([...pickedFl, ...pickedDart]).filter(q => {
+          if (seen.has(q.id)) return false;
+          seen.add(q.id);
+          return true;
+        });
         qCount = Math.min(40, pool.length);
         minutes = 30;
       } else if (presetVal === "40_30_flutter") {
-        // 40 Flutter, Isolate & State Theory Questions (c8-c11)
-        const flutterPool = APP_DATA.questions.filter(q => ["c8", "c9", "c10", "c11"].includes(q.cat));
+        // 40 Flutter, Isolate & Async Questions (c7-c10)
+        const flutterPool = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10"].includes(q.cat));
         pool = flutterPool.length > 0 ? flutterPool : APP_DATA.questions;
         qCount = Math.min(40, pool.length);
         minutes = 30;
       } else if (presetVal === "30_20_multi") {
         // 30 Multi-select Questions (chọn nhiều đáp án)
-        const multiPool = APP_DATA.questions.filter(q => Array.isArray(q.answer) && q.answer.length > 1);
+        const multiPool = APP_DATA.questions.filter(q => getCorrectList(q).length > 1);
         pool = multiPool.length > 0 ? multiPool : APP_DATA.questions;
         qCount = Math.min(30, pool.length);
         minutes = 20;
       } else if (presetVal === "40_30_dart_all") {
-        // 40 Dart Language Questions (Theory + Syntax, c1-c7)
-        const dartPool = APP_DATA.questions.filter(q => !["c8", "c9", "c10", "c11"].includes(q.cat));
+        // 40 Questions covering all 4 Slides (c1-c7)
+        const dartPool = APP_DATA.questions.filter(q => ["c1", "c2", "c3", "c4", "c5", "c6", "c7"].includes(q.cat));
         pool = dartPool.length > 0 ? dartPool : APP_DATA.questions;
         qCount = Math.min(40, pool.length);
         minutes = 30;
       } else if (presetVal === "all_flutter_theory") {
-        const flAll = APP_DATA.questions.filter(q => ["c8", "c9", "c10", "c11"].includes(q.cat));
+        const flAll = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10"].includes(q.cat));
         pool = flAll.length > 0 ? flAll : APP_DATA.questions;
+        qCount = pool.length;
+        minutes = 0;
+      } else if (presetVal === "all_bank") {
+        pool = [...APP_DATA.questions];
         qCount = pool.length;
         minutes = 0;
       } else {
         const parts = presetVal.split("_");
-        qCount = parseInt(parts[0], 10);
-        minutes = parseInt(parts[1], 10);
+        qCount = parseInt(parts[0], 10) || APP_DATA.questions.length;
+        minutes = parseInt(parts[1], 10) || 0;
         pool = [...APP_DATA.questions];
       }
 
