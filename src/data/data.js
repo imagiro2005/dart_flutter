@@ -183,12 +183,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Theo Slide Chương 1, khái niệm **Nền tảng (Platform)** được định nghĩa chính xác là sự kết hợp của hai yếu tố nào?",
       "options": [
-        "Phần cứng (kiến trúc máy tính) và phần mềm (hệ điều hành) dùng để chạy ứng dụng",
-        "Ngôn ngữ lập trình và môi trường phát triển tích hợp (IDE)",
+        "Giao diện người dùng (UI) và kết nối mạng Internet",
         "Trình biên dịch (Compiler) và máy chủ cơ sở dữ liệu",
-        "Giao diện người dùng (UI) và kết nối mạng Internet"
+        "Ngôn ngữ lập trình và môi trường phát triển tích hợp (IDE)",
+        "Phần cứng (kiến trúc máy tính) và phần mềm (hệ điều hành) dùng để chạy ứng dụng"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 1 (P3): Nền tảng (Platform) là sự kết hợp của phần cứng (kiến trúc máy tính) và phần mềm (hệ điều hành) dùng để chạy ứng dụng, ví dụ CPU x86/x64 + Windows/Linux/macOS hoặc Mobile + Android/iOS.",
       "trap": "",
       "difficulty": "medium",
@@ -200,12 +200,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Đặc trưng cốt lõi của **Lập trình Đa nền tảng (Cross-platform)** là gì?",
       "options": [
-        "Viết riêng từng mã nguồn bằng Java/Kotlin cho Android và Swift cho iOS",
-        "Phát triển ứng dụng cho nhiều hệ điều hành khác nhau từ một codebase duy nhất",
         "Chỉ chạy ứng dụng trên trình duyệt web thông qua HTML thuần",
-        "Bắt buộc sử dụng ngôn ngữ C/C++ cho toàn bộ giao diện"
+        "Bắt buộc sử dụng ngôn ngữ C/C++ cho toàn bộ giao diện",
+        "Viết riêng từng mã nguồn bằng Java/Kotlin cho Android và Swift cho iOS",
+        "Phát triển ứng dụng cho nhiều hệ điều hành khác nhau từ một codebase duy nhất"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 1 (P3): Lập trình Đa nền tảng cho phép phát triển ứng dụng cho nhiều hệ điều hành từ một codebase duy nhất.",
       "trap": "",
       "difficulty": "medium",
@@ -217,10 +217,10 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Phương pháp phát triển ứng dụng **Hybrid** (như Cordova, Ionic) sử dụng công nghệ và cơ chế thực thi nào?",
       "options": [
-        "Biên dịch trực tiếp ra mã máy ARM64 của hệ điều hành",
+        "Sử dụng ngôn ngữ C# và thư viện XAML",
         "Sử dụng HTML/CSS/JavaScript chạy bên trong WebView",
         "Sử dụng Kotlin để chia sẻ logic nghiệp vụ còn UI viết Native",
-        "Sử dụng ngôn ngữ C# và thư viện XAML"
+        "Biên dịch trực tiếp ra mã máy ARM64 của hệ điều hành"
       ],
       "answer": 1,
       "explain": "Slide Chương 1 (P4–P5): Ứng dụng Hybrid sử dụng công nghệ web (HTML/CSS/JS) và chạy bên trong WebView nên hiệu năng thấp hơn và truy cập phần cứng bị hạn chế.",
@@ -234,12 +234,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Trong bảng so sánh 3 phương pháp phát triển ứng dụng (Native, Hybrid, Cross-platform), phương pháp nào cho **hiệu năng tối ưu nhất** và **truy cập phần cứng/API toàn diện nhất**?",
       "options": [
+        "Cross-platform",
         "Native",
         "Hybrid",
-        "Cross-platform",
         "Cả ba phương pháp đều ngang nhau về truy cập phần cứng"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 1 (P4): Native (Java/Kotlin trên Android, Swift/Obj-C trên iOS) có hiệu năng tối ưu, mượt mà và truy cập HW/API toàn diện, nhưng thời gian lâu và chi phí cao vì phải duy trì codebase riêng biệt từng nền tảng.",
       "trap": "",
       "difficulty": "medium",
@@ -268,12 +268,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Những giải pháp đa nền tảng sơ khai (web-based) tiêu biểu ở giai đoạn **trước 2010** được nhắc tới trong Slide Chương 1 là gì?",
       "options": [
-        "Flutter và Kotlin Multiplatform",
         "Adobe AIR và PhoneGap",
         "React Native và Expo",
+        "Flutter và Kotlin Multiplatform",
         ".NET MAUI và SwiftUI"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 1 (P5): Trước 2010 là giai đoạn sơ khai, phát triển Native chiếm ưu thế còn các giải pháp đa nền tảng web-based như Adobe AIR, PhoneGap còn hạn chế hiệu năng.",
       "trap": "",
       "difficulty": "medium",
@@ -285,12 +285,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Công nghệ **Flutter** được phát triển bởi đơn vị nào và sử dụng ngôn ngữ lập trình chính nào?",
       "options": [
-        "Facebook — JavaScript/TypeScript",
         "JetBrains — Kotlin",
-        "Google — Dart",
-        "Microsoft — C#"
+        "Facebook — JavaScript/TypeScript",
+        "Microsoft — C#",
+        "Google — Dart"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Slide Chương 1 (P8, P12): Flutter là framework mã nguồn mở của Google, sử dụng ngôn ngữ Dart và kiến trúc Widget-based.",
       "trap": "",
       "difficulty": "medium",
@@ -302,12 +302,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Điểm khác biệt cốt lõi của **Kotlin Multiplatform (JetBrains)** so với Flutter và React Native là gì?",
       "options": [
-        "Chỉ dùng để phát triển game 3D trên máy tính",
         "Không phải framework UI hoàn chỉnh — tập trung chia sẻ mã logic, còn giao diện (UI) vẫn thường viết Native",
+        "Chỉ hỗ trợ duy nhất hệ điều hành Windows và macOS",
         "Chạy toàn bộ ứng dụng bên trong trình duyệt WebView",
-        "Chỉ hỗ trợ duy nhất hệ điều hành Windows và macOS"
+        "Chỉ dùng để phát triển game 3D trên máy tính"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 1 (P10, P12): Kotlin Multiplatform của JetBrains chia sẻ mã nguồn logic giữa Android, iOS, Web, Backend bằng Kotlin, không phải framework UI hoàn chỉnh mà giữ Native UI để tối ưu trải nghiệm.",
       "trap": "",
       "difficulty": "medium",
@@ -319,12 +319,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Framework nào của Microsoft được phát triển kế thừa từ **Xamarin** để xây dựng ứng dụng đa nền tảng bằng C#/.NET và XAML?",
       "options": [
-        ".NET MAUI (Multi-platform App UI)",
-        "TypeScript Native",
         "Cordova Core",
-        "Android Jetpack Compose"
+        "Android Jetpack Compose",
+        ".NET MAUI (Multi-platform App UI)",
+        "TypeScript Native"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Slide Chương 1 (P6, P11): Xamarin của Microsoft đã tiến hóa thành .NET MAUI (Multi-platform App UI), sử dụng C#, .NET, XAML và tích hợp Visual Studio.",
       "trap": "",
       "difficulty": "medium",
@@ -336,12 +336,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Trong bảng so sánh tổng quan (Slide Chương 1, P12), cặp ứng dụng tiêu biểu nào được nêu cho **Kotlin Multiplatform**?",
       "options": [
-        "Google Ads và Alibaba",
-        "Instagram và Discord",
         "Netflix và Philips",
-        "Reflectly và Airbnb"
+        "Google Ads và Alibaba",
+        "Reflectly và Airbnb",
+        "Instagram và Discord"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Slide Chương 1 (P8–P10): Flutter tiêu biểu có Google Ads, Alibaba, Reflectly; React Native có Instagram, Facebook, Airbnb, Discord; Kotlin Multiplatform có Netflix, Philips.",
       "trap": "",
       "difficulty": "medium",
@@ -353,12 +353,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Theo Slide Chương 1 (P9), **React Native** xây dựng giao diện theo mô hình nào và sử dụng công cụ hệ sinh thái nổi bật nào?",
       "options": [
-        "Widget-based kết hợp DartPad",
-        "Component-based kết hợp cộng đồng lớn và Expo",
         "XAML khai báo kết hợp Visual Studio",
-        "WebView thuần kết hợp PhoneGap"
+        "WebView thuần kết hợp PhoneGap",
+        "Component-based kết hợp cộng đồng lớn và Expo",
+        "Widget-based kết hợp DartPad"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 1 (P9): React Native của Facebook dùng JavaScript/React, theo mô hình Component-based, hỗ trợ Native Modules, Hot Reload và hệ sinh thái Expo.",
       "trap": "",
       "difficulty": "medium",
@@ -370,12 +370,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Trong bảng so sánh tổng quan (Slide Chương 1, P12), công nghệ nào hỗ trợ đầy đủ cả **Android, iOS, Web và Desktop (Windows, macOS, Linux)** ngay từ nền tảng chính?",
       "options": [
-        "Flutter",
         "React Native (không cần Expo)",
         "Kotlin Multiplatform (đầy đủ UI Desktop)",
+        "Flutter",
         "Chỉ có Native"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Slide Chương 1 (P8, P12): Flutter hỗ trợ đa nền tảng toàn diện gồm Android, iOS, Web và Desktop (Windows, macOS, Linux).",
       "trap": "",
       "difficulty": "medium",
@@ -387,12 +387,12 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Theo Slide Chương 1 (P4), nhược điểm chính của phát triển **Native** so với Cross-platform là gì?",
       "options": [
-        "Hiệu năng thấp và giao diện giật lag",
-        "Không thể truy cập các API phần cứng thiết bị",
         "Thời gian phát triển lâu, chi phí cao và phải duy trì codebase riêng biệt cho từng hệ điều hành",
+        "Không thể truy cập các API phần cứng thiết bị",
+        "Hiệu năng thấp và giao diện giật lag",
         "Không hỗ trợ Android và iOS"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Slide Chương 1 (P4): Native đòi hỏi đội ngũ chuyên biệt từng OS với codebase riêng biệt nên tốn nhiều thời gian và chi phí cao.",
       "trap": "",
       "difficulty": "medium",
@@ -404,15 +404,15 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Theo Slide Chương 1 (P3), những phát biểu nào sau đây đúng về **lợi ích và thách thức** của Lập trình Đa nền tảng?",
       "options": [
-        "Tiết kiệm thời gian và chi phí phát triển nhờ dùng chung một codebase",
         "Đảm bảo tính nhất quán trải nghiệm người dùng trên nhiều nền tảng",
-        "Cần thiết kế/biên dịch phù hợp từng nền tảng và hiệu quả có thể khác nhau do API",
-        "Luôn loại bỏ hoàn toàn mọi khác biệt giữa phần cứng và hệ điều hành mà không cần cấu hình"
+        "Luôn loại bỏ hoàn toàn mọi khác biệt giữa phần cứng và hệ điều hành mà không cần cấu hình",
+        "Tiết kiệm thời gian và chi phí phát triển nhờ dùng chung một codebase",
+        "Cần thiết kế/biên dịch phù hợp từng nền tảng và hiệu quả có thể khác nhau do API"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 1 (P3): Lợi ích là tiết kiệm thời gian, chi phí và nhất quán trải nghiệm; thách thức là vẫn cần thiết kế/biên dịch cho từng nền tảng và hiệu quả có thể khác nhau do API.",
       "trap": "",
@@ -425,15 +425,15 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Theo Slide Chương 1 (P8), những ưu điểm nổi bật nào thuộc về **Flutter**?",
       "options": [
-        "Hot Reload giúp xem thay đổi tức thì",
+        "Bắt buộc viết giao diện bằng ngôn ngữ XAML trong Visual Studio",
         "Widget-based tạo giao diện tùy biến cao, mượt mà",
-        "Đa nền tảng toàn diện: Android, iOS, Web, Desktop (Windows, macOS, Linux)",
-        "Bắt buộc viết giao diện bằng ngôn ngữ XAML trong Visual Studio"
+        "Hot Reload giúp xem thay đổi tức thì",
+        "Đa nền tảng toàn diện: Android, iOS, Web, Desktop (Windows, macOS, Linux)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 1 (P8): Flutter có ưu điểm Hot Reload, Widget-based, đa nền tảng toàn diện (Android, iOS, Web, Desktop) và cộng đồng/thư viện phong phú. XAML + Visual Studio là đặc trưng của Xamarin/.NET MAUI.",
       "trap": "",
@@ -446,14 +446,14 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Những ứng dụng tiêu biểu nào sau đây được nêu trong Slide Chương 1 là xây dựng bằng **React Native**?",
       "options": [
-        "Instagram và Facebook",
         "Airbnb và Discord",
         "Google Ads và Reflectly",
+        "Instagram và Facebook",
         "Netflix và Philips"
       ],
       "answer": [
         0,
-        1
+        2
       ],
       "explain": "Slide Chương 1 (P9): Ứng dụng tiêu biểu của React Native gồm Instagram, Facebook, Airbnb, Discord. Google Ads/Reflectly là Flutter; Netflix/Philips là Kotlin Multiplatform.",
       "trap": "",
@@ -466,15 +466,15 @@ const APP_DATA = {
       "cat": "c1",
       "question": "Những đặc điểm nào sau đây đúng với **Xamarin / .NET MAUI** theo Slide Chương 1 (P11–P12)?",
       "options": [
-        "Do Microsoft phát triển, sử dụng C# và .NET",
         "Hỗ trợ chia sẻ mã nguồn cho Android, iOS, Windows, macOS",
+        "Chỉ dùng để chia sẻ logic, hoàn toàn không hỗ trợ chia sẻ giao diện",
         "Sử dụng XAML để định nghĩa UI khai báo và tích hợp mạnh với Visual Studio",
-        "Chỉ dùng để chia sẻ logic, hoàn toàn không hỗ trợ chia sẻ giao diện"
+        "Do Microsoft phát triển, sử dụng C# và .NET"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 1 (P11–P12): Xamarin/.NET MAUI dùng C#/.NET, XAML, tích hợp Visual Studio, hỗ trợ Hot Reload, Native API Access và tái sử dụng mã gần như toàn bộ cho Android, iOS, Windows, macOS.",
       "trap": "",
@@ -488,14 +488,14 @@ const APP_DATA = {
       "question": "Những định hướng tương lai nào của công nghệ đa nền tảng được nêu trong Slide Chương 1 (P6)?",
       "options": [
         "Tăng hiệu năng, đạt mức gần Native",
-        "Tích hợp AI/ML và AR/VR",
         "Hỗ trợ nhiều thiết bị chuyên dụng hơn (IoT, TV, hệ thống nhúng)",
-        "Thay thế hoàn toàn hệ điều hành Android và iOS bằng WebView"
+        "Thay thế hoàn toàn hệ điều hành Android và iOS bằng WebView",
+        "Tích hợp AI/ML và AR/VR"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 1 (P6): Định hướng tương lai gồm tăng hiệu năng gần Native, tích hợp AI/ML & AR/VR, mở rộng sang thiết bị chuyên dụng (IoT, TV, nhúng) và đồng bộ UI/UX linh hoạt.",
       "trap": "",
@@ -508,15 +508,15 @@ const APP_DATA = {
       "cat": "c1",
       "question": "So sánh **Hybrid** và **Cross-platform** theo Slide Chương 1 (P4), những nhận định nào sau đây là ĐÚNG?",
       "options": [
-        "Hybrid chạy HTML/CSS/JS trong WebView nên hiệu năng thấp và không mượt",
+        "Hybrid yêu cầu viết codebase riêng biệt cho từng hệ điều hành như Native",
         "Cross-platform (Flutter, React Native, .NET MAUI) cho hiệu năng gần Native và tốt hơn Hybrid",
-        "Cross-platform có khả năng truy cập phần cứng/API tốt hơn Hybrid",
-        "Hybrid yêu cầu viết codebase riêng biệt cho từng hệ điều hành như Native"
+        "Hybrid chạy HTML/CSS/JS trong WebView nên hiệu năng thấp và không mượt",
+        "Cross-platform có khả năng truy cập phần cứng/API tốt hơn Hybrid"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 1 (P4): Cả Hybrid và Cross-platform đều dùng một codebase, nhưng Hybrid chạy trong WebView nên hiệu năng thấp và truy cập HW/API hạn chế hơn Cross-platform.",
       "trap": "",
@@ -550,12 +550,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Theo Slide Chương 2 (P4), Google công bố ngôn ngữ **Dart** lần đầu tiên vào thời điểm nào và tại sự kiện nào?",
       "options": [
+        "Tháng 05/2015 tại Android Dev Summit",
         "Tháng 10/2011 tại hội nghị Goto Conference",
-        "Tháng 11/2013 tại Google I/O",
         "Tháng 08/2018 tại Flutter Live",
-        "Tháng 05/2015 tại Android Dev Summit"
+        "Tháng 11/2013 tại Google I/O"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 2 (P4): Google công bố Dart vào tháng 10/2011 tại Goto Conference (ban đầu hướng tới ngôn ngữ client cho web); Dart 1.0 ra mắt 11/2013; năm 2015 định hướng cho Flutter; Dart 2.0 ra mắt 08/2018.",
       "trap": "",
       "difficulty": "medium",
@@ -567,10 +567,10 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Lệnh nào sau đây được dùng trong terminal để biên dịch **AOT (Ahead-Of-Time)** tệp `hello.dart` thành tệp thực thi độc lập (`hello.exe` / `hello.out`)?",
       "options": [
-        "`dart run hello.dart`",
-        "`dart compile exe hello.dart`",
         "`dart --version hello.dart`",
-        "`dart jit build hello.dart`"
+        "`dart compile exe hello.dart`",
+        "`dart jit build hello.dart`",
+        "`dart run hello.dart`"
       ],
       "answer": 1,
       "explain": "Slide Chương 2 (P11): `dart run hello.dart` (hoặc `dart hello.dart`) chạy trên Dart VM (JIT), còn `dart compile exe hello.dart` biên dịch AOT sinh file thực thi độc lập tối ưu hiệu suất khi phát hành.",
@@ -584,12 +584,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Công cụ trực tuyến chính thức nào cho phép biên dịch và chạy thử mã Dart ngay trên trình duyệt mà không cần cài đặt SDK?",
       "options": [
+        "FlutterWeb IDE",
         "DartPad (`dartpad.dev`)",
         "DartVM Cloud",
-        "PubStudio",
-        "FlutterWeb IDE"
+        "PubStudio"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 2 (P8): DartPad (`dartpad.dev`) là công cụ chạy trực tuyến không cần cài đặt, thích hợp để thực hành nhanh bên cạnh VS Code và Android Studio / IntelliJ IDEA.",
       "trap": "",
       "difficulty": "medium",
@@ -602,11 +602,11 @@ const APP_DATA = {
       "question": "Mọi chương trình Dart bắt đầu thực thi từ hàm nào và hàm này có thể nhận tham số kiểu gì?",
       "options": [
         "Hàm `start()`, nhận `String arg`",
-        "Hàm `main()`, không nhận tham số hoặc nhận `List<String> args`",
+        "Hàm `init()`, luôn trả về `int`",
         "Hàm `run()`, bắt buộc nhận `int argc`",
-        "Hàm `init()`, luôn trả về `int`"
+        "Hàm `main()`, không nhận tham số hoặc nhận `List<String> args`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P12): Mọi chương trình Dart đều bắt đầu thực thi từ hàm `main()`, có thể không nhận tham số hoặc nhận `List<String> args`.",
       "trap": "",
       "difficulty": "medium",
@@ -618,12 +618,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Sự khác biệt cơ bản giữa từ khóa `final` và `const` khi khai báo biến không đổi trong Dart (Slide Chương 2, P15) là gì?",
       "options": [
-        "`final` chỉ dùng cho `int`, còn `const` chỉ dùng cho `String`",
         "`final` cho phép gán lại nhiều lần, còn `const` chỉ gán 1 lần",
-        "`final` gán một lần rồi không đổi (tại runtime), còn `const` là hằng số bất biến phải xác định tại thời điểm biên dịch (compile-time)",
-        "`final` và `const` hoàn toàn giống nhau ở mọi trường hợp"
+        "`final` và `const` hoàn toàn giống nhau ở mọi trường hợp",
+        "`final` chỉ dùng cho `int`, còn `const` chỉ dùng cho `String`",
+        "`final` gán một lần rồi không đổi (tại runtime), còn `const` là hằng số bất biến phải xác định tại thời điểm biên dịch (compile-time)"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Slide Chương 2 (P15): `final` gán một lần sau đó không đổi; `const` là hằng số bất biến được khởi tạo tại thời điểm biên dịch (compile-time).",
       "trap": "",
       "difficulty": "medium",
@@ -635,12 +635,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Đoạn mã sau in ra kết quả gì?\n```dart\nvar a = [1, 2, 3];\nvar b = a;\nb.add(4);\nprint(a);\n```",
       "options": [
-        "`[1, 2, 3]`",
-        "`[1, 2, 3, 4]`",
+        "Lỗi biên dịch vì không thể gán `b = a`",
         "`[4]`",
-        "Lỗi biên dịch vì không thể gán `b = a`"
+        "`[1, 2, 3]`",
+        "`[1, 2, 3, 4]`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P16): Biến danh sách hoạt động theo cơ chế tham chiếu — `b` và `a` trỏ đến cùng một vùng nhớ (không sao chép), nên thay đổi qua `b` cũng làm thay đổi `a`.",
       "trap": "",
       "difficulty": "medium",
@@ -652,12 +652,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Từ khóa `late` khi khai báo biến trong Dart (Slide Chương 2, P17) có tác dụng gì?",
       "options": [
+        "Biến tự động nhận giá trị `null` nếu chưa gán",
         "Cho phép biến đổi kiểu dữ liệu tự do trong runtime",
         "Cho phép khai báo biến chưa cần khởi tạo ngay, nhưng bắt buộc phải gán giá trị trước khi sử dụng",
-        "Biến tự động nhận giá trị `null` nếu chưa gán",
         "Tự động biến một biến cục bộ thành biến toàn cục"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P17): `late` cho phép khai báo biến non-nullable chưa cần khởi tạo ngay, nhưng phải gán giá trị trước khi sử dụng.",
       "trap": "",
       "difficulty": "medium",
@@ -670,8 +670,8 @@ const APP_DATA = {
       "question": "Đoạn mã sau có hợp lệ trong Dart không?\n```dart\ndynamic dyn = 123;\ndyn = \"Dynamic\";\ndyn = 1.12345;\n```",
       "options": [
         "Hợp lệ, vì `dynamic` cho phép biến nhận mọi kiểu dữ liệu trong runtime",
-        "Lỗi biên dịch ở dòng 2 vì `dyn` đã bị khóa kiểu `int`",
         "Lỗi biên dịch ở dòng 3 vì không thể gán `double` cho chuỗi",
+        "Lỗi biên dịch ở dòng 2 vì `dyn` đã bị khóa kiểu `int`",
         "Chỉ hợp lệ nếu thay `dynamic` bằng `var`"
       ],
       "answer": 0,
@@ -686,12 +686,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Trong hệ thống kiểu dữ liệu cơ bản của Dart (Slide Chương 2, P18), kiểu dữ liệu nào là kiểu số tổng quát có thể chứa **cả `int` lẫn `double`**?",
       "options": [
-        "`number`",
         "`num`",
         "`float`",
+        "`number`",
         "`decimal`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P18): `int` là số nguyên 64-bit, `double` là số thực dấu chấm động 64-bit, còn `num` là kiểu số tổng quát có thể chứa cả `int` hoặc `double`.",
       "trap": "",
       "difficulty": "medium",
@@ -720,12 +720,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Sự khác nhau giữa `print()` và `stdout.write()` khi xuất dữ liệu ra console là gì?",
       "options": [
-        "`print()` không in được số, còn `stdout.write()` in được mọi kiểu",
         "`print()` tự động thêm ký tự xuống dòng (`\\n`), còn `stdout.write()` in không xuống dòng",
-        "`stdout.write()` tự động xuống dòng, còn `print()` không xuống dòng",
-        "`print()` yêu cầu import `dart:io`, còn `stdout.write()` thuộc `dart:core`"
+        "`print()` không in được số, còn `stdout.write()` in được mọi kiểu",
+        "`print()` yêu cầu import `dart:io`, còn `stdout.write()` thuộc `dart:core`",
+        "`stdout.write()` tự động xuống dòng, còn `print()` không xuống dòng"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P23, P25): `print()` thuộc `dart:core` và tự động thêm `\\n`; `stdout.write()` thuộc `dart:io` in không xuống dòng (muốn xuống dòng dùng `stdout.writeln()`).",
       "trap": "",
       "difficulty": "medium",
@@ -737,12 +737,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Kiểu trả về của hàm `stdin.readLineSync()` trong Dart là gì?",
       "options": [
-        "`String` (không bao giờ null)",
-        "`String?` (có thể `null` nếu gặp EOF)",
+        "`Future<String>`",
         "`int?`",
-        "`Future<String>`"
+        "`String` (không bao giờ null)",
+        "`String?` (có thể `null` nếu gặp EOF)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P26): `stdin.readLineSync()` là thao tác đồng bộ đọc một dòng từ console và trả về `String?` (có thể là `null` nếu gặp EOF).",
       "trap": "",
       "difficulty": "medium",
@@ -754,12 +754,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Trong String Interpolation của Dart (Slide Chương 2, P24), biểu thức nào sau đây là **ĐÚNG cú pháp** để in độ dài chuỗi `name`?",
       "options": [
-        "`print('Length: $name.length');`",
-        "`print('Length: ${name.length}');`",
+        "`print('Length: %(name.length)');`",
         "`print('Length: #{name.length}');`",
-        "`print('Length: %(name.length)');`"
+        "`print('Length: ${name.length}');`",
+        "`print('Length: $name.length');`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P24): Với biến đơn dùng `$name`, còn với biểu thức hoặc truy cập thuộc tính như `name.length`, `2024 - age` bắt buộc phải bọc trong `${...}`.",
       "trap": "",
       "difficulty": "medium",
@@ -772,9 +772,9 @@ const APP_DATA = {
       "question": "Theo cơ chế **An toàn Null (Null Safety)** của Dart (Slide Chương 2, P30–P31), đoạn mã nào sau đây sẽ gây **lỗi biên dịch**?",
       "options": [
         "`int a = 1; print(a);`",
-        "`String? nullableName; print(nullableName);`",
+        "`String? s = null; s = 'Dart';`",
         "`int b; print(b);`",
-        "`String? s = null; s = 'Dart';`"
+        "`String? nullableName; print(nullableName);`"
       ],
       "answer": 2,
       "explain": "Slide Chương 2 (P31): Theo mặc định biến là Non-Nullable nên phải được khởi tạo trước khi sử dụng; khai báo `int b;` rồi gọi `print(b);` khi chưa gán sẽ gây lỗi biên dịch.",
@@ -788,12 +788,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Đoạn mã sau in ra kết quả gì?\n```dart\nString? nullableString;\nprint(nullableString?.length);\nprint(nullableString ?? 'Default');\n```",
       "options": [
-        "`0` và `'Default'`",
         "`null` và `'Default'`",
+        "`0` và `'Default'`",
         "Lỗi runtime ở dòng 2 và `'Default'`",
         "`null` và `null`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P33): Toán tử `?.` trả về `null` khi đối tượng là `null` (không gây lỗi); toán tử `??` trả về giá trị mặc định `'Default'` khi vế trái là `null`.",
       "trap": "",
       "difficulty": "medium",
@@ -805,12 +805,12 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Điều gì xảy ra khi thực thi `nullableString!.length` nếu tại thời điểm chạy `nullableString` thực sự mang giá trị `null`?",
       "options": [
-        "Trả về `0`",
         "Trả về `null`",
-        "Gây ra lỗi runtime (Null check operator used on a null value)",
-        "Trình biên dịch tự động đổi thành chuỗi rỗng `''`"
+        "Trình biên dịch tự động đổi thành chuỗi rỗng `''`",
+        "Trả về `0`",
+        "Gây ra lỗi runtime (Null check operator used on a null value)"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Slide Chương 2 (P32–P33): Toán tử `!` (Assertion operator) khẳng định với trình biên dịch biến không null; nếu biến thực sự null lúc chạy sẽ ném lỗi runtime.",
       "trap": "",
       "difficulty": "medium",
@@ -823,11 +823,11 @@ const APP_DATA = {
       "question": "Với `int a = 10; int b = 3;`, kết quả của `a / b`, `a ~/ b` và `a % b` trong Dart lần lượt là gì?",
       "options": [
         "`3`, `3.333...`, `1`",
-        "`3.333...` (kiểu `double`), `3` (kiểu `int`), `1` (kiểu `int`)",
         "`3`, `3`, `1`",
+        "`3.333...` (kiểu `double`), `3` (kiểu `int`), `1` (kiểu `int`)",
         "`3.333...`, `1`, `3`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P35): Trong Dart, `/` luôn là phép chia thực trả về `double`, `~/` là phép chia lấy nguyên, và `%` là phép chia lấy dư.",
       "trap": "",
       "difficulty": "medium",
@@ -857,9 +857,9 @@ const APP_DATA = {
       "question": "Kết quả của đoạn mã logic sau là gì?\n```dart\nbool isSunny = true;\nbool isWarm = false;\nprint(isSunny && isWarm);\nprint(isSunny || isWarm);\nprint(!isSunny);\n```",
       "options": [
         "`false`, `true`, `false`",
+        "`true`, `true`, `false`",
         "`true`, `false`, `false`",
-        "`false`, `false`, `true`",
-        "`true`, `true`, `false`"
+        "`false`, `false`, `true`"
       ],
       "answer": 0,
       "explain": "Slide Chương 2 (P38): `true && false` là `false`, `true || false` là `true`, `!true` là `false`.",
@@ -873,10 +873,10 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Khi đọc tuổi người dùng nhập từ bàn phím bằng `stdin.readLineSync()`, cách xử lý nào đúng theo khuyến nghị trong Slide Chương 2 (P27)?",
       "options": [
-        "Gán trực tiếp `int age = stdin.readLineSync();` vì Dart tự ép kiểu",
+        "Dùng `print.parse()` để đọc số nguyên",
         "Chuyển đổi chuỗi bằng `int.parse(ageInput ?? '0')` đặt trong khối `try-catch` để bắt lỗi định dạng",
         "Dùng toán tử `as int` để ép trực tiếp chuỗi thành số nguyên",
-        "Dùng `print.parse()` để đọc số nguyên"
+        "Gán trực tiếp `int age = stdin.readLineSync();` vì Dart tự ép kiểu"
       ],
       "answer": 1,
       "explain": "Slide Chương 2 (P27): Input từ console luôn là `String?`, cần chuyển bằng `int.parse()` / `double.parse()` và bọc trong `try-catch` để xử lý ngoại lệ khi người dùng nhập sai định dạng.",
@@ -909,13 +909,13 @@ const APP_DATA = {
       "options": [
         "Dart VM là môi trường chạy mã Dart trong quá trình phát triển",
         "Biên dịch JIT (Just-In-Time) giúp debug nhanh và sửa đổi trực tiếp khi phát triển",
-        "Biên dịch AOT (Ahead-Of-Time) tối ưu hiệu suất khi phát hành ứng dụng",
-        "Dart chỉ hỗ trợ chạy trên trình duyệt Web, không chạy được trên Mobile hay Desktop"
+        "Dart chỉ hỗ trợ chạy trên trình duyệt Web, không chạy được trên Mobile hay Desktop",
+        "Biên dịch AOT (Ahead-Of-Time) tối ưu hiệu suất khi phát hành ứng dụng"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 2 (P5, P11): Dart chạy đa nền tảng (Web, Mobile, Desktop), dùng JIT trên Dart VM khi phát triển và AOT (`dart compile exe`) khi phát hành.",
       "trap": "",
@@ -929,14 +929,14 @@ const APP_DATA = {
       "question": "Theo Slide Chương 2 (P7–P8), những cách cài đặt và môi trường lập trình Dart hợp lệ nào được giới thiệu?",
       "options": [
         "Cài Dart SDK qua `choco install dart-sdk` (Windows) hoặc `brew install dart` (macOS)",
-        "Cài Dart gián tiếp thông qua Flutter SDK (đã tích hợp sẵn Dart)",
         "Lập trình với VS Code (cài extension Dart/Flutter), Android Studio/IntelliJ IDEA hoặc DartPad trực tuyến",
-        "Chỉ có thể viết mã Dart trên hệ điều hành macOS bằng Xcode"
+        "Chỉ có thể viết mã Dart trên hệ điều hành macOS bằng Xcode",
+        "Cài Dart gián tiếp thông qua Flutter SDK (đã tích hợp sẵn Dart)"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 2 (P7–P8): Dart hỗ trợ Windows/macOS/Linux, tích hợp sẵn trong Flutter SDK và lập trình tốt trên VS Code, Android Studio/IntelliJ và DartPad.",
       "trap": "",
@@ -971,8 +971,8 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **biến, phạm vi và tham chiếu** trong Dart (Slide Chương 2, P14–P17)?",
       "options": [
         "Từ khóa `var` cho phép trình biên dịch tự suy luận kiểu dữ liệu",
-        "Biến toàn cục khai báo ngoài hàm, dùng trong toàn chương trình; biến cục bộ chỉ tồn tại trong hàm/khối lệnh",
         "Gán `var b = a;` với danh sách tạo tham chiếu cùng vùng nhớ chứ không sao chép mảng mới",
+        "Biến toàn cục khai báo ngoài hàm, dùng trong toàn chương trình; biến cục bộ chỉ tồn tại trong hàm/khối lệnh",
         "Biến khai báo bằng `const` có thể gán lại giá trị mới bất kỳ lúc nào trong runtime"
       ],
       "answer": [
@@ -980,7 +980,7 @@ const APP_DATA = {
         1,
         2
       ],
-      "explain": "Slide Chương 2 (P14–P16): `const` là hằng số bất biến lúc biên dịch nên không thể gán lại trong runtime; ba phát biểu đầu hoàn toàn chính xác.",
+      "explain": "Slide Chương 2 (P14–P16): `const` là hằng số bất biến lúc biên dịch nên không thể gán lại trong runtime; ba phát biểu còn lại đều chính xác.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -1013,14 +1013,14 @@ const APP_DATA = {
       "question": "Những câu lệnh String Interpolation nào sau đây cho kết quả hợp lệ khi `String name = 'Alice'; int age = 25;`?",
       "options": [
         "`print('Name: $name');`",
-        "`print('Birth year: ${2024 - age}');`",
         "`print('Name length: ${name.length}');`",
-        "`print('Age next year: $age + 1');` (muốn in ra `26`)"
+        "`print('Age next year: $age + 1');` (muốn in ra `26`)",
+        "`print('Birth year: ${2024 - age}');`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 2 (P24): `$age + 1` sẽ in chuỗi `'25 + 1'` chứ không tính thành `26`; muốn tính biểu thức phải viết `${age + 1}`.",
       "trap": "",
@@ -1034,14 +1034,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **Null Safety** trong Dart (Slide Chương 2, P30–P33)?",
       "options": [
         "Mặc định mọi biến là Non-Nullable (không được phép chứa `null`)",
-        "Thêm dấu `?` sau kiểu dữ liệu (vd `String?`) để khai báo biến Nullable",
+        "Toán tử `!` luôn an toàn và tự động thay thế `null` bằng chuỗi rỗng",
         "Toán tử `?.` trả về `null` nếu đối tượng là `null` thay vì ném lỗi",
-        "Toán tử `!` luôn an toàn và tự động thay thế `null` bằng chuỗi rỗng"
+        "Thêm dấu `?` sau kiểu dữ liệu (vd `String?`) để khai báo biến Nullable"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P30–P33): Toán tử `!` (Assertion operator) KHÔNG an toàn nếu biến là `null` — nó sẽ ném lỗi runtime ngay lập tức.",
       "trap": "",
@@ -1055,14 +1055,14 @@ const APP_DATA = {
       "question": "Trong các toán tử sau (Slide Chương 2, P32 & P36), những toán tử nào thuộc nhóm **xử lý Null (Null-aware / Null Safety)**?",
       "options": [
         "`?.` (Null-aware access)",
+        "`~/` (Chia lấy nguyên)",
         "`??` (If-null operator)",
-        "`??=` (Gán giá trị nếu biến đang là `null`)",
-        "`~/` (Chia lấy nguyên)"
+        "`??=` (Gán giá trị nếu biến đang là `null`)"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P32, P36): `?.`, `??`, `!` và `??=` là các toán tử xử lý Null; `~/` là toán tử số học chia lấy nguyên.",
       "trap": "",
@@ -1075,15 +1075,15 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Cho `int x = 10; int y = 4;`. Những biểu thức nào sau đây trả về kết quả đúng?",
       "options": [
+        "`x / y == 2` (kiểu `int`)",
         "`x / y == 2.5`",
         "`x ~/ y == 2`",
-        "`x % y == 2`",
-        "`x / y == 2` (kiểu `int`)"
+        "`x % y == 2`"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P35): `10 / 4` trả về `2.5` (double), `10 ~/ 4` trả về `2` (int), `10 % 4` trả về `2` (int).",
       "trap": "",
@@ -1096,10 +1096,10 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Những nhóm toán tử cơ bản nào được trình bày trong phần *Các toán tử cơ bản* của Slide Chương 2 (P35–P38)?",
       "options": [
-        "Toán tử số học (`+`, `-`, `*`, `/`, `%`, `~/`)",
-        "Toán tử gán (`=`, `+=`, `-=`, `*=`, `/=`, `??=`)",
         "Toán tử so sánh (`==`, `!=`, `>`, `<`, `>=`, `<=`)",
-        "Toán tử logic (`&&`, `||`, `!`)"
+        "Toán tử logic (`&&`, `||`, `!`)",
+        "Toán tử số học (`+`, `-`, `*`, `/`, `%`, `~/`)",
+        "Toán tử gán (`=`, `+=`, `-=`, `*=`, `/=`, `??=`)"
       ],
       "answer": [
         0,
@@ -1118,15 +1118,15 @@ const APP_DATA = {
       "cat": "c2",
       "question": "Khi chuyển đổi dữ liệu đầu vào từ console trong ví dụ máy tính / nhập tuổi (Slide Chương 2, P27–P28), những thao tác nào được sử dụng?",
       "options": [
+        "Dùng `stdout.readInt()` để đọc trực tiếp số nguyên",
         "Đọc chuỗi nhập từ bàn phím bằng `stdin.readLineSync()`",
-        "Dùng toán tử `?? '0'` để cung cấp giá trị dự phòng khi chuỗi nhập là `null`",
         "Dùng `int.parse()` hoặc `double.parse()` để chuyển chuỗi sang số",
-        "Dùng `stdout.readInt()` để đọc trực tiếp số nguyên"
+        "Dùng toán tử `?? '0'` để cung cấp giá trị dự phòng khi chuỗi nhập là `null`"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P27–P28): Không có hàm `stdout.readInt()`; chuẩn Dart đọc bằng `stdin.readLineSync()`, dự phòng với `?? '0'` và chuyển bằng `int.parse()` / `double.parse()`.",
       "trap": "",
@@ -1139,12 +1139,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Trong Dart, mục đích chính của **Kiểu tổng quát (Generics `<T>`)** (Slide Chương 2, P40) là gì?",
       "options": [
-        "Tắt kiểm tra kiểu dữ liệu để mọi biến thành `dynamic`",
         "Cho phép định nghĩa lớp/hàm làm việc với nhiều kiểu dữ liệu khác nhau, giúp tái sử dụng mã và đảm bảo an toàn kiểu (type safety)",
+        "Thay thế hoàn toàn vòng lặp `for` và `while`",
         "Chỉ dùng để tăng tốc độ in chuỗi trên console",
-        "Thay thế hoàn toàn vòng lặp `for` và `while`"
+        "Tắt kiểm tra kiểu dữ liệu để mọi biến thành `dynamic`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P40–P41): Generics dùng ký hiệu `<T>` (placeholder), ví dụ `class Cache<T>`, giúp tái sử dụng mã nguồn và đảm bảo an toàn kiểu (type safety).",
       "trap": "",
       "difficulty": "medium",
@@ -1156,12 +1156,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Cho lớp `Cache<T>` trong Slide Chương 2 (P41), câu lệnh nào sau đây khởi tạo đúng một bộ nhớ đệm chỉ lưu trữ số nguyên?",
       "options": [
-        "`var intCache = Cache<int>();`",
-        "`var intCache = Cache(int);`",
         "`var intCache = Cache[int]();`",
-        "`var intCache = generic Cache<int>;`"
+        "`var intCache = Cache<int>();`",
+        "`var intCache = generic Cache<int>;`",
+        "`var intCache = Cache(int);`"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 2 (P41): Truyền tham số kiểu trong cặp ngoặc nhọn `<int>`: `var intCache = Cache<int>();`.",
       "trap": "",
       "difficulty": "medium",
@@ -1173,12 +1173,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Phát biểu nào sau đây mô tả đúng về **`List<E>`** trong Dart (Slide Chương 2, P42)?",
       "options": [
-        "Không cho phép phần tử trùng lặp và không có thứ tự",
         "Lưu các phần tử có thứ tự, truy cập theo chỉ số bắt đầu từ 0 và cho phép phần tử trùng lặp",
-        "Chỉ lưu trữ các cặp khóa – giá trị (key-value)",
-        "Chỉ số phần tử đầu tiên luôn bắt đầu từ 1"
+        "Không cho phép phần tử trùng lặp và không có thứ tự",
+        "Chỉ số phần tử đầu tiên luôn bắt đầu từ 1",
+        "Chỉ lưu trữ các cặp khóa – giá trị (key-value)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P42): `List<E>` là danh sách có thứ tự, đánh chỉ số từ 0, cho phép phần tử trùng lặp và mặc định có thể thay đổi kích thước động (growable).",
       "trap": "",
       "difficulty": "medium",
@@ -1190,12 +1190,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Đoạn mã sau in ra kết quả gì?\n```dart\nList<String> fruits = ['Apple', 'Banana'];\nfruits.add('Orange');\nfruits.insert(1, 'Mango');\nfruits.remove('Banana');\nprint(fruits);\n```",
       "options": [
-        "`[Apple, Mango, Orange]`",
         "`[Mango, Apple, Orange]`",
         "`[Apple, Orange, Mango]`",
-        "`[Apple, Banana, Mango, Orange]`"
+        "`[Apple, Banana, Mango, Orange]`",
+        "`[Apple, Mango, Orange]`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 2 (P44): Sau `add('Orange')` là `['Apple', 'Banana', 'Orange']`; sau `insert(1, 'Mango')` là `['Apple', 'Mango', 'Banana', 'Orange']`; sau `remove('Banana')` còn `['Apple', 'Mango', 'Orange']`.",
       "trap": "",
       "difficulty": "medium",
@@ -1207,9 +1207,9 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Trong `List`, sự khác nhau giữa `remove(value)` và `removeAt(index)` là gì?",
       "options": [
-        "`remove()` xóa phần tử tại vị trí chỉ số, còn `removeAt()` xóa theo giá trị",
-        "`remove()` xóa phần tử đầu tiên khớp với giá trị truyền vào, còn `removeAt()` xóa phần tử tại vị trí `index`",
         "`remove()` xóa toàn bộ danh sách, còn `removeAt()` xóa phần tử cuối",
+        "`remove()` xóa phần tử đầu tiên khớp với giá trị truyền vào, còn `removeAt()` xóa phần tử tại vị trí `index`",
+        "`remove()` xóa phần tử tại vị trí chỉ số, còn `removeAt()` xóa theo giá trị",
         "Hai phương thức này hoàn toàn giống nhau"
       ],
       "answer": 1,
@@ -1224,12 +1224,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Với `List<int> numbers = [1, 2, 3, 4, 5, 6];`, biểu thức `numbers.fold(0, (prev, curr) => prev + curr)` trả về giá trị nào?",
       "options": [
+        "`0`",
         "`6`",
         "`21`",
-        "`[1, 2, 3, 4, 5, 6]`",
-        "`0`"
+        "`[1, 2, 3, 4, 5, 6]`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P45): `fold` tích lũy từ giá trị khởi tạo `0`: `0 + 1 + 2 + 3 + 4 + 5 + 6 = 21`.",
       "trap": "",
       "difficulty": "medium",
@@ -1241,12 +1241,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Cách khai báo một **`Set<String>` rỗng** đúng cú pháp trong Dart (Slide Chương 2, P46) là gì?",
       "options": [
+        "`var emptySet = Set[];`",
         "`var emptySet = {};`",
-        "`Set<String> emptySet = <String>{};`",
         "`Set<String> emptySet = [];`",
-        "`var emptySet = Set[];`"
+        "`Set<String> emptySet = <String>{};`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P46): `{}` không chỉ rõ kiểu được hiểu là `Map` rỗng; để tạo `Set` rỗng cần chỉ rõ kiểu như `Set<String> emptySet = <String>{};`.",
       "trap": "",
       "difficulty": "medium",
@@ -1259,11 +1259,11 @@ const APP_DATA = {
       "question": "Cho `Set<int> set1 = {1, 2, 3, 4};` và `Set<int> set2 = {3, 4, 5, 6};`. Kết quả của `set1.intersection(set2)` và `set1.difference(set2)` lần lượt là gì?",
       "options": [
         "`{1, 2, 3, 4, 5, 6}` và `{5, 6}`",
+        "`{3, 4}` và `{5, 6}`",
         "`{3, 4}` và `{1, 2}`",
-        "`{1, 2}` và `{3, 4}`",
-        "`{3, 4}` và `{5, 6}`"
+        "`{1, 2}` và `{3, 4}`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P47–P48): `intersection()` (phép giao) trả về các phần tử chung `{3, 4}`; `difference()` (phép hiệu `set1 - set2`) trả về các phần tử có trong `set1` nhưng không có trong `set2` là `{1, 2}`.",
       "trap": "",
       "difficulty": "medium",
@@ -1275,10 +1275,10 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Kết quả của `[1, 2, 2, 3, 3].toSet()` là gì?",
       "options": [
-        "`[1, 2, 3]` (kiểu `List`)",
-        "`{1, 2, 3}` (kiểu `Set`, tự động loại bỏ phần tử trùng lặp)",
         "`{1, 2, 2, 3, 3}`",
-        "Ném ngoại lệ `StateError` vì có phần tử trùng"
+        "`{1, 2, 3}` (kiểu `Set`, tự động loại bỏ phần tử trùng lặp)",
+        "Ném ngoại lệ `StateError` vì có phần tử trùng",
+        "`[1, 2, 3]` (kiểu `List`)"
       ],
       "answer": 1,
       "explain": "Slide Chương 2 (P46, P48): `Set` chỉ lưu phần tử duy nhất nên `.toSet()` loại bỏ các giá trị trùng lặp và trả về `{1, 2, 3}`.",
@@ -1292,10 +1292,10 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Trong **`Map<K, V>`** (Slide Chương 2, P49), quy tắc về tính duy nhất của khóa (key) và giá trị (value) là gì?",
       "options": [
-        "Cả khóa và giá trị đều phải duy nhất",
+        "Cả khóa và giá trị đều có thể trùng lặp tự do",
         "Mỗi khóa là duy nhất, nhưng giá trị có thể trùng lặp",
-        "Khóa có thể trùng lặp, nhưng giá trị phải duy nhất",
-        "Cả khóa và giá trị đều có thể trùng lặp tự do"
+        "Cả khóa và giá trị đều phải duy nhất",
+        "Khóa có thể trùng lặp, nhưng giá trị phải duy nhất"
       ],
       "answer": 1,
       "explain": "Slide Chương 2 (P49): Trong `Map<K, V>`, mỗi khóa (key) là duy nhất, còn giá trị (value) có thể trùng lặp.",
@@ -1309,10 +1309,10 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Khi biến đổi một `Map` bằng phương thức `scores.map((name, score) => ...)`, hàm callback bắt buộc phải trả về đối tượng kiểu gì?",
       "options": [
-        "`List`",
         "`Set`",
+        "`String`",
         "`MapEntry(key, value)`",
-        "`String`"
+        "`List`"
       ],
       "answer": 2,
       "explain": "Slide Chương 2 (P51): Phương thức `map()` trên `Map` nhận `(key, value)` và trả về từng `MapEntry(newKey, newValue)`.",
@@ -1326,12 +1326,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Kết quả của đoạn mã sử dụng **Null-aware Spread (`...?`)** sau là gì?\n```dart\nList<int>? nullList;\nvar list3 = [0, ...?nullList, 5];\nprint(list3);\n```",
       "options": [
-        "`[0, null, 5]`",
         "`[0, 5]`",
+        "`[]`",
         "Lỗi runtime vì `nullList` là `null`",
-        "`[]`"
+        "`[0, null, 5]`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P52–P53): Toán tử `...?` (null-aware spread) kiểm tra nếu collection là `null` thì bỏ qua an toàn, không chèn `null` và không gây lỗi → kết quả `[0, 5]`.",
       "trap": "",
       "difficulty": "medium",
@@ -1343,12 +1343,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Đoạn mã Collection `if` sau in ra kết quả nào?\n```dart\nbool isAdmin = false;\nvar menu = ['Home', 'Profile', if (isAdmin) 'Admin Panel' else 'Member Page'];\nprint(menu);\n```",
       "options": [
-        "`[Home, Profile, Admin Panel]`",
-        "`[Home, Profile, Member Page]`",
+        "Lỗi cú pháp vì không thể viết `else` trong `List`",
         "`[Home, Profile]`",
-        "Lỗi cú pháp vì không thể viết `else` trong `List`"
+        "`[Home, Profile, Admin Panel]`",
+        "`[Home, Profile, Member Page]`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P53): Collection `if` hỗ trợ cả nhánh `else`; vì `isAdmin == false` nên danh sách kết quả là `[Home, Profile, Member Page]`.",
       "trap": "",
       "difficulty": "medium",
@@ -1360,12 +1360,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Đoạn mã Collection `for` kết hợp `if` sau tạo ra danh sách nào?\n```dart\nvar res = [\n  for (int i = 1; i <= 6; i++)\n    if (i % 2 == 0) i * i\n];\n```",
       "options": [
-        "`[1, 4, 9, 16, 25, 36]`",
         "`[4, 16, 36]`",
         "`[2, 4, 6]`",
-        "`[1, 9, 25]`"
+        "`[1, 9, 25]`",
+        "`[1, 4, 9, 16, 25, 36]`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P55): Vòng lặp lọc các số chẵn từ 1 đến 6 (`2, 4, 6`) rồi bình phương từng số → `[4, 16, 36]`.",
       "trap": "",
       "difficulty": "medium",
@@ -1379,8 +1379,8 @@ const APP_DATA = {
       "options": [
         "`while` chỉ dùng cho số nguyên, `do-while` dùng cho chuỗi",
         "`while` kiểm tra điều kiện trước (có thể chạy 0 lần), còn `do-while` thực thi thân vòng lặp ít nhất 1 lần trước khi kiểm tra điều kiện",
-        "`do-while` không hỗ trợ câu lệnh `break`",
-        "`while` luôn chạy ít nhất 1 lần còn `do-while` có thể không chạy lần nào"
+        "`while` luôn chạy ít nhất 1 lần còn `do-while` có thể không chạy lần nào",
+        "`do-while` không hỗ trợ câu lệnh `break`"
       ],
       "answer": 1,
       "explain": "Slide Chương 2 (P61): `while` kiểm tra điều kiện trước khi chạy; `do-while` chạy thân vòng lặp ít nhất một lần rồi mới kiểm tra điều kiện.",
@@ -1394,12 +1394,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Đoạn mã dùng `break` và `continue` sau in ra các số nào?\n```dart\nfor (int i = 0; i < 10; i++) {\n  if (i == 5) break;\n  if (i % 2 != 0) continue;\n  print(i);\n}\n```",
       "options": [
-        "`0, 2, 4`",
-        "`0, 2, 4, 6, 8`",
         "`1, 3`",
+        "`0, 2, 4, 6, 8`",
+        "`0, 2, 4`",
         "`0, 1, 2, 3, 4`"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Slide Chương 2 (P62): `continue` bỏ qua các số lẻ (`1, 3`), và `break` dừng hẳn vòng lặp khi `i == 5` → chỉ in ra `0, 2, 4`.",
       "trap": "",
       "difficulty": "medium",
@@ -1411,12 +1411,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Trong `switch-case` của Dart (Slide Chương 2, P64), đoạn mã sau in ra gì?\n```dart\nvar x = 1;\nswitch (x) {\n  case 1:\n    print('One');\n    continue two;\n  two:\n  case 2:\n    print('Two');\n    break;\n}\n```",
       "options": [
-        "Chỉ in `One`",
-        "In `One` rồi in tiếp `Two`",
+        "Lỗi biên dịch vì không được dùng `continue` trong `switch`",
         "Chỉ in `Two`",
-        "Lỗi biên dịch vì không được dùng `continue` trong `switch`"
+        "Chỉ in `One`",
+        "In `One` rồi in tiếp `Two`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P64): Dart không tự fall-through, nhưng cho phép nhảy có chủ đích sang một `case` có nhãn bằng lệnh `continue label;` → in `One` rồi nhảy tới nhãn `two:` in tiếp `Two`.",
       "trap": "",
       "difficulty": "medium",
@@ -1428,12 +1428,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Trong `switch-case` của Dart, trường hợp nào sau đây được phép **rơi xuống (fall-through)** sang case tiếp theo?",
       "options": [
-        "Mọi case dù có thân lệnh đều tự rơi xuống nếu bỏ `break`",
         "Chỉ khi case đó trống (không có câu lệnh nào bên trong) để gộp nhiều giá trị cùng xử lý",
+        "Mọi case dù có thân lệnh đều tự rơi xuống nếu bỏ `break`",
         "Dart cấm tuyệt đối cả case trống",
         "Chỉ khi giá trị switch là số thực `double`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P64–P65): Dart yêu cầu các case không được fall-through trừ khi case đó trống (như gộp `case Day.saturday: case Day.sunday:`).",
       "trap": "",
       "difficulty": "medium",
@@ -1445,12 +1445,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Đoạn mã `switch` với Pattern Matching (Slide Chương 2, P66) in ra gì khi `var x = 15;`?\n```dart\nswitch (x) {\n  case < 10: print('Small number');\n  case >= 10 && < 20: print('Medium number');\n  default: print('Large number');\n}\n```",
       "options": [
+        "In cả `Medium number` và `Large number`",
         "`Small number`",
         "`Medium number`",
-        "`Large number`",
-        "In cả `Medium number` và `Large number`"
+        "`Large number`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P66): Dart hiện đại hỗ trợ pattern matching điều kiện quan hệ trong `switch`; `x = 15` khớp `>= 10 && < 20` nên in `Medium number`.",
       "trap": "",
       "difficulty": "medium",
@@ -1462,12 +1462,12 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Kết quả của biểu thức Collection `for` với `Map` sau (Slide Chương 2, P55) là gì?\n```dart\nvar wordLengths = {\n  for (String word in ['dart', 'flutter']) word: word.length\n};\n```",
       "options": [
+        "Lỗi cú pháp vì `for` chỉ dùng được cho `List`",
         "`[4, 7]`",
-        "`{'dart': 4, 'flutter': 7}`",
         "`{'dart', 'flutter'}`",
-        "Lỗi cú pháp vì `for` chỉ dùng được cho `List`"
+        "`{'dart': 4, 'flutter': 7}`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P55): Collection `for` hỗ trợ cả `List`, `Set` và `Map` → tạo ra `{'dart': 4, 'flutter': 7}`.",
       "trap": "",
       "difficulty": "medium",
@@ -1479,15 +1479,15 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Generics** trong Dart (Slide Chương 2, P40–P41)?",
       "options": [
-        "Dùng ký hiệu `<T>` làm kiểu giữ chỗ (placeholder)",
         "Giúp tái sử dụng mã nguồn cho nhiều kiểu dữ liệu khác nhau (vd `Cache<String>`, `Cache<int>`)",
+        "Bắt buộc mọi lớp trong Dart phải có ít nhất 2 tham số kiểu `<K, V>`",
         "Đảm bảo an toàn kiểu (type safety) ngay từ lúc biên dịch",
-        "Bắt buộc mọi lớp trong Dart phải có ít nhất 2 tham số kiểu `<K, V>`"
+        "Dùng ký hiệu `<T>` làm kiểu giữ chỗ (placeholder)"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P40–P41): Generics dùng `<T>` (hoặc nhiều tham số tùy nhu cầu như `Map<K, V>`) để tái sử dụng mã và đảm bảo type safety.",
       "trap": "",
@@ -1500,9 +1500,9 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Những phương thức/thuộc tính nào sau đây dùng để **truy cập hoặc thêm/xóa phần tử trên `List`** theo Slide Chương 2 (P42–P44)?",
       "options": [
-        "`first`, `last`, `length`",
-        "`add()`, `insert()`, `addAll()`",
         "`remove()`, `removeAt()`, `removeLast()`, `clear()`",
+        "`add()`, `insert()`, `addAll()`",
+        "`first`, `last`, `length`",
         "`union()`, `intersection()`, `difference()`"
       ],
       "answer": [
@@ -1521,15 +1521,15 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Những cách nào sau đây hợp lệ để **duyệt hoặc biến đổi `List<int>`** trong Dart (Slide Chương 2, P45)?",
       "options": [
-        "Dùng vòng lặp `for (int num in numbers)` hoặc `for (int i = 0; i < numbers.length; i++)`",
         "Dùng `numbers.forEach((num) => print(num))`",
-        "Dùng `numbers.map(...)`, `numbers.where(...)`, `numbers.fold(...)`",
-        "Dùng `numbers.containsKey(...)`"
+        "Dùng vòng lặp `for (int num in numbers)` hoặc `for (int i = 0; i < numbers.length; i++)`",
+        "Dùng `numbers.containsKey(...)`",
+        "Dùng `numbers.map(...)`, `numbers.where(...)`, `numbers.fold(...)`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 2 (P45, P49): `containsKey()` là phương thức của `Map`; `List` dùng `contains()`, `indexOf()`, `where()`, `map()`, `fold()`, `forEach()`.",
       "trap": "",
@@ -1542,15 +1542,15 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Những đặc điểm nào sau đây ĐÚNG với **`Set<E>`** trong Dart (Slide Chương 2, P46–P48)?",
       "options": [
+        "Truy cập phần tử trực tiếp bằng chỉ số `mySet[0]` giống `List`",
         "Lưu trữ các phần tử duy nhất, thêm phần tử trùng lặp sẽ không làm thay đổi tập hợp",
         "Hiệu quả rất cao cho việc kiểm tra sự tồn tại bằng `contains()`",
-        "Hỗ trợ các phép toán tập hợp `union()`, `intersection()`, `difference()`",
-        "Truy cập phần tử trực tiếp bằng chỉ số `mySet[0]` giống `List`"
+        "Hỗ trợ các phép toán tập hợp `union()`, `intersection()`, `difference()`"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P46–P48): `Set` là tập hợp phần tử duy nhất không truy cập theo toán tử chỉ số `mySet[0]`, mạnh về `contains()` và các phép toán tập hợp.",
       "trap": "",
@@ -1563,15 +1563,15 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Những thuộc tính và phương thức nào sau đây thuộc về **`Map<K, V>`** trong Slide Chương 2 (P49–P51)?",
       "options": [
-        "`containsKey()` và `containsValue()`",
         "`keys`, `values`, `entries`",
-        "`forEach((k, v) { ... })` và `map((k, v) => MapEntry(...))`",
-        "`removeLast()` và `insert(index, element)`"
+        "`containsKey()` và `containsValue()`",
+        "`removeLast()` và `insert(index, element)`",
+        "`forEach((k, v) { ... })` và `map((k, v) => MapEntry(...))`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 2 (P49–P51): `removeLast()` và `insert()` là phương thức của `List`; các mục còn lại đều thuộc `Map`.",
       "trap": "",
@@ -1584,10 +1584,10 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Những tính năng **Collection Literals nâng cao** nào được giới thiệu trong Slide Chương 2 (P52–P55)?",
       "options": [
+        "Collection `for` sinh phần tử bằng vòng lặp cho cả `List`, `Set` và `Map`",
         "Toán tử Spread (`...`) để chèn toàn bộ phần tử từ collection khác",
         "Null-aware Spread (`...?`) an toàn khi collection nguồn có thể `null`",
-        "Collection `if` thêm phần tử theo điều kiện",
-        "Collection `for` sinh phần tử bằng vòng lặp cho cả `List`, `Set` và `Map`"
+        "Collection `if` thêm phần tử theo điều kiện"
       ],
       "answer": [
         0,
@@ -1606,15 +1606,15 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Cho `Set<int> a = {1, 2, 3};` và `Set<int> b = {3, 4};`. Những kết quả nào sau đây là ĐÚNG?",
       "options": [
-        "`a.union(b)` cho `{1, 2, 3, 4}`",
-        "`a.intersection(b)` cho `{3}`",
+        "`b.difference(a)` cho `{1, 2}`",
         "`a.difference(b)` cho `{1, 2}`",
-        "`b.difference(a)` cho `{1, 2}`"
+        "`a.intersection(b)` cho `{3}`",
+        "`a.union(b)` cho `{1, 2, 3, 4}`"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P48): `b.difference(a)` lấy phần tử thuộc `b` nhưng không thuộc `a`, nên phải ra `{4}` chứ không phải `{1, 2}`.",
       "trap": "",
@@ -1628,14 +1628,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **vòng lặp và lệnh điều khiển** trong Dart (Slide Chương 2, P60–P62)?",
       "options": [
         "`for-in` dùng để duyệt qua từng phần tử của một collection",
-        "`do-while` luôn thực thi thân vòng lặp ít nhất một lần",
+        "`while` luôn chạy thân vòng lặp ít nhất một lần kể cả khi điều kiện ban đầu là `false`",
         "`break` thoát ngay khỏi vòng lặp, còn `continue` bỏ qua lần lặp hiện tại để sang lần lặp tiếp theo",
-        "`while` luôn chạy thân vòng lặp ít nhất một lần kể cả khi điều kiện ban đầu là `false`"
+        "`do-while` luôn thực thi thân vòng lặp ít nhất một lần"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P60–P62): `while` kiểm tra điều kiện trước nên nếu điều kiện ban đầu là `false` sẽ chạy 0 lần.",
       "trap": "",
@@ -1648,10 +1648,10 @@ const APP_DATA = {
       "cat": "c3",
       "question": "Theo Slide Chương 2 (P64–P66), câu lệnh **`switch` trong Dart hiện đại** hỗ trợ những tính năng nào sau đây?",
       "options": [
-        "So khớp trực tiếp trên kiểu `String` và `enum`",
         "Gộp nhiều case trống liên tiếp để dùng chung một khối xử lý",
-        "Nhảy có chủ đích tới case khác bằng nhãn kết hợp `continue label;`",
-        "Pattern matching với điều kiện quan hệ như `case >= 10 && < 20:`"
+        "So khớp trực tiếp trên kiểu `String` và `enum`",
+        "Pattern matching với điều kiện quan hệ như `case >= 10 && < 20:`",
+        "Nhảy có chủ đích tới case khác bằng nhãn kết hợp `continue label;`"
       ],
       "answer": [
         0,
@@ -1671,9 +1671,9 @@ const APP_DATA = {
       "question": "Trong ví dụ quản lý danh sách sinh viên (Slide Chương 2, P56–P57), những kỹ thuật nào được kết hợp để xử lý `List<Map<String, dynamic>> students`?",
       "options": [
         "Dùng `scores.fold(0, (sum, score) => sum + score) / scores.length` để tính điểm trung bình",
-        "Dùng `students.where((s) => s['average'] >= 85).toList()` để lọc sinh viên giỏi",
         "Dùng `{for (var s in students) s['age']}` tạo `Set` các độ tuổi duy nhất",
-        "Dùng `{for (var s in students) s['name']: s['average']}` tạo `Map` tên → điểm trung bình"
+        "Dùng `{for (var s in students) s['name']: s['average']}` tạo `Map` tên → điểm trung bình",
+        "Dùng `students.where((s) => s['average'] >= 85).toList()` để lọc sinh viên giỏi"
       ],
       "answer": [
         0,
@@ -1693,11 +1693,11 @@ const APP_DATA = {
       "question": "Khi thực thi `int.parse('abc')` trong Dart, loại ngoại lệ nào sẽ được ném ra?",
       "options": [
         "`RangeError`",
-        "`FormatException`",
         "`StateError`",
-        "`SocketException`"
+        "`SocketException`",
+        "`FormatException`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P69–P70): `FormatException` xảy ra khi dữ liệu sai định dạng, ví dụ parse chuỗi `'abc'` thành số nguyên.",
       "trap": "",
       "difficulty": "medium",
@@ -1709,12 +1709,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Cho `List<int> numbers = [1, 2, 3];`. Khi truy cập `numbers[5]`, Dart sẽ ném ra ngoại lệ nào?",
       "options": [
-        "`FormatException`",
-        "`ArgumentError`",
         "`RangeError`",
-        "`TimeoutException`"
+        "`TimeoutException`",
+        "`ArgumentError`",
+        "`FormatException`"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Slide Chương 2 (P69–P70): Truy cập chỉ số nằm ngoài phạm vi hợp lệ của `List` ném ra `RangeError`.",
       "trap": "",
       "difficulty": "medium",
@@ -1726,12 +1726,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Để định nghĩa một **ngoại lệ tùy chỉnh (Custom Exception)** trong Dart theo Slide Chương 2 (P72), cú pháp chuẩn là gì?",
       "options": [
-        "`class InvalidAgeException implements Exception { ... }`",
-        "`exception InvalidAgeException { ... }`",
+        "`enum InvalidAgeException extends Exception { ... }`",
         "`class InvalidAgeException with Error { ... }`",
-        "`enum InvalidAgeException extends Exception { ... }`"
+        "`exception InvalidAgeException { ... }`",
+        "`class InvalidAgeException implements Exception { ... }`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 2 (P72): Tạo ngoại lệ tùy chỉnh bằng cách khai báo lớp `implements Exception` (thường ghi đè `toString()` để mô tả lỗi).",
       "trap": "",
       "difficulty": "medium",
@@ -1744,11 +1744,11 @@ const APP_DATA = {
       "question": "Trong cấu trúc bắt ngoại lệ của Dart (Slide Chương 2, P73–P74), từ khóa **`on`** dùng để làm gì?",
       "options": [
         "Dùng để ném ngoại lệ ra ngoài hàm",
+        "Dùng để bỏ qua mọi ngoại lệ mà không cần xử lý",
         "Dùng để bắt một loại ngoại lệ cụ thể theo kiểu (vd: `on StateError catch (e)`)",
-        "Dùng để thay thế hoàn toàn khối `finally`",
-        "Dùng để bỏ qua mọi ngoại lệ mà không cần xử lý"
+        "Dùng để thay thế hoàn toàn khối `finally`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P73–P74): `on` bắt ngoại lệ cụ thể theo kiểu, còn `catch(e, stackTrace)` lấy đối tượng ngoại lệ `e` và dấu vết ngăn xếp `stackTrace`.",
       "trap": "",
       "difficulty": "medium",
@@ -1760,9 +1760,9 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Trong `catch (e, s)`, hai tham số `e` và `s` lần lượt đại diện cho thông tin gì?",
       "options": [
-        "`e` là mã lỗi số nguyên, `s` là tên tệp nguồn",
-        "`e` là đối tượng ngoại lệ, `s` là `stackTrace` (dấu vết ngăn xếp lời gọi)",
         "`e` là thông điệp thành công, `s` là đối tượng ngoại lệ",
+        "`e` là đối tượng ngoại lệ, `s` là `stackTrace` (dấu vết ngăn xếp lời gọi)",
+        "`e` là mã lỗi số nguyên, `s` là tên tệp nguồn",
         "`e` là thời gian xảy ra lỗi, `s` là trạng thái bộ nhớ"
       ],
       "answer": 1,
@@ -1777,8 +1777,8 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Đặc tính quan trọng nhất của khối **`finally`** trong xử lý ngoại lệ Dart (Slide Chương 2, P75) là gì?",
       "options": [
-        "Chỉ chạy khi có ngoại lệ xảy ra",
         "Chỉ chạy khi KHÔNG có ngoại lệ xảy ra",
+        "Chỉ chạy khi có ngoại lệ xảy ra",
         "Luôn được thực thi bất kể có ngoại lệ hay không, ngay cả khi có lệnh `return` trong `try` hoặc `catch`",
         "Bị bỏ qua nếu gặp `on FileSystemException`"
       ],
@@ -1794,12 +1794,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Để xử lý lỗi trong chuỗi `Future` hoặc trên một `Stream` theo Slide Chương 2 (P77–P78), ta lần lượt dùng hai phương thức nào?",
       "options": [
-        "`Future.onError()` và `Stream.tryCatch()`",
-        "`Future.catchError()` và `Stream.handleError()`",
         "`Future.finally()` và `Stream.throwError()`",
-        "`Future.stop()` và `Stream.ignore()`"
+        "`Future.onError()` và `Stream.tryCatch()`",
+        "`Future.stop()` và `Stream.ignore()`",
+        "`Future.catchError()` và `Stream.handleError()`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P77–P78): Xử lý ngoại lệ bất đồng bộ dùng `try-catch` với `await`, `Future.catchError()` cho Future chains và `Stream.handleError()` cho Stream.",
       "trap": "",
       "difficulty": "medium",
@@ -1811,12 +1811,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Trong các nguyên tắc **Best Practices** xử lý ngoại lệ (Slide Chương 2, P79–P80), viết khối `catch (e) { }` hoàn toàn trống rỗng vi phạm nguyên tắc nào?",
       "options": [
-        "Fail Fast",
-        "Don't Catch and Ignore (không bắt ngoại lệ rồi bỏ qua im lặng)",
         "Specific Exceptions",
-        "Meaningful Messages"
+        "Meaningful Messages",
+        "Fail Fast",
+        "Don't Catch and Ignore (không bắt ngoại lệ rồi bỏ qua im lặng)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P79–P80): Bắt ngoại lệ rồi bỏ qua trong khối `catch (e) {}` trống là lỗi rất nguy hiểm, vi phạm nguyên tắc Don't Catch and Ignore.",
       "trap": "",
       "difficulty": "medium",
@@ -1828,10 +1828,10 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Trong Dart, hàm được gọi là **first-class objects** (Slide Chương 2, P82) có nghĩa là gì?",
       "options": [
-        "Hàm luôn phải được đặt bên trong một `class`",
+        "Hàm không bao giờ có kiểu trả về",
         "Hàm có thể gán cho biến, truyền làm tham số cho hàm khác hoặc được trả về từ hàm",
-        "Mỗi tệp Dart chỉ được phép có duy nhất một hàm",
-        "Hàm không bao giờ có kiểu trả về"
+        "Hàm luôn phải được đặt bên trong một `class`",
+        "Mỗi tệp Dart chỉ được phép có duy nhất một hàm"
       ],
       "answer": 1,
       "explain": "Slide Chương 2 (P82): Hàm là first-class objects — ví dụ `Function calculator = add; int result = calculator(5, 3);`.",
@@ -1845,12 +1845,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Cú pháp khai báo tham số nào sau đây dùng cho **Optional Positional Parameters** (tham số tùy chọn theo vị trí) trong Dart?",
       "options": [
+        "`String greet(String name, optional String title)`",
         "`String greet(String name, {String title = 'Mr'})`",
         "`String greet(String name, [String title = 'Mr'])`",
-        "`String greet(String name, <String title = 'Mr'>)`",
-        "`String greet(String name, optional String title)`"
+        "`String greet(String name, <String title = 'Mr'>)`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P83): Optional Positional đặt trong ngoặc vuông `[...]`, còn Named Parameters đặt trong ngoặc nhọn `{...}`.",
       "trap": "",
       "difficulty": "medium",
@@ -1879,12 +1879,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Cú pháp mũi tên (**Arrow syntax `=>`**) trong Dart (Slide Chương 2, P84) được áp dụng cho loại hàm nào?",
       "options": [
-        "Hàm chỉ gồm một biểu thức duy nhất và tự động `return` kết quả biểu thức đó",
         "Hàm có nhiều câu lệnh `if-else` và nhiều vòng lặp `for` bên trong",
+        "Hàm chỉ gồm một biểu thức duy nhất và tự động `return` kết quả biểu thức đó",
         "Chỉ dùng được cho hàm `void main()`",
         "Chỉ dùng được khi khai báo trong `abstract class`"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 2 (P84): Arrow syntax (`=>`) là cú pháp rút gọn cho hàm gồm một biểu thức duy nhất và tự động trả về kết quả biểu thức.",
       "trap": "",
       "difficulty": "medium",
@@ -1896,12 +1896,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Đoạn mã minh họa **Closure** sau (Slide Chương 2, P86) in ra kết quả lần lượt là gì?\n```dart\nFunction createCounter() {\n  int count = 0;\n  return () { count++; return count; };\n}\nvar c1 = createCounter();\nvar c2 = createCounter();\nprint(c1());\nprint(c1());\nprint(c2());\n```",
       "options": [
-        "`1`, `2`, `3`",
-        "`1`, `1`, `1`",
+        "`0`, `1`, `0`",
         "`1`, `2`, `1`",
-        "`0`, `1`, `0`"
+        "`1`, `2`, `3`",
+        "`1`, `1`, `1`"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Slide Chương 2 (P86): Mỗi lần gọi `createCounter()` tạo một closure độc lập \"nhớ\" biến `count` riêng của nó → `c1()` ra `1`, `c1()` ra `2`, còn `c2()` bắt đầu riêng từ `1`.",
       "trap": "",
       "difficulty": "medium",
@@ -1913,12 +1913,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Đoạn mã minh họa **Higher-Order Function (`compose`)** sau (Slide Chương 2, P88) in ra giá trị nào?\n```dart\nFunction compose(Function f, Function g) => (x) => f(g(x));\nvar addOne = (int x) => x + 1;\nvar multiplyTwo = (int x) => x * 2;\nvar addThenMultiply = compose(multiplyTwo, addOne);\nprint(addThenMultiply(5));\n```",
       "options": [
-        "`11`",
         "`12`",
         "`10`",
+        "`11`",
         "`7`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P88): `compose(multiplyTwo, addOne)(5)` thực thi `multiplyTwo(addOne(5))` = `(5 + 1) * 2 = 12`.",
       "trap": "",
       "difficulty": "medium",
@@ -1949,8 +1949,8 @@ const APP_DATA = {
       "options": [
         "`[4, 16, 36]`",
         "`[16, 36]`",
-        "`[2, 4, 6]`",
-        "`[36]`"
+        "`[36]`",
+        "`[2, 4, 6]`"
       ],
       "answer": 1,
       "explain": "Slide Chương 2 (P90): Lọc số chẵn `[2, 4, 6]` → bình phương `[4, 16, 36]` → lọc `> 10` còn `[16, 36]`.",
@@ -1964,12 +1964,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Trong **Đệ quy (Recursion)** (Slide Chương 2, P91), điều gì bắt buộc phải có để hàm đệ quy không rơi vào vòng lặp vô hạn gây **stack overflow**?",
       "options": [
-        "Từ khóa `async`",
-        "Điều kiện dừng (base case)",
+        "Khối `finally`",
         "Ít nhất một vòng lặp `for`",
-        "Khối `finally`"
+        "Từ khóa `async`",
+        "Điều kiện dừng (base case)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 2 (P91–P92): Hàm đệ quy gọi chính nó, bắt buộc có base case (ví dụ `if (n <= 1) return 1;` trong `factorial`) để dừng và tránh stack overflow.",
       "trap": "",
       "difficulty": "medium",
@@ -1981,12 +1981,12 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Trong quản lý thư viện Dart (Slide Chương 2, P93), câu lệnh `import 'dart:math' as math;` có tác dụng gì?",
       "options": [
-        "Chỉ nạp các hàm số nguyên trong `dart:math`",
         "Đặt tiền tố (prefix) `math` để tránh xung đột tên (conflict) với các thư viện khác",
+        "Chỉ nạp các hàm số nguyên trong `dart:math`",
         "Ẩn toàn bộ nội dung của `dart:math`",
         "Tải gói `math` từ `pub.dev` về máy"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 2 (P93): Dùng `as prefix` đặt tiền tố (vd `math.sqrt(16)`, `math.pi`) giúp tránh xung đột tên giữa các thư viện.",
       "trap": "",
       "difficulty": "medium",
@@ -2016,11 +2016,11 @@ const APP_DATA = {
       "question": "Kho gói thư viện chính thức và tệp cấu hình quản lý các gói phụ thuộc của dự án Dart (Slide Chương 2, P93) lần lượt là gì?",
       "options": [
         "`npmjs.com` và `package.json`",
+        "`maven.org` và `pom.xml`",
         "`pub.dev` và `pubspec.yaml`",
-        "`pypi.org` và `requirements.txt`",
-        "`maven.org` và `pom.xml`"
+        "`pypi.org` và `requirements.txt`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 2 (P93): Quản lý package trong Dart sử dụng kho `pub.dev` và tệp cấu hình `pubspec.yaml`.",
       "trap": "",
       "difficulty": "medium",
@@ -2032,15 +2032,15 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Những loại ngoại lệ nào sau đây nằm trong danh sách các ngoại lệ phổ biến được giới thiệu ở Slide Chương 2 (P69)?",
       "options": [
-        "`FormatException` (lỗi định dạng khi parse) và `RangeError` (truy cập index ngoài phạm vi)",
-        "`ArgumentError` (tham số không hợp lệ) và `StateError` (trạng thái đối tượng không hợp lệ)",
+        "`PointerArithmeticError` và `SegmentationFaultException`",
         "`FileSystemException`, `SocketException` và `TimeoutException`",
-        "`PointerArithmeticError` và `SegmentationFaultException`"
+        "`ArgumentError` (tham số không hợp lệ) và `StateError` (trạng thái đối tượng không hợp lệ)",
+        "`FormatException` (lỗi định dạng khi parse) và `RangeError` (truy cập index ngoài phạm vi)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P69): 7 ngoại lệ phổ biến gồm `FormatException`, `RangeError`, `ArgumentError`, `StateError`, `FileSystemException`, `SocketException`, `TimeoutException`.",
       "trap": "",
@@ -2074,15 +2074,15 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Những phát biểu nào sau đây ĐÚNG về **cơ chế `try`, `on`, `catch` và `finally`** (Slide Chương 2, P73–P76)?",
       "options": [
-        "Có thể kết hợp nhiều nhánh `on SpecificException` và một nhánh `catch (e, stackTrace)` chung trong cùng một khối",
+        "Khối `finally` chỉ chạy khi ngoại lệ không được bắt bởi bất kỳ nhánh `catch` nào",
         "Khối `finally` luôn được thực thi ngay cả khi có `return` trong `try` hoặc `catch`",
-        "Nên dùng khối `finally` để giải phóng tài nguyên như file, kết nối database, socket",
-        "Khối `finally` chỉ chạy khi ngoại lệ không được bắt bởi bất kỳ nhánh `catch` nào"
+        "Có thể kết hợp nhiều nhánh `on SpecificException` và một nhánh `catch (e, stackTrace)` chung trong cùng một khối",
+        "Nên dùng khối `finally` để giải phóng tài nguyên như file, kết nối database, socket"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P73–P76): `finally` luôn chạy trong mọi trường hợp (có hay không có ngoại lệ, có hay không có `return`).",
       "trap": "",
@@ -2096,14 +2096,14 @@ const APP_DATA = {
       "question": "Những nguyên tắc nào thuộc bộ **5 Best Practices xử lý ngoại lệ** trong Slide Chương 2 (P79)?",
       "options": [
         "Fail Fast (phát hiện và báo lỗi sớm nhất có thể)",
-        "Specific Exceptions (dùng ngoại lệ cụ thể thay vì chung chung) & Meaningful Messages",
         "Don't Catch and Ignore & Resource Management trong `finally`",
-        "Catch Everything Silently (luôn dùng `catch (e) {}` trống để ẩn mọi lỗi)"
+        "Catch Everything Silently (luôn dùng `catch (e) {}` trống để ẩn mọi lỗi)",
+        "Specific Exceptions (dùng ngoại lệ cụ thể thay vì chung chung) & Meaningful Messages"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 2 (P79): 5 Best Practices gồm Fail Fast, Specific Exceptions, Meaningful Messages, Don't Catch and Ignore và Resource Management trong `finally`.",
       "trap": "",
@@ -2116,9 +2116,9 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Những loại tham số hàm nào sau đây được Dart hỗ trợ theo Slide Chương 2 (P83)?",
       "options": [
-        "Required Positional (bắt buộc theo thứ tự) và Optional Positional (tùy chọn trong `[]`)",
         "Named Parameters (theo tên trong `{}`) và Required Named (thêm `required`)",
         "Default Values (gán giá trị mặc định cho tham số)",
+        "Required Positional (bắt buộc theo thứ tự) và Optional Positional (tùy chọn trong `[]`)",
         "Pointer Parameters (truyền địa chỉ bộ nhớ trực tiếp bằng `*` và `&`)"
       ],
       "answer": [
@@ -2138,14 +2138,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **Closures và Lexical Scope** trong Dart (Slide Chương 2, P86)?",
       "options": [
         "Lexical scope nghĩa là phạm vi biến được xác định tại thời điểm biên dịch (compile-time)",
-        "Closure là hàm có thể truy cập và \"nhớ\" các biến từ phạm vi bên ngoài nơi nó được tạo",
         "Closure rất hữu ích khi xây dựng factory functions và callbacks",
-        "Biến cục bộ trong hàm tạo closure luôn bị xóa ngay khi hàm cha vừa kết thúc nên closure không đọc được"
+        "Biến cục bộ trong hàm tạo closure luôn bị xóa ngay khi hàm cha vừa kết thúc nên closure không đọc được",
+        "Closure là hàm có thể truy cập và \"nhớ\" các biến từ phạm vi bên ngoài nơi nó được tạo"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 2 (P86): Closure giữ lại môi trường (các biến ở scope bao ngoài) nơi nó được tạo ra, ví dụ `makeMultiplier(factor)` nhớ giá trị `factor`.",
       "trap": "",
@@ -2158,15 +2158,15 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Những đặc trưng nào sau đây đúng với **Higher-Order Functions** (Slide Chương 2, P87–P88)?",
       "options": [
-        "Là hàm có thể nhận một hàm khác làm tham số (vd: `executeOperation(a, b, operation)`)",
-        "Là hàm có thể trả về một hàm khác (vd: `createValidator(minLength)`, `compose(f, g)`)",
         "Giúp tăng tính tái sử dụng và tính linh hoạt trong lập trình hàm",
-        "Bắt buộc phải là hàm đệ quy mới được gọi là Higher-Order Function"
+        "Bắt buộc phải là hàm đệ quy mới được gọi là Higher-Order Function",
+        "Là hàm có thể nhận một hàm khác làm tham số (vd: `executeOperation(a, b, operation)`)",
+        "Là hàm có thể trả về một hàm khác (vd: `createValidator(minLength)`, `compose(f, g)`)"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P87–P88): Higher-Order Function nhận hàm làm tham số và/hoặc trả về hàm, không yêu cầu phải là đệ quy.",
       "trap": "",
@@ -2179,15 +2179,15 @@ const APP_DATA = {
       "cat": "c4",
       "question": "Những phương thức nào sau đây thuộc nhóm **Functional Programming với Collections** được nêu trong Slide Chương 2 (P89–P90)?",
       "options": [
-        "`map()` (biến đổi từng phần tử) và `where()` (lọc theo điều kiện)",
-        "`fold()` / `reduce()` (tính toán tích lũy)",
         "`forEach()`, `any()` và `every()`",
-        "`throw()` và `finally()`"
+        "`throw()` và `finally()`",
+        "`fold()` / `reduce()` (tính toán tích lũy)",
+        "`map()` (biến đổi từng phần tử) và `where()` (lọc theo điều kiện)"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 2 (P89–P90): Các phương thức lập trình hàm trên collections gồm `map`, `where`, `fold`/`reduce`, `forEach`, `any`, `every` và hỗ trợ method chaining.",
       "trap": "",
@@ -2222,9 +2222,9 @@ const APP_DATA = {
       "question": "Những khái niệm và cú pháp nào thuộc phần **Thư viện Dart và Package Management** (Slide Chương 2, P93)?",
       "options": [
         "Các thư viện tích hợp sẵn: `dart:core`, `dart:math`, `dart:io`, `dart:async`",
-        "Chiến lược import: `as` (prefix), `show` (chọn symbol), `hide` (loại trừ symbol)",
+        "Khai báo phụ thuộc gói từ `pub.dev` trong tệp `pubspec.yaml`",
         "Tổ chức mã nguồn trong thư viện bằng `part` và `part of`",
-        "Khai báo phụ thuộc gói từ `pub.dev` trong tệp `pubspec.yaml`"
+        "Chiến lược import: `as` (prefix), `show` (chọn symbol), `hide` (loại trừ symbol)"
       ],
       "answer": [
         0,
@@ -2243,12 +2243,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Trong OOP (Slide Chương 3, P5 & P7), sự khác biệt cơ bản giữa **Lớp (Class)** và **Đối tượng (Object)** là gì?",
       "options": [
+        "Lớp chỉ chứa phương thức còn đối tượng chỉ chứa thuộc tính",
         "Lớp là bản thiết kế định nghĩa thuộc tính và phương thức; Đối tượng là một thể hiện cụ thể của lớp có trạng thái và hành vi riêng",
-        "Đối tượng là bản thiết kế; Lớp là dữ liệu cụ thể trong bộ nhớ",
         "Mỗi lớp chỉ có thể tạo ra tối đa một đối tượng duy nhất",
-        "Lớp chỉ chứa phương thức còn đối tượng chỉ chứa thuộc tính"
+        "Đối tượng là bản thiết kế; Lớp là dữ liệu cụ thể trong bộ nhớ"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 3 (P5, P7): Class là bản thiết kế, Object là thể hiện cụ thể của class; có thể tạo nhiều đối tượng từ cùng một lớp với trạng thái khác nhau.",
       "trap": "",
       "difficulty": "medium",
@@ -2260,12 +2260,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Để truy cập thuộc tính hoặc gọi phương thức của một đối tượng trong Dart (Slide Chương 3, P15), ta sử dụng toán tử nào?",
       "options": [
+        "Toán tử dấu phẩy `,`",
         "Toán tử mũi tên `->`",
-        "Toán tử chấm `.`",
         "Toán tử hai chấm `::`",
-        "Toán tử dấu phẩy `,`"
+        "Toán tử chấm `.`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 3 (P15–P16): Dùng toán tử chấm (`.`) trên đối tượng, ví dụ `student1.name`, `student1.study()`.",
       "trap": "",
       "difficulty": "medium",
@@ -2277,10 +2277,10 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Trong Dart (Slide Chương 3, P20), làm thế nào để đánh dấu một thuộc tính hoặc phương thức là **private**?",
       "options": [
-        "Đặt từ khóa `private` trước tên thành viên",
+        "Đặt dấu `#` ở đầu tên thành viên",
         "Đặt dấu gạch dưới (`_`) ở đầu tên thành viên (vd: `_balance`, `_age`)",
         "Đặt từ khóa `protected` trước tên thành viên",
-        "Đặt dấu `#` ở đầu tên thành viên"
+        "Đặt từ khóa `private` trước tên thành viên"
       ],
       "answer": 1,
       "explain": "Slide Chương 3 (P20–P21): Dart không dùng từ khóa `private`; thành viên bắt đầu bằng dấu gạch dưới (`_`) là private trong phạm vi lớp/thư viện.",
@@ -2294,12 +2294,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Về quyền truy cập **`protected`** trong Dart, Slide Chương 3 (P20) khẳng định điều gì?",
       "options": [
+        "Tất cả thành viên trong Dart đều mặc định là `protected`",
         "Dart có từ khóa `protected` giống hệt Java/C++",
         "Dart không hỗ trợ trực tiếp từ khóa `protected`, nhưng có thể áp dụng quy ước tương tự thông qua thư viện và lớp con",
-        "Mọi biến bắt đầu bằng `__` (hai dấu gạch dưới) là `protected`",
-        "Tất cả thành viên trong Dart đều mặc định là `protected`"
+        "Mọi biến bắt đầu bằng `__` (hai dấu gạch dưới) là `protected`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P20): Dart không hỗ trợ trực tiếp từ khóa `protected`; chỉ có public (mặc định) và private (dấu `_` cấp lớp/thư viện).",
       "trap": "",
       "difficulty": "medium",
@@ -2311,12 +2311,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Nguyên tắc **Đóng gói (Encapsulation)** được minh họa qua lớp `BankAccount` (Slide Chương 3, P18–P19) bằng cách nào?",
       "options": [
-        "Khai báo `_balance` là public để mọi nơi tự cộng trừ trực tiếp",
         "Ẩn `_accountNumber` và `_balance` ở mức private, chỉ cho tương tác qua các phương thức công khai `deposit()`, `withdraw()` và getter `balance`",
-        "Khai báo toàn bộ thuộc tính là `static`",
-        "Không sử dụng bất kỳ constructor nào"
+        "Không sử dụng bất kỳ constructor nào",
+        "Khai báo `_balance` là public để mọi nơi tự cộng trừ trực tiếp",
+        "Khai báo toàn bộ thuộc tính là `static`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P18–P19): Đóng gói bảo vệ tính toàn vẹn dữ liệu bằng cách ẩn thuộc tính bằng `_` và kiểm soát thao tác qua phương thức public/getter/setter.",
       "trap": "",
       "difficulty": "medium",
@@ -2330,8 +2330,8 @@ const APP_DATA = {
       "options": [
         "Gắn với từng đối tượng riêng lẻ, bắt buộc tạo đối tượng mới truy cập được",
         "Liên kết với lớp thay vì các thể hiện; có thể truy cập trực tiếp qua tên lớp (vd `MathUtils.square(5.0)`) mà không cần tạo đối tượng",
-        "Chỉ dùng được bên trong constructor",
-        "Tự động biến thuộc tính thành private"
+        "Tự động biến thuộc tính thành private",
+        "Chỉ dùng được bên trong constructor"
       ],
       "answer": 1,
       "explain": "Slide Chương 3 (P23–P24): Thành viên `static` thuộc về lớp, dùng để lưu giá trị chung hoặc hàm tiện ích và gọi trực tiếp qua tên lớp.",
@@ -2345,12 +2345,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Trong lớp `User` có khai báo `final String username;`, khi nào giá trị của `username` có thể được gán và sau đó có đổi được không?",
       "options": [
-        "Được gán một lần duy nhất khi khởi tạo đối tượng (vd qua constructor) và không thể thay đổi sau đó",
         "Chỉ được gán giá trị cố định tại thời điểm biên dịch giống `static const`",
         "Có thể thay đổi giá trị nhiều lần qua setter",
-        "Bắt buộc phải gán giá trị `null`"
+        "Bắt buộc phải gán giá trị `null`",
+        "Được gán một lần duy nhất khi khởi tạo đối tượng (vd qua constructor) và không thể thay đổi sau đó"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 3 (P27–P28): Thành viên `final` được gán một lần duy nhất (thường qua constructor khi tạo từng đối tượng) và không thể thay đổi sau khi đã gán.",
       "trap": "",
       "difficulty": "medium",
@@ -2362,12 +2362,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Trong ví dụ `late final String applicationName = _getAppNameFromConfig();` (Slide Chương 3, P31), hàm `_getAppNameFromConfig()` được gọi khi nào?",
       "options": [
-        "Ngay lập tức khi chương trình vừa khởi động trước hàm `main()`",
         "Chỉ được gọi một lần duy nhất ở lần đầu tiên biến `applicationName` được truy cập (lazy initialization)",
+        "Không bao giờ được gọi",
         "Được gọi lại mỗi lần in biến `applicationName`",
-        "Không bao giờ được gọi"
+        "Ngay lập tức khi chương trình vừa khởi động trước hàm `main()`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P29–P31): `late` hỗ trợ lazy initialization — hàm khởi tạo chỉ chạy một lần duy nhất ở lần truy cập đầu tiên; các lần truy cập sau dùng lại kết quả.",
       "trap": "",
       "difficulty": "medium",
@@ -2379,12 +2379,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Theo Slide Chương 3 (P32–P33), vai trò chính của **Setter (`set`)** trong OOP là gì?",
       "options": [
-        "Thay thế constructor khi tạo đối tượng mới",
         "Kiểm soát việc gán giá trị cho thuộc tính (kiểm tra tính hợp lệ/validation), ngăn chặn gán sai để bảo vệ tính toàn vẹn dữ liệu",
-        "Tăng tốc độ biên dịch AOT",
-        "Cho phép truy cập trực tiếp thuộc tính private từ bên ngoài mà không kiểm tra"
+        "Cho phép truy cập trực tiếp thuộc tính private từ bên ngoài mà không kiểm tra",
+        "Thay thế constructor khi tạo đối tượng mới",
+        "Tăng tốc độ biên dịch AOT"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P32–P33): Getter dùng để lấy/tính giá trị an toàn như thuộc tính chỉ đọc; Setter dùng để kiểm soát logic gán (vd `if (newAge >= 0)`).",
       "trap": "",
       "difficulty": "medium",
@@ -2396,12 +2396,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Phát biểu nào sau đây ĐÚNG về **Constructor (Phương thức khởi tạo)** trong Dart (Slide Chương 3, P35, P42)?",
       "options": [
-        "Constructor phải khai báo kiểu trả về là `void`",
-        "Constructor có cùng tên với lớp, không có kiểu trả về; nếu không khai báo constructor nào thì Dart tự tạo constructor mặc định không tham số",
+        "Constructor không thể nhận tham số",
         "Một lớp trong Dart chỉ được có duy nhất 1 constructor",
-        "Constructor không thể nhận tham số"
+        "Constructor phải khai báo kiểu trả về là `void`",
+        "Constructor có cùng tên với lớp, không có kiểu trả về; nếu không khai báo constructor nào thì Dart tự tạo constructor mặc định không tham số"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 3 (P35, P42): Constructor cùng tên với lớp, không có kiểu trả về; Dart tự tạo constructor mặc định không tham số nếu lớp không định nghĩa constructor nào.",
       "trap": "",
       "difficulty": "medium",
@@ -2413,9 +2413,9 @@ const APP_DATA = {
       "cat": "c5",
       "question": "**Generative Constructor (Hàm tạo tổng quát)** trong Dart (Slide Chương 3, P37) có nhiệm vụ chính là gì?",
       "options": [
-        "Luôn trả về một thể hiện cũ đã lưu trong cache",
-        "Cấp phát bộ nhớ tạo ra một thể hiện mới (new instance) của lớp và khởi tạo các thuộc tính của đối tượng đó",
         "Chuyển đổi đối tượng thành chuỗi JSON",
+        "Cấp phát bộ nhớ tạo ra một thể hiện mới (new instance) của lớp và khởi tạo các thuộc tính của đối tượng đó",
+        "Luôn trả về một thể hiện cũ đã lưu trong cache",
         "Hủy đối tượng khỏi bộ nhớ"
       ],
       "answer": 1,
@@ -2447,12 +2447,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Trong cú pháp `Circle(this.radius) : area = 3.14 * radius * radius;` (Slide Chương 3, P44–P45), phần sau dấu hai chấm (`:`) được gọi là gì và chạy ở thời điểm nào?",
       "options": [
-        "Factory body — chạy sau khi hàm `main()` kết thúc",
-        "Danh sách khởi tạo (Initializer List) — chạy TRƯỚC khi thực thi thân của constructor",
         "Named Constructor — chạy song song với thân constructor",
-        "Cascade operator — chạy sau thân constructor"
+        "Cascade operator — chạy sau thân constructor",
+        "Danh sách khởi tạo (Initializer List) — chạy TRƯỚC khi thực thi thân của constructor",
+        "Factory body — chạy sau khi hàm `main()` kết thúc"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P44–P46): Initializer list bắt đầu bằng dấu `:` và thực thi TRƯỚC thân constructor, rất phù hợp để khởi tạo thuộc tính `final`, tính toán ngay giá trị ban đầu hoặc gọi `super()`.",
       "trap": "",
       "difficulty": "medium",
@@ -2464,12 +2464,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Đoạn mã nào sau đây là ví dụ chuẩn về **Redirecting Constructor (Phương thức khởi tạo chuyển hướng)** trong Slide Chương 3 (P48)?",
       "options": [
-        "`Point.origin() : this(0, 0);`",
-        "`Point.origin() : super(0, 0);`",
         "`factory Point.origin() => Point(0, 0);`",
-        "`static Point origin() => Point(0, 0);`"
+        "`static Point origin() => Point(0, 0);`",
+        "`Point.origin() : super(0, 0);`",
+        "`Point.origin() : this(0, 0);`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 3 (P47–P48): Redirecting Constructor dùng `: this(...)` để ủy quyền sang một constructor khác trong cùng lớp nhằm tái sử dụng logic khởi tạo.",
       "trap": "",
       "difficulty": "medium",
@@ -2481,12 +2481,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Điểm khác biệt cốt lõi giữa **Factory Constructor** và **Generative Constructor** (Slide Chương 3, P49–P50) là gì?",
       "options": [
-        "Factory Constructor không thể chứa câu lệnh `return`",
         "Factory Constructor không bắt buộc tạo đối tượng mới mà có thể trả về thể hiện đã tồn tại (vd Singleton) hoặc đối tượng khác tùy logic",
-        "Factory Constructor chỉ dùng cho các thuộc tính `const`",
-        "Generative Constructor không thể nhận tham số"
+        "Factory Constructor không thể chứa câu lệnh `return`",
+        "Generative Constructor không thể nhận tham số",
+        "Factory Constructor chỉ dùng cho các thuộc tính `const`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P49–P50): Factory constructor kiểm soát quá trình khởi tạo và có thể trả về thể hiện đã tồn tại (như `Database._instance`) hoặc tạo thể hiện mới tùy điều kiện.",
       "trap": "",
       "difficulty": "medium",
@@ -2498,12 +2498,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Đoạn mã sau (Slide Chương 3, P50) in ra kết quả gì?\n```dart\nclass Database {\n  static Database? _instance;\n  factory Database() => _instance ??= Database._internal();\n  Database._internal();\n}\nvoid main() {\n  Database db1 = Database();\n  Database db2 = Database();\n  print(identical(db1, db2));\n}\n```",
       "options": [
+        "`null`",
         "`false`",
         "`true` (cả `db1` và `db2` trỏ tới cùng một thể hiện duy nhất)",
-        "`null`",
         "Lỗi biên dịch vì `_internal()` là private"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P50): Factory constructor kiểm tra `_instance ??= Database._internal()` nên mọi lần gọi `Database()` đều trả về cùng một thể hiện → `identical(db1, db2)` là `true`.",
       "trap": "",
       "difficulty": "medium",
@@ -2515,12 +2515,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Điều kiện bắt buộc để một lớp có thể khai báo **Constant Constructor (`const Point(this.x, this.y)`)** (Slide Chương 3, P51–P54) là gì?",
       "options": [
+        "Lớp phải khai báo từ khóa `abstract`",
         "Mọi thuộc tính của lớp phải là `final` (không thể thay đổi sau khi khởi tạo)",
         "Mọi thuộc tính của lớp phải là `dynamic`",
-        "Lớp không được có bất kỳ phương thức nào",
-        "Lớp phải khai báo từ khóa `abstract`"
+        "Lớp không được có bất kỳ phương thức nào"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 3 (P51–P54): Constant constructor tạo đối tượng bất biến (immutable class) nên tất cả các thuộc tính phải khai báo là `final`.",
       "trap": "",
       "difficulty": "medium",
@@ -2532,12 +2532,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Cho lớp `const Point(this.x, this.y);` (Slide Chương 3, P52). Khi chạy:\n```dart\nconst Point p1 = Point(3.0, 4.0);\nconst Point p2 = Point(3.0, 4.0);\nprint(identical(p1, p2));\n```\nKết quả in ra là gì?",
       "options": [
+        "`null`",
         "`false` vì tạo hai biến riêng",
         "`true` vì hai đối tượng `const` cùng giá trị được Dart tái sử dụng chung một thể hiện",
-        "Lỗi biên dịch vì thiếu từ khóa `new`",
-        "`null`"
+        "Lỗi biên dịch vì thiếu từ khóa `new`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P52): Khi tạo các đối tượng hằng `const` với cùng giá trị, Dart nhận ra chúng giống nhau và dùng chung một thể hiện duy nhất → `identical(p1, p2)` là `true`.",
       "trap": "",
       "difficulty": "medium",
@@ -2550,11 +2550,11 @@ const APP_DATA = {
       "question": "Trong Slide Chương 3 (P53–P54), lợi ích nổi bật của **Lớp bất biến (Immutable Class)** trong các ứng dụng đa luồng hoặc bất đồng bộ là gì?",
       "options": [
         "Cho phép tự do sửa thuộc tính `point1.x = 5.0` ở mọi luồng",
+        "Giảm số lượng dòng lệnh `import`",
         "Bảo vệ dữ liệu không bị thay đổi ngoài ý muốn sau khi khởi tạo, giúp cải thiện hiệu suất và dễ bảo trì",
-        "Tự động tạo cơ sở dữ liệu SQLite",
-        "Giảm số lượng dòng lệnh `import`"
+        "Tự động tạo cơ sở dữ liệu SQLite"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P53–P54): Immutable Class có các thuộc tính `final` và hàm tạo `const`, ngăn chặn thay đổi không mong muốn từ bên ngoài và rất an toàn trong ứng dụng bất đồng bộ/đa luồng.",
       "trap": "",
       "difficulty": "medium",
@@ -2566,12 +2566,12 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Từ khóa `this` bên trong một lớp Dart (Slide Chương 3, P11, P38) dùng để làm gì?",
       "options": [
-        "Tham chiếu đến lớp cha trực tiếp",
-        "Tham chiếu đến đối tượng (thể hiện) hiện tại của lớp",
+        "Khai báo thuộc tính tĩnh",
         "Tham chiếu đến biến toàn cục bên ngoài tệp",
-        "Khai báo thuộc tính tĩnh"
+        "Tham chiếu đến lớp cha trực tiếp",
+        "Tham chiếu đến đối tượng (thể hiện) hiện tại của lớp"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 3 (P11, P38): `this` tham chiếu đến thể hiện hiện tại của lớp (vd `this.name = nameC;` hoặc cú pháp rút gọn `Person(this.name, this.age);`).",
       "trap": "",
       "difficulty": "medium",
@@ -2583,9 +2583,9 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Theo Slide Chương 3 (P4–P5), 4 nguyên lý cơ bản của Lập trình Hướng đối tượng (OOP) trong Dart gồm những gì?",
       "options": [
-        "Đóng gói (Encapsulation)",
-        "Kế thừa (Inheritance)",
         "Trừu tượng (Abstraction)",
+        "Kế thừa (Inheritance)",
+        "Đóng gói (Encapsulation)",
         "Đa hình (Polymorphism)"
       ],
       "answer": [
@@ -2605,15 +2605,15 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Đóng gói và Quyền truy cập** trong Dart (Slide Chương 3, P18–P21)?",
       "options": [
-        "Thành viên không có dấu `_` mặc định là public, truy cập được từ bất kỳ đâu",
         "Thành viên có tiền tố `_` là private, chỉ truy cập được trong cùng lớp hoặc cùng thư viện",
         "Dart không có từ khóa `protected` trực tiếp",
-        "Trong cùng một file Dart, viết `private int age;` là cú pháp chuẩn của ngôn ngữ"
+        "Trong cùng một file Dart, viết `private int age;` là cú pháp chuẩn của ngôn ngữ",
+        "Thành viên không có dấu `_` mặc định là public, truy cập được từ bất kỳ đâu"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 3 (P20–P21): Dart không có từ khóa `private` hay `protected`; tính riêng tư được xác định bằng tiền tố dấu gạch dưới `_`.",
       "trap": "",
@@ -2626,17 +2626,17 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Theo Slide Chương 3 (P30), **khi nào nên sử dụng thành viên `late`** trong lớp Dart?",
       "options": [
-        "Khi muốn biến chỉ được khởi tạo ở lần đầu tiên truy cập (lazy initialization), đặc biệt với tác vụ tốn thời gian",
-        "Khi muốn khai báo biến non-nullable nhưng chưa thể gán ngay tại thời điểm khai báo (sẽ gán sau trong constructor)",
         "Khi cần phá vỡ vòng lặp phụ thuộc (Circular Dependencies) giữa hai đối tượng trong quá trình khởi tạo",
-        "Khi muốn biến tự động nhận giá trị `null` an toàn mỗi khi quên gán"
+        "Khi muốn biến tự động nhận giá trị `null` an toàn mỗi khi quên gán",
+        "Khi muốn biến chỉ được khởi tạo ở lần đầu tiên truy cập (lazy initialization), đặc biệt với tác vụ tốn thời gian",
+        "Khi muốn khai báo biến non-nullable nhưng chưa thể gán ngay tại thời điểm khai báo (sẽ gán sau trong constructor)"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
-      "explain": "Slide Chương 3 (P29–P30): `late` KHÔNG gán `null` khi quên khởi tạo mà sẽ gây lỗi nếu đọc trước khi gán; 3 trường hợp đầu là đúng 3 lý do dùng `late` trong slide.",
+      "explain": "Slide Chương 3 (P29–P30): `late` KHÔNG gán `null` khi quên khởi tạo mà sẽ gây lỗi nếu đọc trước khi gán; ba tình huống còn lại là đúng 3 lý do dùng `late` trong slide.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -2647,15 +2647,15 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Getter (`get`) và Setter (`set`)** (Slide Chương 3, P32–P33)?",
       "options": [
-        "Cả Getter và Setter đều là một phần của tính đóng gói (Encapsulation)",
-        "Getter dùng để lấy/tính toán dữ liệu giống thuộc tính chỉ đọc, ẩn chi tiết nội bộ",
+        "Mọi thuộc tính có Getter đều bắt buộc phải định nghĩa thêm Setter",
         "Setter dùng để đặt giá trị kèm logic kiểm tra hợp lệ giúp bảo vệ tính toàn vẹn dữ liệu",
-        "Mọi thuộc tính có Getter đều bắt buộc phải định nghĩa thêm Setter"
+        "Getter dùng để lấy/tính toán dữ liệu giống thuộc tính chỉ đọc, ẩn chi tiết nội bộ",
+        "Cả Getter và Setter đều là một phần của tính đóng gói (Encapsulation)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 3 (P19, P32–P33): Có thể chỉ định nghĩa Getter mà không có Setter (như `double get balance => _balance;` trong `BankAccount`) để tạo thuộc tính chỉ đọc.",
       "trap": "",
@@ -2689,17 +2689,17 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Theo Slide Chương 3 (P40), khi nào nên sử dụng **Named Constructor**?",
       "options": [
-        "Khi có nhiều cách hợp lệ để tạo đối tượng từ các nguồn khác nhau (vd từ tọa độ X, Y hoặc từ Map JSON `Point.fromJson`)",
+        "Để thay thế hoàn toàn dấu chấm `.` khi gọi phương thức",
         "Để tăng tính rõ ràng cho mã nguồn bằng tên có ý nghĩa (vd `Point.origin()` thay vì `Point(0, 0)`)",
         "Để tạo các phiên bản đặc biệt của đối tượng",
-        "Để thay thế hoàn toàn dấu chấm `.` khi gọi phương thức"
+        "Khi có nhiều cách hợp lệ để tạo đối tượng từ các nguồn khác nhau (vd từ tọa độ X, Y hoặc từ Map JSON `Point.fromJson`)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "explain": "Slide Chương 3 (P40): Ba mục đầu là đúng 3 tình huống sử dụng Named Constructor trong slide.",
+      "explain": "Slide Chương 3 (P40): Ba tình huống còn lại là đúng 3 trường hợp sử dụng Named Constructor trong slide; Named Constructor không thay thế toán tử chấm `.`.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -2710,9 +2710,9 @@ const APP_DATA = {
       "cat": "c5",
       "question": "So sánh các thành viên đặc biệt trong lớp Dart (Slide Chương 3, P23–P28), những phát biểu nào sau đây là ĐÚNG?",
       "options": [
-        "Thành viên `static` truy cập qua tên lớp mà không cần tạo đối tượng",
         "Thành viên hằng của lớp thường được khai báo bằng `static const` (vd `static const double pi = 3.14159;`)",
         "Thành viên `final` của đối tượng có thể nhận giá trị khác nhau cho từng đối tượng qua constructor, nhưng sau khi gán thì không đổi",
+        "Thành viên `static` truy cập qua tên lớp mà không cần tạo đối tượng",
         "Thành viên `final` bắt buộc phải truy cập thông qua tên lớp chứ không truy cập được qua đối tượng"
       ],
       "answer": [
@@ -2733,13 +2733,13 @@ const APP_DATA = {
       "options": [
         "Khai báo bằng từ khóa `const` trước tên constructor",
         "Các thuộc tính của lớp bất biến được khai báo là `final` nên không thể gán lại sau khi khởi tạo",
-        "Hai đối tượng `const` khởi tạo với cùng giá trị có `identical(p1, p2) == true`",
-        "Có thể thay đổi giá trị thuộc tính của đối tượng bất biến thông qua toán tử chấm `point1.x = 5.0;`"
+        "Có thể thay đổi giá trị thuộc tính của đối tượng bất biến thông qua toán tử chấm `point1.x = 5.0;`",
+        "Hai đối tượng `const` khởi tạo với cùng giá trị có `identical(p1, p2) == true`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 3 (P52–P54): Thuộc tính của lớp bất biến là `final` nên cố gán `point1.x = 5.0;` sẽ gây lỗi biên dịch.",
       "trap": "",
@@ -2752,10 +2752,10 @@ const APP_DATA = {
       "cat": "c5",
       "question": "Những loại phương thức khởi tạo (Constructor) nào sau đây được trình bày trong Slide Chương 3 (P35–P52)?",
       "options": [
+        "Factory Constructor (`factory`) và Constant Constructor (`const`)",
         "Default Constructor và Generative Constructor",
         "Named Constructor và Initializer List",
-        "Redirecting Constructor (`: this(...)`)",
-        "Factory Constructor (`factory`) và Constant Constructor (`const`)"
+        "Redirecting Constructor (`: this(...)`)"
       ],
       "answer": [
         0,
@@ -2775,14 +2775,14 @@ const APP_DATA = {
       "question": "Trong ví dụ `Calculator` và `Student` (Slide Chương 3, P11–P16), những phát biểu nào sau đây ĐÚNG về **thuộc tính và phương thức**?",
       "options": [
         "Thuộc tính (properties) là biến định nghĩa trong lớp, đại diện cho trạng thái của đối tượng",
+        "Một lớp chỉ có thể định nghĩa tối đa 1 phương thức công khai",
         "Phương thức (methods) là hàm định nghĩa trong lớp, đại diện cho hành vi của đối tượng",
-        "Phương thức có thể nhận tham số, trả về giá trị và ném ngoại lệ (vd kiểm tra `b == 0` trong `divide`)",
-        "Một lớp chỉ có thể định nghĩa tối đa 1 phương thức công khai"
+        "Phương thức có thể nhận tham số, trả về giá trị và ném ngoại lệ (vd kiểm tra `b == 0` trong `divide`)"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 3 (P11–P16): Lớp có thể định nghĩa nhiều thuộc tính và nhiều phương thức công khai/riêng tư tùy ý.",
       "trap": "",
@@ -2795,12 +2795,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Trong Dart (Slide Chương 3, P56), một lớp con có thể kế thừa trực tiếp (`extends`) tối đa bao nhiêu lớp cha?",
       "options": [
-        "Nhiều lớp cha cùng lúc (đa kế thừa)",
-        "Chỉ duy nhất một lớp cha (kế thừa đơn – Single Inheritance)",
+        "Không giới hạn số lượng lớp cha nếu là `abstract class`",
         "Tối đa hai lớp cha",
-        "Không giới hạn số lượng lớp cha nếu là `abstract class`"
+        "Chỉ duy nhất một lớp cha (kế thừa đơn – Single Inheritance)",
+        "Nhiều lớp cha cùng lúc (đa kế thừa)"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P56): Dart hỗ trợ kế thừa đơn — một lớp chỉ có thể `extends` từ một lớp cha duy nhất.",
       "trap": "",
       "difficulty": "medium",
@@ -2812,12 +2812,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Trong cú pháp `Dog(String name) : super(name);` (Slide Chương 3, P57), `super(name)` dùng để làm gì?",
       "options": [
-        "Gọi constructor của lớp cha `Animal` để khởi tạo thuộc tính kế thừa",
         "Gọi một constructor khác trong cùng lớp `Dog`",
         "Ghi đè phương thức `makeSound()` của lớp cha",
-        "Tạo một đối tượng `Animal` độc lập mới"
+        "Tạo một đối tượng `Animal` độc lập mới",
+        "Gọi constructor của lớp cha `Animal` để khởi tạo thuộc tính kế thừa"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 3 (P57): `super(name)` trong danh sách khởi tạo dùng để gọi constructor của lớp cha.",
       "trap": "",
       "difficulty": "medium",
@@ -2829,10 +2829,10 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Cấu trúc `Animal` → `Dog extends Animal` → `Puppy extends Dog` (Slide Chương 3, P58–P59) là ví dụ của hình thức kế thừa nào?",
       "options": [
-        "Đa kế thừa (Multiple Inheritance)",
-        "Kế thừa đa cấp (Multilevel Inheritance)",
         "Triển khai giao diện (Interface Implementation)",
-        "Kế thừa vòng tròn (Circular Inheritance)"
+        "Kế thừa đa cấp (Multilevel Inheritance)",
+        "Kế thừa vòng tròn (Circular Inheritance)",
+        "Đa kế thừa (Multiple Inheritance)"
       ],
       "answer": 1,
       "explain": "Slide Chương 3 (P58–P59): Kế thừa đa cấp (Multilevel Inheritance) là khi lớp con kế thừa lớp cha, và lớp cha đó lại kế thừa từ lớp ông.",
@@ -2846,9 +2846,9 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Đoạn mã minh họa **Đa hình (Polymorphism)** sau (Slide Chương 3, P63) in ra kết quả nào?\n```dart\nShape shape1 = Circle();\nshape1.draw();\nShape shape2 = Square();\nshape2.draw();\n```",
       "options": [
-        "Cả hai đều in `'Vẽ hình dạng chung'`",
-        "`'Vẽ hình tròn'` và `'Vẽ hình vuông'`",
         "Lỗi biên dịch vì không thể gán `Circle()` cho biến kiểu `Shape`",
+        "`'Vẽ hình tròn'` và `'Vẽ hình vuông'`",
+        "Cả hai đều in `'Vẽ hình dạng chung'`",
         "Chỉ in `'Vẽ hình tròn'`"
       ],
       "answer": 1,
@@ -2863,12 +2863,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Annotation nào được đặt trước phương thức ở lớp con để đánh dấu việc **ghi đè (overriding)** phương thức của lớp cha (Slide Chương 3, P62)?",
       "options": [
-        "`@extends`",
         "`@override`",
+        "`@extends`",
         "`@super`",
         "`@virtual`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P62): Dùng `@override` trước phương thức trong lớp con để ghi đè triển khai của lớp cha.",
       "trap": "",
       "difficulty": "medium",
@@ -2881,11 +2881,11 @@ const APP_DATA = {
       "question": "Đặc điểm bắt buộc của **Lớp trừu tượng (`abstract class`)** trong Dart (Slide Chương 3, P68) là gì?",
       "options": [
         "Có thể khởi tạo đối tượng trực tiếp bằng `Animal('A')`",
-        "Không thể khởi tạo trực tiếp, chỉ dùng để các lớp con kế thừa và triển khai các phương thức trừu tượng",
         "Không được chứa thuộc tính hay constructor",
+        "Không thể khởi tạo trực tiếp, chỉ dùng để các lớp con kế thừa và triển khai các phương thức trừu tượng",
         "Không thể chứa bất kỳ phương thức có thân hàm nào"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P68–P69): `abstract class` không thể khởi tạo trực tiếp; nó có thể chứa thuộc tính, constructor và phương thức trừu tượng (không có thân hàm, buộc lớp con triển khai).",
       "trap": "",
       "difficulty": "medium",
@@ -2897,9 +2897,9 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Theo Slide Chương 3 (P70–P71), để một lớp `Circle` triển khai một giao diện (Interface) `Drawable` trong Dart, ta dùng từ khóa nào?",
       "options": [
-        "`class Circle extends Drawable`",
-        "`class Circle implements Drawable`",
         "`class Circle with Drawable`",
+        "`class Circle implements Drawable`",
+        "`class Circle extends Drawable`",
         "`class Circle interface Drawable`"
       ],
       "answer": 1,
@@ -2914,12 +2914,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Công dụng chính của **Mixin (`mixin` & `with`)** trong Dart (Slide Chương 3, P73–P74) là gì?",
       "options": [
-        "Chia sẻ và tái sử dụng phương thức/thuộc tính cho nhiều lớp khác nhau mà không cần tạo cây kế thừa phức tạp",
-        "Biến tất cả thuộc tính thành hằng số `const`",
         "Thay thế hoàn toàn hàm `main()`",
-        "Dùng để tạo ngoại lệ tùy chỉnh"
+        "Dùng để tạo ngoại lệ tùy chỉnh",
+        "Biến tất cả thuộc tính thành hằng số `const`",
+        "Chia sẻ và tái sử dụng phương thức/thuộc tính cho nhiều lớp khác nhau mà không cần tạo cây kế thừa phức tạp"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 3 (P73–P74): Mixin cho phép kết hợp hành vi từ một hoặc nhiều mixin vào lớp bằng từ khóa `with` (vd `class Duck with Swimmable, Flyable`).",
       "trap": "",
       "difficulty": "medium",
@@ -2931,12 +2931,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Trong ví dụ Mixin (Slide Chương 3, P74), khai báo `class Duck with Swimmable, Flyable` cho phép đối tượng `Duck` làm gì?",
       "options": [
-        "Chỉ gọi được phương thức của `Swimmable` vì Dart không cho dùng 2 mixin",
         "Gọi được cả phương thức `swim()`, `fly()` từ hai mixin cùng với phương thức riêng `quack()` của `Duck`",
+        "Chỉ gọi được phương thức của `Swimmable` vì Dart không cho dùng 2 mixin",
         "Bắt buộc ghi đè lại `swim()` và `fly()` nếu không sẽ lỗi biên dịch",
         "Không thể khai báo constructor riêng cho `Duck`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P74): `Duck` dùng `with Swimmable, Flyable` nên kế thừa trực tiếp `swim()` và `fly()` để gọi cùng với `quack()`.",
       "trap": "",
       "difficulty": "medium",
@@ -2948,12 +2948,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "**Extension methods** trong Dart (Slide Chương 3, P75–P76) cho phép lập trình viên làm gì?",
       "options": [
-        "Mở rộng một lớp có sẵn bằng cách thêm phương thức mới mà không cần sửa mã nguồn gốc hay kế thừa",
+        "Ghi đè toán tử chấm `.`",
         "Xóa bớt phương thức mặc định của lớp `Object`",
         "Biến đổi một lớp thường thành Singleton",
-        "Ghi đè toán tử chấm `.`"
+        "Mở rộng một lớp có sẵn bằng cách thêm phương thức mới mà không cần sửa mã nguồn gốc hay kế thừa"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 3 (P75–P76): Dùng cú pháp `extension StringExtensions on String { ... }` để thêm phương thức mới như `original.reverse()` cho lớp có sẵn mà không cần sửa lớp gốc hay kế thừa.",
       "trap": "",
       "difficulty": "medium",
@@ -2965,12 +2965,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Cú pháp đúng để định nghĩa một **Extension method** `reverse()` cho lớp `String` (Slide Chương 3, P76) là gì?",
       "options": [
-        "`extension StringExtensions on String { String reverse() { ... } }`",
-        "`extend String with reverse() { ... }`",
         "`class StringExtensions extends String { String reverse() { ... } }`",
+        "`extend String with reverse() { ... }`",
+        "`extension StringExtensions on String { String reverse() { ... } }`",
         "`mixin StringExtensions on String { String reverse() { ... } }`"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Slide Chương 3 (P76): Extension methods dùng cú pháp `extension <TenExtension> on <KieuDuLieu> { ... }`.",
       "trap": "",
       "difficulty": "medium",
@@ -2982,12 +2982,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Đoạn mã dùng **toán tử Cascade (`..`)** sau (Slide Chương 3, P78) in ra kết quả nào?\n```dart\nPerson person = Person('Alice', 30)\n  ..display()\n  ..name = 'Bob'\n  ..age = 25\n  ..display();\n```",
       "options": [
-        "Chỉ in `Tên: Bob, Tuổi: 25`",
         "In `Tên: Alice, Tuổi: 30` trước, sau đó in `Tên: Bob, Tuổi: 25`",
         "Lỗi biên dịch vì không thể gán thuộc tính bằng `..`",
+        "Chỉ in `Tên: Bob, Tuổi: 25`",
         "Chỉ in `Tên: Alice, Tuổi: 30`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P77–P78): Toán tử cascade (`..`) gọi liên tiếp các phương thức và gán thuộc tính trên cùng đối tượng `Person` → lần đầu `display()` in Alice/30, sau khi đổi tên và tuổi thì `display()` lần hai in Bob/25.",
       "trap": "",
       "difficulty": "medium",
@@ -2999,12 +2999,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Các phương thức trong **Helper Class** (`MathHelper`) và **Utility Class** (`StringUtils`) (Slide Chương 3, P79–P82) thường được khai báo với từ khóa nào?",
       "options": [
-        "`abstract`",
-        "`static` (để gọi trực tiếp qua tên lớp mà không cần tạo thể hiện)",
         "`late`",
-        "`factory`"
+        "`factory`",
+        "`abstract`",
+        "`static` (để gọi trực tiếp qua tên lớp mà không cần tạo thể hiện)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 3 (P79–P82): Helper Class và Utility Class nhóm các hàm tiện ích dùng chung ở dạng `static` (vd `MathHelper.sum(5, 10)`, `StringUtils.reverse('hello')`).",
       "trap": "",
       "difficulty": "medium",
@@ -3018,8 +3018,8 @@ const APP_DATA = {
       "options": [
         "Định nghĩa một tập hợp các hằng số có tên cố định (trạng thái, loại, tùy chọn), giảm lỗi dùng giá trị không hợp lệ và tăng tính dễ đọc",
         "Lưu trữ danh sách động không giới hạn số phần tử",
-        "Tạo các luồng bất đồng bộ",
-        "Thay thế hoàn toàn `Map<String, int>`"
+        "Thay thế hoàn toàn `Map<String, int>`",
+        "Tạo các luồng bất đồng bộ"
       ],
       "answer": 0,
       "explain": "Slide Chương 3 (P83–P84): `enum` định nghĩa tập hợp hằng số có tên, kết hợp chặt với `switch-case` và còn hỗ trợ thuộc tính, phương thức.",
@@ -3033,10 +3033,10 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Theo Slide Chương 3 (P85), mẫu thiết kế **Singleton** thuộc nhóm mẫu thiết kế nào và mục tiêu chính là gì?",
       "options": [
-        "Mẫu thiết kế hành vi (Behavioral) — tạo nhiều thể hiện song song",
+        "Mẫu thiết kế bất đồng bộ — quản lý Stream",
         "Mẫu thiết kế khởi tạo (Creational Design Pattern) — đảm bảo lớp chỉ có duy nhất một thể hiện và cung cấp điểm truy cập toàn cục",
         "Mẫu thiết kế cấu trúc (Structural) — chia nhỏ file nguồn",
-        "Mẫu thiết kế bất đồng bộ — quản lý Stream"
+        "Mẫu thiết kế hành vi (Behavioral) — tạo nhiều thể hiện song song"
       ],
       "answer": 1,
       "explain": "Slide Chương 3 (P85): Singleton là Creational Design Pattern đảm bảo một lớp chỉ có duy nhất 1 thể hiện trong suốt vòng đời ứng dụng (dùng cho cấu hình, log, kết nối DB).",
@@ -3050,12 +3050,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Trong triển khai **Singleton Class** `AppConfig` (Slide Chương 3, P86–P87), tại sao cần khai báo **Private Constructor (`AppConfig._internal();`)**?",
       "options": [
-        "Để cho phép mọi nơi dùng `new AppConfig._internal()` tạo nhiều bản sao",
         "Để ngăn chặn việc khởi tạo thêm thể hiện mới từ bên ngoài lớp",
+        "Để biến `AppConfig` thành `abstract class`",
         "Để tự động xóa bộ nhớ sau mỗi lần gọi",
-        "Để biến `AppConfig` thành `abstract class`"
+        "Để cho phép mọi nơi dùng `new AppConfig._internal()` tạo nhiều bản sao"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 3 (P86–P87): Private constructor ngăn mã bên ngoài tự ý tạo thêm đối tượng mới, buộc mọi nơi đi qua `factory AppConfig()` để nhận chung `_instance`.",
       "trap": "",
       "difficulty": "medium",
@@ -3068,11 +3068,11 @@ const APP_DATA = {
       "question": "Đoạn mã với Singleton `AppConfig` sau (Slide Chương 3, P87) in ra gì?\n```dart\nAppConfig c1 = AppConfig();\nAppConfig c2 = AppConfig();\nc1.appName = 'Updated Name';\nprint(c1 == c2);\nprint(c2.appName);\n```",
       "options": [
         "`false` và `'My Awesome App'`",
-        "`true` và `'Updated Name'`",
         "`true` và `'My Awesome App'`",
+        "`true` và `'Updated Name'`",
         "`false` và `'Updated Name'`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 3 (P87): Vì `c1` và `c2` cùng trỏ về thể hiện duy nhất `_instance`, nên `c1 == c2` là `true` và thay đổi `c1.appName` lập tức phản ánh qua `c2.appName`.",
       "trap": "",
       "difficulty": "medium",
@@ -3084,12 +3084,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Trong ví dụ **Generic Class** `class Box<T> { T content; Box(this.content); }` (Slide Chương 3, P88–P89), lợi ích chính của kiểu tổng quát `T` là gì?",
       "options": [
-        "Tạo các đối tượng `Box<int>(123)` và `Box<String>('Hello')` linh hoạt mà không cần viết các lớp riêng cho từng kiểu dữ liệu",
-        "Bắt buộc mọi `Box` chỉ chứa kiểu `String`",
         "Tự động lưu `Box` vào file hệ thống",
-        "Loại bỏ hoàn toàn constructor của lớp"
+        "Loại bỏ hoàn toàn constructor của lớp",
+        "Bắt buộc mọi `Box` chỉ chứa kiểu `String`",
+        "Tạo các đối tượng `Box<int>(123)` và `Box<String>('Hello')` linh hoạt mà không cần viết các lớp riêng cho từng kiểu dữ liệu"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 3 (P88–P89): Generic class hoạt động với nhiều kiểu dữ liệu khác nhau nhờ tham số kiểu `T`, giảm lặp mã và đảm bảo type safety.",
       "trap": "",
       "difficulty": "medium",
@@ -3101,12 +3101,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Theo Slide Chương 3 (P90), **Factory Class** (dùng từ khóa `factory`) thường được áp dụng trong những mẫu thiết kế nào?",
       "options": [
+        "Chỉ dùng để đọc dữ liệu từ bàn phím",
         "Singleton, Factory Method và Abstract Factory",
-        "Chỉ dùng duy nhất trong vòng lặp `for-in`",
         "Observer, Iterator và Strategy bắt buộc dùng `factory`",
-        "Chỉ dùng để đọc dữ liệu từ bàn phím"
+        "Chỉ dùng duy nhất trong vòng lặp `for-in`"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 3 (P90): Factory class kiểm soát việc khởi tạo đối tượng và thường dùng trong các mẫu thiết kế Singleton, Factory Method và Abstract Factory.",
       "trap": "",
       "difficulty": "medium",
@@ -3118,12 +3118,12 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Khác biệt chính giữa `extends`, `implements` và `with` trong Dart (Slide Chương 3, P56, P70, P73) là gì?",
       "options": [
-        "`extends`: kế thừa đơn 1 lớp cha; `implements`: triển khai 1 hoặc nhiều giao diện (bắt buộc viết lại các phương thức); `with`: nhúng tính năng từ 1 hoặc nhiều mixin",
-        "`extends` dùng cho mixin; `with` dùng cho lớp cha; `implements` dùng cho extension",
+        "`with` chỉ cho phép dùng tối đa 1 mixin còn `extends` cho phép kế thừa nhiều lớp cha",
         "Cả ba từ khóa đều hoàn toàn thay thế cho nhau được",
-        "`with` chỉ cho phép dùng tối đa 1 mixin còn `extends` cho phép kế thừa nhiều lớp cha"
+        "`extends`: kế thừa đơn 1 lớp cha; `implements`: triển khai 1 hoặc nhiều giao diện (bắt buộc viết lại các phương thức); `with`: nhúng tính năng từ 1 hoặc nhiều mixin",
+        "`extends` dùng cho mixin; `with` dùng cho lớp cha; `implements` dùng cho extension"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Slide Chương 3 (P56, P70–P74): `extends` (kế thừa đơn), `implements` (triển khai giao diện), `with` (kết hợp một hoặc nhiều mixin).",
       "trap": "",
       "difficulty": "medium",
@@ -3135,8 +3135,8 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Kế thừa (Inheritance)** trong Dart (Slide Chương 3, P56–P59)?",
       "options": [
-        "Lớp con có thể tái sử dụng, mở rộng hoặc ghi đè phương thức của lớp cha",
         "Dart chỉ hỗ trợ kế thừa đơn (một lớp con kế thừa từ một lớp cha duy nhất)",
+        "Lớp con có thể tái sử dụng, mở rộng hoặc ghi đè phương thức của lớp cha",
         "Dart hỗ trợ kế thừa đa cấp (Multilevel Inheritance: `Animal` → `Dog` → `Puppy`)",
         "Một lớp con trong Dart có thể viết `class C extends A, B` để kế thừa 2 lớp cha"
       ],
@@ -3156,15 +3156,15 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Đa hình (Polymorphism)** trong Dart (Slide Chương 3, P61–P65)?",
       "options": [
-        "Cho phép xử lý các đối tượng thuộc các lớp con khác nhau thông qua cùng một giao diện hoặc kiểu lớp cha",
-        "Được triển khai trong Dart thông qua ghi đè phương thức (`@override`) và phương thức trừu tượng",
         "Cho phép lớp con thay đổi hành vi phương thức mà không cần sửa mã nguồn lớp cha",
-        "Bắt buộc mọi lớp con phải đổi tên phương thức khác hoàn toàn với lớp cha"
+        "Được triển khai trong Dart thông qua ghi đè phương thức (`@override`) và phương thức trừu tượng",
+        "Bắt buộc mọi lớp con phải đổi tên phương thức khác hoàn toàn với lớp cha",
+        "Cho phép xử lý các đối tượng thuộc các lớp con khác nhau thông qua cùng một giao diện hoặc kiểu lớp cha"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 3 (P61–P65): Đa hình dựa trên cùng tên/chữ ký phương thức chung ở lớp cha và ghi đè hành vi ở lớp con.",
       "trap": "",
@@ -3178,9 +3178,9 @@ const APP_DATA = {
       "question": "Những đặc điểm nào sau đây ĐÚNG với **Lớp trừu tượng (`abstract class`)** (Slide Chương 3, P64, P67–P69)?",
       "options": [
         "Không thể khởi tạo trực tiếp thành đối tượng",
-        "Có thể chứa các phương thức trừu tượng (không có phần thân hàm)",
+        "Giúp ẩn chi tiết cụ thể và định nghĩa giao diện chung dễ bảo trì",
         "Buộc các lớp con cụ thể kế thừa nó phải triển khai các phương thức trừu tượng",
-        "Giúp ẩn chi tiết cụ thể và định nghĩa giao diện chung dễ bảo trì"
+        "Có thể chứa các phương thức trừu tượng (không có phần thân hàm)"
       ],
       "answer": [
         0,
@@ -3200,14 +3200,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **Lớp giao diện (Interface)** theo Slide Chương 3 (P70–P71)?",
       "options": [
         "Chỉ định các phương thức mà lớp triển khai phải cung cấp thân hàm",
-        "Bất kỳ lớp nào trong Dart cũng có thể đóng vai trò giao diện khi lớp khác dùng `implements`",
+        "Lớp con dùng `implements` sẽ tự động kế thừa sẵn phần thân hàm mà không cần viết lại",
         "Lớp triển khai sử dụng từ khóa `implements` và `@override` các phương thức của giao diện",
-        "Lớp con dùng `implements` sẽ tự động kế thừa sẵn phần thân hàm mà không cần viết lại"
+        "Bất kỳ lớp nào trong Dart cũng có thể đóng vai trò giao diện khi lớp khác dùng `implements`"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 3 (P70–P71): Dùng `implements` bắt buộc lớp triển khai phải cung cấp thân hàm cho các phương thức giao diện, không tự tái sử dụng thân hàm như `extends`.",
       "trap": "",
@@ -3220,10 +3220,10 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Mixin** trong Dart (Slide Chương 3, P73–P74)?",
       "options": [
-        "Chia sẻ phương thức và thuộc tính giữa các lớp mà không cần sử dụng kế thừa",
+        "Tránh việc tạo ra cấu trúc phân cấp kế thừa quá phức tạp",
         "Sử dụng từ khóa `mixin` để khai báo và từ khóa `with` để gắn vào lớp",
         "Một lớp có thể kết hợp nhiều mixin cùng lúc (vd `class Duck with Swimmable, Flyable`)",
-        "Tránh việc tạo ra cấu trúc phân cấp kế thừa quá phức tạp"
+        "Chia sẻ phương thức và thuộc tính giữa các lớp mà không cần sử dụng kế thừa"
       ],
       "answer": [
         0,
@@ -3242,15 +3242,15 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Những ưu điểm nào thuộc về **Extension methods** và **Toán tử Cascade (`..`)** (Slide Chương 3, P75–P78)?",
       "options": [
+        "Toán tử cascade (`..`) chỉ dùng được cho số nguyên `int`",
         "Extension methods thêm phương thức mới cho lớp có sẵn mà không cần sửa mã gốc hay kế thừa",
-        "Phương thức mở rộng được gọi trực tiếp trên đối tượng giống phương thức bình thường (vd `original.reverse()`)",
         "Toán tử cascade (`..`) cho phép gọi nhiều phương thức hoặc gán nhiều thuộc tính trên cùng một đối tượng mà không lặp lại tên biến",
-        "Toán tử cascade (`..`) chỉ dùng được cho số nguyên `int`"
+        "Phương thức mở rộng được gọi trực tiếp trên đối tượng giống phương thức bình thường (vd `original.reverse()`)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 3 (P75–P78): Toán tử cascade (`..`) dùng trên mọi đối tượng (như `Person('Alice', 30)..display()..name = 'Bob'`), không giới hạn ở `int`.",
       "trap": "",
@@ -3263,15 +3263,15 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Theo Slide Chương 3 (P86–P87), **3 đặc điểm cấu thành một Singleton Class** chuẩn trong Dart là gì?",
       "options": [
-        "Hàm tạo riêng tư (Private Constructor như `_internal()`) ngăn tạo thể hiện mới từ bên ngoài",
-        "Thuộc tính `static final` (như `_instance`) lưu trữ thể hiện duy nhất",
         "Phương thức truy cập toàn cục — thường là `factory` constructor trả về `_instance`",
-        "Khai báo lớp bằng từ khóa `abstract` để không ai gọi được"
+        "Hàm tạo riêng tư (Private Constructor như `_internal()`) ngăn tạo thể hiện mới từ bên ngoài",
+        "Khai báo lớp bằng từ khóa `abstract` để không ai gọi được",
+        "Thuộc tính `static final` (như `_instance`) lưu trữ thể hiện duy nhất"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 3 (P86–P87): 3 thành phần chính của Singleton Class gồm: (1) Private constructor, (2) Thuộc tính `static final` giữ instance duy nhất, (3) Điểm truy cập toàn cục qua `factory` constructor.",
       "trap": "",
@@ -3284,9 +3284,9 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Những bài toán thực tế nào được nêu trong Slide Chương 3 (P85) là phù hợp để áp dụng mẫu thiết kế **Singleton**?",
       "options": [
-        "Quản lý cấu hình ứng dụng (AppConfig)",
-        "Ghi log hệ thống (Logging)",
         "Quản lý kết nối cơ sở dữ liệu (Database) hoặc tài nguyên chia sẻ chung",
+        "Ghi log hệ thống (Logging)",
+        "Quản lý cấu hình ứng dụng (AppConfig)",
         "Tạo hàng trăm thực thể sinh viên khác nhau trong danh sách lớp học"
       ],
       "answer": [
@@ -3306,14 +3306,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **Helper Class, Utility Class và Enum Class** (Slide Chương 3, P79–P84)?",
       "options": [
         "Helper Class và Utility Class nhóm các phương thức tiện ích tĩnh (`static`) để tái sử dụng không cần tạo đối tượng",
+        "Helper Class bắt buộc phải khởi tạo bằng `new MathHelper()` mới gọi được phương thức `static`",
         "Enum định nghĩa tập hợp hằng số có tên giúp giảm lỗi dùng giá trị không hợp lệ",
-        "Enum trong Dart có thể sử dụng trong câu lệnh `switch` và hỗ trợ thêm thuộc tính, phương thức",
-        "Helper Class bắt buộc phải khởi tạo bằng `new MathHelper()` mới gọi được phương thức `static`"
+        "Enum trong Dart có thể sử dụng trong câu lệnh `switch` và hỗ trợ thêm thuộc tính, phương thức"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 3 (P79–P84): Phương thức `static` trong Helper/Utility Class gọi trực tiếp qua tên lớp mà không cần tạo đối tượng.",
       "trap": "",
@@ -3326,17 +3326,17 @@ const APP_DATA = {
       "cat": "c6",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Generic Class** và **Factory Class** (Slide Chương 3, P88–P91)?",
       "options": [
+        "Generic Class chỉ cho phép sử dụng duy nhất kiểu `String`",
         "Generic Class dùng kiểu tổng quát `<T>` (vd `class Box<T>`) để hoạt động với nhiều kiểu dữ liệu mà không cần viết lặp lớp",
         "Generic thường được ứng dụng rộng rãi trong các cấu trúc dữ liệu như `List`, `Set`, `Map`",
-        "Factory Class sử dụng từ khóa `factory` để kiểm soát việc tạo hoặc tái sử dụng thể hiện đối tượng",
-        "Generic Class chỉ cho phép sử dụng duy nhất kiểu `String`"
+        "Factory Class sử dụng từ khóa `factory` để kiểm soát việc tạo hoặc tái sử dụng thể hiện đối tượng"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "explain": "Slide Chương 3 (P88–P91): Generic Class hoạt động với bất kỳ kiểu dữ liệu nào (`int`, `String`, lớp tùy chỉnh...); ba phát biểu đầu đều chính xác.",
+      "explain": "Slide Chương 3 (P88–P91): Generic Class hoạt động với bất kỳ kiểu dữ liệu nào (`int`, `String`, lớp tùy chỉnh...); ba phát biểu còn lại đều chính xác.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -3347,12 +3347,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Theo Slide Chương 4 (P5), đối tượng **`Future`** trong lập trình bất đồng bộ Dart đại diện cho điều gì?",
       "options": [
-        "Một luồng dữ liệu phát ra liên tục vô hạn các sự kiện",
         "Một giá trị (hoặc lỗi) sẽ có trong tương lai, dùng để xử lý kết quả của một tác vụ bất đồng bộ",
+        "Một luồng dữ liệu phát ra liên tục vô hạn các sự kiện",
         "Một hàm đồng bộ chạy tức thì trên console",
         "Một đối tượng dùng để hủy đăng ký lắng nghe Stream"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 4 (P5–P6): `Future` đại diện cho một giá trị có thể có trong tương lai dùng để xử lý kết quả tác vụ bất đồng bộ (tải mạng, đọc/ghi tệp...).",
       "trap": "",
       "difficulty": "medium",
@@ -3364,10 +3364,10 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Một hàm được đánh dấu bằng từ khóa **`async`** trong Dart (Slide Chương 4, P5–P6) luôn trả về kiểu đối tượng nào?",
       "options": [
-        "`Stream`",
+        "`void` đồng bộ",
         "`Future`",
         "`Completer`",
-        "`void` đồng bộ"
+        "`Stream`"
       ],
       "answer": 1,
       "explain": "Slide Chương 4 (P5): `async` đánh dấu một hàm là bất đồng bộ và hàm này sẽ trả về một `Future` (vd `Future<String>`, `Future<void>`).",
@@ -3381,12 +3381,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Từ khóa **`await`** trong Dart (Slide Chương 4, P5, P7) có tác dụng gì?",
       "options": [
+        "Tạo mới một `StreamController`",
         "Chạy song song mọi hàm đồng bộ cùng lúc",
         "Đợi kết quả của một `Future` — tạm dừng thực thi đoạn mã trong hàm `async` cho đến khi `Future` hoàn thành",
-        "Tạo mới một `StreamController`",
         "Hủy bỏ ngay lập tức một `Future` đang chạy"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 4 (P5, P7): `await` dùng bên trong hàm `async` để đợi kết quả từ một `Future` trước khi chạy tiếp các dòng lệnh phía sau.",
       "trap": "",
       "difficulty": "medium",
@@ -3398,12 +3398,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Theo Slide Chương 4 (P5), đối tượng **`Completer`** trong Dart được dùng khi nào?",
       "options": [
-        "Khi cần tạo một `Future` và chủ động hoàn thành nó sau này (hữu ích khi tạo `Future` từ mã không phải bất đồng bộ)",
+        "Khi muốn xóa sạch toàn bộ dữ liệu trong `StreamController`",
         "Khi muốn thiết lập thời gian timeout cho `Future`",
         "Khi muốn chuyển `Stream` thành `List`",
-        "Khi muốn xóa sạch toàn bộ dữ liệu trong `StreamController`"
+        "Khi cần tạo một `Future` và chủ động hoàn thành nó sau này (hữu ích khi tạo `Future` từ mã không phải bất đồng bộ)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Slide Chương 4 (P5): `Completer` cho phép tạo một `Future` và hoàn thành nó sau này — rất hữu ích khi bọc mã callback/không bất đồng bộ thành `Future`.",
       "trap": "",
       "difficulty": "medium",
@@ -3415,12 +3415,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Khi xử lý `Future` bằng chuỗi callback thay vì `async`/`await` (Slide Chương 4, P6, P8), cặp phương thức nào dùng để xử lý **kết quả thành công** và **lỗi**?",
       "options": [
-        "`.success()` và `.fail()`",
-        "`.then()` và `.catchError()`",
         "`.listen()` và `.onError()`",
-        "`.yield()` và `.close()`"
+        "`.success()` và `.fail()`",
+        "`.yield()` và `.close()`",
+        "`.then()` và `.catchError()`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 4 (P6, P8): Xử lý `Future` có thể dùng `async`/`await` + `try-catch`, hoặc chuỗi phương thức `.then()` (thành công) và `.catchError()` (lỗi).",
       "trap": "",
       "difficulty": "medium",
@@ -3432,12 +3432,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Trong ví dụ Timeouts (Slide Chương 4, P10–P11):\n```dart\nFuture<String> fetchDataWithTimeout() async {\n  return Future.delayed(Duration(seconds: 5), () => 'OK');\n}\nString data = await fetchDataWithTimeout().timeout(Duration(seconds: 2));\n```\nĐiều gì sẽ xảy ra sau 2 giây?",
       "options": [
-        "Trả về `'OK'` sớm hơn dự kiến",
         "Trả về chuỗi rỗng `''`",
-        "Tác vụ bị hủy chờ và ném ra ngoại lệ `TimeoutException`",
-        "Chương trình tự động kéo dài timeout lên 5 giây"
+        "Chương trình tự động kéo dài timeout lên 5 giây",
+        "Trả về `'OK'` sớm hơn dự kiến",
+        "Tác vụ bị hủy chờ và ném ra ngoại lệ `TimeoutException`"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Slide Chương 4 (P10–P11): Phương thức `.timeout(Duration(seconds: 2))` giới hạn thời gian chờ tối đa 2 giây; vì tác vụ mất 5 giây nên sau 2 giây sẽ ném ra `TimeoutException`.",
       "trap": "",
       "difficulty": "medium",
@@ -3449,12 +3449,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Theo Slide Chương 4 (P13–P14), **Stream** khác với **Future** ở điểm cốt lõi nào?",
       "options": [
+        "Hai khái niệm này hoàn toàn giống nhau",
         "`Future` đại diện cho một giá trị đơn lẻ trong tương lai, còn `Stream` đại diện cho một chuỗi nhiều sự kiện/dữ liệu phát ra liên tục theo thời gian",
-        "`Stream` chỉ trả về tối đa 1 giá trị, còn `Future` trả về nhiều giá trị",
         "`Stream` là đồng bộ còn `Future` là bất đồng bộ",
-        "Hai khái niệm này hoàn toàn giống nhau"
+        "`Stream` chỉ trả về tối đa 1 giá trị, còn `Future` trả về nhiều giá trị"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 4 (P5, P13): `Future` xử lý 1 kết quả trong tương lai; `Stream` là luồng dữ liệu/sự kiện liên tục phát theo thời gian thực.",
       "trap": "",
       "difficulty": "medium",
@@ -3466,12 +3466,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Trong mô hình kiến trúc `Stream` (Slide Chương 4, P14), 3 thành phần chính theo thứ tự dòng chảy dữ liệu là gì?",
       "options": [
-        "Compiler → Future → Main",
         "Generator → Stream → Subscribers (sinks)",
-        "Controller → Timeout → CatchError",
-        "Client → Server → Database"
+        "Client → Server → Database",
+        "Compiler → Future → Main",
+        "Controller → Timeout → CatchError"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 4 (P14): Generator tạo dữ liệu mới liên tục và đẩy qua Stream; Subscribers (sinks) đăng ký `listen` sẽ nhận thông báo mỗi khi có dữ liệu mới.",
       "trap": "",
       "difficulty": "medium",
@@ -3483,12 +3483,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Để định nghĩa một hàm generator bất đồng bộ trả về `Stream<int>` và phát từng giá trị ra luồng (Slide Chương 4, P15), ta sử dụng cặp từ khóa nào?",
       "options": [
-        "`async` và `return`",
-        "`async*` và `yield`",
+        "`stream` và `push`",
         "`sync` và `emit`",
-        "`stream` và `push`"
+        "`async*` và `yield`",
+        "`async` và `return`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 4 (P15): Hàm trả về `Stream` dùng từ khóa `async*` và phát từng giá trị ra luồng bằng `yield` (vd `Stream<int> generateNumbers() async* { ... yield i; }`).",
       "trap": "",
       "difficulty": "medium",
@@ -3500,12 +3500,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Khi gọi `numberStream.listen(...)` (Slide Chương 4, P16–P17), phương thức này trả về đối tượng kiểu nào dùng để quản lý việc tạm dừng/tiếp tục/hủy lắng nghe?",
       "options": [
-        "`StreamController<T>`",
-        "`StreamSubscription<T>`",
         "`Future<T>`",
-        "`Completer<T>`"
+        "`StreamController<T>`",
+        "`Completer<T>`",
+        "`StreamSubscription<T>`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 4 (P16–P17): `stream.listen(...)` trả về `StreamSubscription<T>`, cho phép gọi `.pause()`, `.resume()`, `.cancel()`.",
       "trap": "",
       "difficulty": "medium",
@@ -3517,12 +3517,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Phương thức khởi tạo nào tạo một `Stream` từ một `List` có sẵn như `[1, 2, 3, 4, 5]` (Slide Chương 4, P18–P19)?",
       "options": [
+        "`Stream.empty([1, 2, 3, 4, 5])`",
         "`Stream.fromIterable([1, 2, 3, 4, 5])`",
         "`Stream.periodic([1, 2, 3, 4, 5])`",
-        "`Stream.value([1, 2, 3, 4, 5])` (phát từng số nguyên riêng lẻ)",
-        "`Stream.empty([1, 2, 3, 4, 5])`"
+        "`Stream.value([1, 2, 3, 4, 5])` (phát từng số nguyên riêng lẻ)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Slide Chương 4 (P18–P19): `Stream.fromIterable` tạo Stream phát lần lượt từng phần tử từ một `Iterable` (như `List`). `Stream.value` chỉ phát 1 giá trị duy nhất.",
       "trap": "",
       "difficulty": "medium",
@@ -3535,11 +3535,11 @@ const APP_DATA = {
       "question": "Đoạn mã sau (Slide Chương 4, P19) tạo ra Stream phát các giá trị nào?\n```dart\nStream<int> periodicStream = Stream.periodic(\n  Duration(seconds: 1),\n  (count) => count + 1,\n).take(5);\n```",
       "options": [
         "Phát vô hạn `0, 1, 2, 3, ...` mỗi giây",
-        "Phát lần lượt `1, 2, 3, 4, 5` mỗi 1 giây rồi kết thúc",
         "Phát duy nhất số `5` sau 1 giây",
-        "Không phát giá trị nào"
+        "Không phát giá trị nào",
+        "Phát lần lượt `1, 2, 3, 4, 5` mỗi 1 giây rồi kết thúc"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Slide Chương 4 (P19): `count` bắt đầu từ `0` nên `count + 1` phát `1, 2, 3, 4, 5` mỗi giây và `.take(5)` dừng sau 5 phần tử.",
       "trap": "",
       "difficulty": "medium",
@@ -3551,12 +3551,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Phương thức khởi tạo `Stream.empty()` (Slide Chương 4, P18–P19) tạo ra luồng như thế nào?",
       "options": [
-        "Stream phát ra số `0` vô hạn lần",
-        "Stream rỗng không phát bất kỳ giá trị nào rồi hoàn thành",
+        "Stream phát ra một giá trị `null`",
         "Stream phát ra lỗi `StateError` ngay khi lắng nghe",
-        "Stream phát ra một giá trị `null`"
+        "Stream rỗng không phát bất kỳ giá trị nào rồi hoàn thành",
+        "Stream phát ra số `0` vô hạn lần"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 4 (P18–P19): `Stream.empty()` tạo một Stream rỗng không có giá trị nào; `Stream.value(42)` phát 1 giá trị duy nhất.",
       "trap": "",
       "difficulty": "medium",
@@ -3568,10 +3568,10 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Với `StreamController<int> controller = StreamController<int>();` (Slide Chương 4, P20–P21), bộ 3 phương thức dùng để **thêm dữ liệu**, **phát lỗi** và **đóng/hoàn thành Stream** lần lượt là gì?",
       "options": [
-        "`push()`, `throwError()`, `stop()`",
+        "`send()`, `fail()`, `dispose()`",
         "`add()`, `addError()`, `close()`",
         "`yield()`, `catchError()`, `cancel()`",
-        "`send()`, `fail()`, `dispose()`"
+        "`push()`, `throwError()`, `stop()`"
       ],
       "answer": 1,
       "explain": "Slide Chương 4 (P20–P21): `StreamController` cung cấp `controller.add(...)` để phát dữ liệu, `controller.addError(...)` để phát lỗi và `controller.close()` để hoàn thành Stream.",
@@ -3585,12 +3585,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Trong ví dụ `Subscribers` (Slide Chương 4, P23–P24), khi `subscription.pause()` được gọi sau 1 giây rồi `subscription.resume()` sau 3 giây, tác dụng của hai lệnh này là gì?",
       "options": [
+        "`resume()` phát lại từ đầu tất cả các giá trị đã in trước đó",
         "`pause()` hủy vĩnh viễn subscription nên `resume()` không chạy được nữa",
         "`pause()` tạm dừng nhận sự kiện từ Stream, và `resume()` tiếp tục nhận lại các sự kiện sau đó",
-        "`pause()` đóng luôn `StreamController`",
-        "`resume()` phát lại từ đầu tất cả các giá trị đã in trước đó"
+        "`pause()` đóng luôn `StreamController`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 4 (P23–P24): `subscription.pause()` tạm dừng lắng nghe, `subscription.resume()` tiếp tục lắng nghe (nhận tiếp giá trị `3`, lỗi `Lỗi demo`, rồi `onDone`), và `subscription.cancel()` hủy đăng ký hẳn.",
       "trap": "",
       "difficulty": "medium",
@@ -3603,8 +3603,8 @@ const APP_DATA = {
       "question": "Để cho phép **nhiều Subscribers cùng đăng ký lắng nghe** một `Stream` tạo từ `StreamController` (Slide Chương 4, P25), ta cần chuyển Stream sang dạng nào?",
       "options": [
         "`controller.stream.asBroadcastStream()`",
-        "`controller.stream.toList()`",
         "`controller.stream.take(2)`",
+        "`controller.stream.toList()`",
         "`controller.stream.timeout(...)`"
       ],
       "answer": 0,
@@ -3619,12 +3619,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Trong ví dụ Broadcast Stream ở Slide Chương 4 (P25–P26) với `sub1` và `sub2` lắng nghe `controller.add(10); controller.add(20); controller.close();`, kết quả nào đúng?",
       "options": [
-        "Chỉ `sub1` nhận được `10, 20`, còn `sub2` không nhận được gì",
         "Cả `sub1` và `sub2` đều nhận đủ `10`, `20` và cả hai đều kích hoạt `onDone` khi `controller.close()`",
-        "`sub1` nhận `10`, `sub2` nhận `20` (chia đôi dữ liệu)",
-        "Chương trình ném lỗi vì không thể có 2 subscriber"
+        "Chương trình ném lỗi vì không thể có 2 subscriber",
+        "Chỉ `sub1` nhận được `10, 20`, còn `sub2` không nhận được gì",
+        "`sub1` nhận `10`, `sub2` nhận `20` (chia đôi dữ liệu)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Slide Chương 4 (P25–P26): Broadcast stream phân phối mọi sự kiện (10, 20, 30) và sự kiện `done` đến tất cả các subscriber đang lắng nghe.",
       "trap": "",
       "difficulty": "medium",
@@ -3636,12 +3636,12 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Trong `stream.listen(onData, onError: ..., onDone: ...)` (Slide Chương 4, P17, P23), callback `onDone` được gọi vào thời điểm nào?",
       "options": [
+        "Chỉ khi có lỗi `addError` xảy ra",
         "Ngay sau khi nhận phần tử đầu tiên",
         "Khi Stream đã phát xong tất cả dữ liệu và kết thúc (đóng)",
-        "Chỉ khi có lỗi `addError` xảy ra",
         "Khi gọi `subscription.pause()`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Slide Chương 4 (P16–P17, P23–P24): `onDone` là callback được kích hoạt khi Stream hoàn thành/kết thúc (vd sau khi vòng lặp `async*` chạy xong hoặc `controller.close()`).",
       "trap": "",
       "difficulty": "medium",
@@ -3654,9 +3654,9 @@ const APP_DATA = {
       "question": "Theo Slide Chương 4 (P4), **4 lợi ích chính** của lập trình bất đồng bộ trong Dart là gì?",
       "options": [
         "Cải thiện hiệu suất (thực hiện nhiều tác vụ đồng thời không làm chậm ứng dụng)",
+        "Quản lý tác vụ phức tạp từ nhiều sự kiện/nguồn dữ liệu hiệu quả",
         "Tránh treo/đơ ứng dụng khi xử lý tác vụ tốn thời gian (tải mạng, đọc/ghi tệp)",
-        "Cải thiện trải nghiệm người dùng (ứng dụng tiếp tục phản hồi khi chờ kết quả)",
-        "Quản lý tác vụ phức tạp từ nhiều sự kiện/nguồn dữ liệu hiệu quả"
+        "Cải thiện trải nghiệm người dùng (ứng dụng tiếp tục phản hồi khi chờ kết quả)"
       ],
       "answer": [
         0,
@@ -3675,15 +3675,15 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Những khái niệm nào thuộc **6 khái niệm cơ bản** của lập trình bất đồng bộ được giới thiệu ở Slide Chương 4 (P5)?",
       "options": [
+        "`Mixin` và `Extension`",
         "`Future`, `async`, `await`",
         "`Stream` và `StreamSubscription`",
-        "`Completer`",
-        "`Mixin` và `Extension`"
+        "`Completer`"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 4 (P5): 6 khái niệm cơ bản gồm `Future`, `async`, `await`, `Stream`, `StreamSubscription` và `Completer`. `Mixin`/`Extension` thuộc OOP (Chương 3).",
       "trap": "",
@@ -3696,15 +3696,15 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Những cách nào sau đây hợp lệ để **tạo và xử lý `Future`** theo Slide Chương 4 (P6–P9)?",
       "options": [
-        "Tạo `Future` bằng `Future.delayed`, `Future.value` hoặc định nghĩa hàm `async` trả về `Future`",
         "Xử lý bằng `async` / `await` kết hợp khối `try-catch`",
+        "Đọc kết quả trực tiếp từ `Future` bằng toán tử chỉ số `myFuture[0]`",
         "Xử lý bằng chuỗi `.then()` (thành công) và `.catchError()` (xử lý lỗi)",
-        "Đọc kết quả trực tiếp từ `Future` bằng toán tử chỉ số `myFuture[0]`"
+        "Tạo `Future` bằng `Future.delayed`, `Future.value` hoặc định nghĩa hàm `async` trả về `Future`"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 4 (P6–P9): Không truy cập `Future` bằng chỉ số `[0]`; dùng `await` + `try-catch` hoặc `.then()` / `.catchError()`.",
       "trap": "",
@@ -3717,10 +3717,10 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Timeouts** trong Dart (Slide Chương 4, P10–P11)?",
       "options": [
-        "Timeout là khoảng thời gian tối đa một tác vụ bất đồng bộ được phép mất để hoàn thành",
         "Thiết lập bằng phương thức `.timeout(Duration(...))` trên đối tượng `Future`",
-        "Nếu vượt quá thời gian chỉ định, tác vụ bị hủy chờ và ném ra ngoại lệ `TimeoutException`",
-        "Có thể bắt `TimeoutException` bằng khối `try-catch` bọc quanh lệnh `await`"
+        "Timeout là khoảng thời gian tối đa một tác vụ bất đồng bộ được phép mất để hoàn thành",
+        "Có thể bắt `TimeoutException` bằng khối `try-catch` bọc quanh lệnh `await`",
+        "Nếu vượt quá thời gian chỉ định, tác vụ bị hủy chờ và ném ra ngoại lệ `TimeoutException`"
       ],
       "answer": [
         0,
@@ -3740,9 +3740,9 @@ const APP_DATA = {
       "question": "Những phương thức khởi tạo `Stream` nào sau đây được liệt kê trong Slide Chương 4 (P18–P19)?",
       "options": [
         "`Stream.fromIterable` (từ một `Iterable` như `List`)",
-        "`Stream.periodic` (phát giá trị theo chu kỳ định kỳ)",
         "`StreamController` (tạo Stream tùy chỉnh)",
-        "`Stream.value` (một giá trị duy nhất) và `Stream.empty` (luồng rỗng)"
+        "`Stream.value` (một giá trị duy nhất) và `Stream.empty` (luồng rỗng)",
+        "`Stream.periodic` (phát giá trị theo chu kỳ định kỳ)"
       ],
       "answer": [
         0,
@@ -3763,13 +3763,13 @@ const APP_DATA = {
       "options": [
         "Dùng `.listen()` để đăng ký lắng nghe các sự kiện từ Stream",
         "Có thể cung cấp callback cho dữ liệu thành công, `onError` (khi có lỗi) và `onDone` (khi hoàn thành)",
-        "Có thể điều khiển `StreamSubscription` bằng `pause()`, `resume()` và `cancel()`",
-        "Hàm `.listen()` chỉ nhận duy nhất callback dữ liệu, không hỗ trợ xử lý lỗi hay kết thúc"
+        "Hàm `.listen()` chỉ nhận duy nhất callback dữ liệu, không hỗ trợ xử lý lỗi hay kết thúc",
+        "Có thể điều khiển `StreamSubscription` bằng `pause()`, `resume()` và `cancel()`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 4 (P16–P17, P23): `.listen()` hỗ trợ đầy đủ callback dữ liệu, `onError`, `onDone` và trả về `StreamSubscription` có `pause`, `resume`, `cancel`.",
       "trap": "",
@@ -3782,15 +3782,15 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Những phát biểu nào sau đây ĐÚNG về **`StreamController`** (Slide Chương 4, P20–P21)?",
       "options": [
-        "Thuộc thư viện `dart:async`",
-        "Cho phép tạo Stream tùy chỉnh và chủ động phát sự kiện từ mã nguồn",
+        "Không thể phát lỗi vào Stream khi dùng `StreamController`",
         "Cung cấp thuộc tính `.stream` để lắng nghe, `.add()` để thêm dữ liệu, `.addError()` để phát lỗi và `.close()` để kết thúc",
-        "Không thể phát lỗi vào Stream khi dùng `StreamController`"
+        "Thuộc thư viện `dart:async`",
+        "Cho phép tạo Stream tùy chỉnh và chủ động phát sự kiện từ mã nguồn"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 4 (P20–P21): `StreamController` thuộc `dart:async`, cung cấp `.stream`, `.add()`, `.addError()` và `.close()`.",
       "trap": "",
@@ -3804,14 +3804,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **Subscribers và Broadcast Stream** (Slide Chương 4, P22–P26)?",
       "options": [
         "Subscribers là các đối tượng lắng nghe sự kiện từ Stream và xử lý theo cách riêng",
-        "Chuyển Stream từ `StreamController` sang dạng nhiều người nghe bằng `.asBroadcastStream()`",
         "Mỗi Subscriber trên Broadcast Stream đều nhận được các sự kiện được phát ra và callback `onDone` khi đóng",
-        "Không thể hủy đăng ký lắng nghe của một Subscriber sau khi đã gọi `.listen()`"
+        "Không thể hủy đăng ký lắng nghe của một Subscriber sau khi đã gọi `.listen()`",
+        "Chuyển Stream từ `StreamController` sang dạng nhiều người nghe bằng `.asBroadcastStream()`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Slide Chương 4 (P22–P26): Có thể hủy đăng ký bất kỳ lúc nào bằng `subscription.cancel()`.",
       "trap": "",
@@ -3824,15 +3824,15 @@ const APP_DATA = {
       "cat": "c7",
       "question": "Trong ví dụ `Stream<int> generateNumbers() async*` (Slide Chương 4, P15 & P17), những chi tiết nào sau đây là ĐÚNG?",
       "options": [
-        "Từ khóa `async*` đánh dấu hàm là bộ sinh luồng bất đồng bộ (async generator)",
         "Từ khóa `yield i;` phát từng giá trị `i` ra Stream sau mỗi lần `await Future.delayed(...)`",
-        "Hàm trả về kiểu `Stream<int>`",
-        "Nếu thay `yield i;` bằng `return i;` thì vẫn phát được cả 5 số từ 1 đến 5 bình thường"
+        "Nếu thay `yield i;` bằng `return i;` thì vẫn phát được cả 5 số từ 1 đến 5 bình thường",
+        "Từ khóa `async*` đánh dấu hàm là bộ sinh luồng bất đồng bộ (async generator)",
+        "Hàm trả về kiểu `Stream<int>`"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Slide Chương 4 (P15): Trong hàm `async*`, phải dùng `yield` để phát từng giá trị ra `Stream` (không thể dùng `return i;` để phát giá trị).",
       "trap": "",
@@ -3866,12 +3866,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Trong Flutter, giao diện người dùng được tổ chức theo cấu trúc nào?",
       "options": [
-        "Cây các thành phần lồng nhau gọi là Widget Tree",
         "Danh sách phẳng các tệp HTML và CSS tách rời",
-        "Bảng cơ sở dữ liệu quan hệ giữa các màn hình",
-        "Các đoạn mã vẽ từng pixel thủ công không có thành phần con"
+        "Các đoạn mã vẽ từng pixel thủ công không có thành phần con",
+        "Cây các thành phần lồng nhau gọi là Widget Tree",
+        "Bảng cơ sở dữ liệu quan hệ giữa các màn hình"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Flutter xây dựng giao diện theo nguyên tắc thành phần (composition): các widget lồng nhau tạo thành Widget Tree.",
       "trap": "",
       "difficulty": "medium",
@@ -3883,12 +3883,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Khi nào nên sử dụng **`StatelessWidget`** thay vì `StatefulWidget`?",
       "options": [
-        "Khi widget chỉ hiển thị giao diện dựa trên dữ liệu truyền vào và không cần tự thay đổi trạng thái nội bộ",
         "Khi widget cần gọi `setState()` liên tục mỗi giây",
         "Khi widget cần quản lý `TextEditingController` và `AnimationController`",
+        "Khi widget chỉ hiển thị giao diện dựa trên dữ liệu truyền vào và không cần tự thay đổi trạng thái nội bộ",
         "Chỉ dùng cho màn hình có danh sách dài hơn 1000 mục"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "`StatelessWidget` phù hợp cho phần giao diện tĩnh không lưu trạng thái thay đổi bên trong; nếu cần quản lý trạng thái thay đổi theo tương tác thì dùng `StatefulWidget`.",
       "trap": "",
       "difficulty": "medium",
@@ -3901,9 +3901,9 @@ const APP_DATA = {
       "question": "Để tạo một khoảng trống (spacing) đơn giản giữa hai widget trong `Column` hoặc `Row`, widget nào nhẹ và thường được ưu tiên nhất?",
       "options": [
         "`SizedBox` (ví dụ `SizedBox(height: 12)`)",
-        "`Scaffold`",
+        "`Navigator`",
         "`Stack`",
-        "`Navigator`"
+        "`Scaffold`"
       ],
       "answer": 0,
       "explain": "`SizedBox` rất gọn nhẹ để đặt kích thước cố định hoặc tạo khoảng cách giữa các phần tử trong `Row`/`Column`.",
@@ -3917,12 +3917,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Sự khác nhau cơ bản về vai trò giữa **`Padding`** và **`Container`** trong Flutter là gì?",
       "options": [
+        "`Container` không thể chứa widget con, còn `Padding` chứa được nhiều widget con",
         "`Padding` chuyên dùng để tạo khoảng đệm quanh widget con; `Container` là khung đa năng hỗ trợ thêm màu nền, viền, bo góc, kích thước và margin",
         "`Padding` chỉ dùng được trong `Row`, còn `Container` chỉ dùng trong `Column`",
-        "`Container` không thể chứa widget con, còn `Padding` chứa được nhiều widget con",
         "Hai widget này hoàn toàn giống nhau về mọi thuộc tính"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "`Padding` làm đúng một nhiệm vụ là tạo khoảng đệm; `Container` tổng hợp nhiều chức năng trang trí và định kích thước.",
       "trap": "",
       "difficulty": "medium",
@@ -3934,12 +3934,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Lợi ích lớn nhất của việc tách một màn hình phức tạp thành nhiều **widget con nhỏ** là gì?",
       "options": [
-        "Tăng khả năng tái sử dụng, giúp mã giao diện dễ đọc và dễ bảo trì hơn",
         "Bắt buộc mọi widget con đều phải dùng `StatefulWidget`",
+        "Tăng khả năng tái sử dụng, giúp mã giao diện dễ đọc và dễ bảo trì hơn",
         "Loại bỏ hoàn toàn nhu cầu dùng `Row` và `Column`",
         "Giúp ứng dụng không cần biên dịch mã Dart"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Chia nhỏ giao diện thành các widget độc lập giúp tái sử dụng ở nhiều nơi, dễ đọc và dễ sửa đổi.",
       "trap": "",
       "difficulty": "medium",
@@ -3968,12 +3968,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Điểm khác biệt chính giữa **`Expanded`** và **`Flexible`** khi đặt bên trong `Row` hoặc `Column` là gì?",
       "options": [
-        "`Expanded` buộc widget con lấp đầy toàn bộ phần không gian được chia; `Flexible` cho phép widget con có kích thước nhỏ hơn hoặc tối đa bằng phần không gian được chia",
-        "`Flexible` chỉ dùng trong `Row`, còn `Expanded` chỉ dùng trong `Column`",
         "`Expanded` xếp chồng các widget lên nhau, còn `Flexible` tạo khoảng trống",
-        "`Flexible` không hỗ trợ thuộc tính `flex`"
+        "`Flexible` không hỗ trợ thuộc tính `flex`",
+        "`Flexible` chỉ dùng trong `Row`, còn `Expanded` chỉ dùng trong `Column`",
+        "`Expanded` buộc widget con lấp đầy toàn bộ phần không gian được chia; `Flexible` cho phép widget con có kích thước nhỏ hơn hoặc tối đa bằng phần không gian được chia"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`Expanded` tương đương `Flexible(fit: FlexFit.tight)` — ép con chiếm hết không gian được cấp, còn `Flexible` mặc định là `loose` nên con chỉ chiếm vừa đủ kích thước của nó.",
       "trap": "",
       "difficulty": "medium",
@@ -3985,12 +3985,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Khi muốn đặt một nhãn giảm giá nhỏ đè lên góc trên bên phải của một tấm ảnh sản phẩm, cặp widget nào phù hợp nhất?",
       "options": [
-        "`Row` và `SizedBox`",
         "`Stack` và `Positioned`",
-        "`Column` và `Padding`",
-        "`SingleChildScrollView` và `Expanded`"
+        "`SingleChildScrollView` và `Expanded`",
+        "`Row` và `SizedBox`",
+        "`Column` và `Padding`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "`Stack` cho phép xếp chồng các widget lên nhau, kết hợp với `Positioned(top: ..., right: ...)` để định vị chính xác theo các cạnh.",
       "trap": "",
       "difficulty": "medium",
@@ -4002,12 +4002,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Nguyên nhân phổ biến nhất gây ra lỗi **Overflow** (dải sọc vàng đen) trong `Row` hoặc `Column` là gì?",
       "options": [
-        "Tổng kích thước nội dung các widget con vượt quá không gian khả dụng của `Row`/`Column` (hoặc bị bàn phím ảo thu hẹp chiều cao)",
         "Đặt quá nhiều comment trong mã Dart",
+        "Tổng kích thước nội dung các widget con vượt quá không gian khả dụng của `Row`/`Column` (hoặc bị bàn phím ảo thu hẹp chiều cao)",
         "Dùng `StatelessWidget` thay vì `StatefulWidget`",
         "Sử dụng màu chữ quá nhạt"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Overflow xảy ra khi kích thước con vượt quá ràng buộc không gian của cha (ví dụ chuỗi `Text` quá dài trong `Row`, hoặc `Column` không cuộn được khi bàn phím hiện lên).",
       "trap": "",
       "difficulty": "medium",
@@ -4019,12 +4019,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Trong một `Row` chứa một biểu tượng và một đoạn `Text` rất dài bị tràn ngang (overflow), cách xử lý đơn giản và chuẩn nhất là gì?",
       "options": [
-        "Bọc widget `Text` bằng `Expanded` (hoặc `Flexible`) để văn bản tự động gói trong phần chiều rộng còn lại",
         "Đổi `Row` thành `Stack`",
-        "Xóa bỏ thuộc tính `padding` của toàn ứng dụng",
-        "Tăng cỡ chữ của `Text` lên gấp đôi"
+        "Bọc widget `Text` bằng `Expanded` (hoặc `Flexible`) để văn bản tự động gói trong phần chiều rộng còn lại",
+        "Tăng cỡ chữ của `Text` lên gấp đôi",
+        "Xóa bỏ thuộc tính `padding` của toàn ứng dụng"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Bọc `Text` bằng `Expanded` trong `Row` giúp giới hạn độ rộng của `Text` vào phần không gian còn dư và tự xuống dòng hoặc cắt gọn bằng `overflow: TextOverflow.ellipsis`.",
       "trap": "",
       "difficulty": "medium",
@@ -4036,12 +4036,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Sự khác nhau cơ bản giữa **Responsive Design** và **Adaptive Design** trong Flutter là gì?",
       "options": [
-        "Responsive điều chỉnh bố cục/kích thước linh hoạt theo độ rộng màn hình; Adaptive thích nghi hành vi, điều hướng và phương thức nhập liệu phù hợp từng thiết bị/nền tảng",
-        "Responsive chỉ dùng cho Android; Adaptive chỉ dùng cho iOS",
         "Responsive dùng cho văn bản; Adaptive chỉ dùng cho hình ảnh",
-        "Hai khái niệm này trái ngược nhau và không thể kết hợp trong cùng một ứng dụng"
+        "Responsive điều chỉnh bố cục/kích thước linh hoạt theo độ rộng màn hình; Adaptive thích nghi hành vi, điều hướng và phương thức nhập liệu phù hợp từng thiết bị/nền tảng",
+        "Hai khái niệm này trái ngược nhau và không thể kết hợp trong cùng một ứng dụng",
+        "Responsive chỉ dùng cho Android; Adaptive chỉ dùng cho iOS"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Responsive tập trung co giãn/thay đổi bố cục theo kích thước màn hình; Adaptive tập trung thích nghi tương tác, điều hướng và quy ước nền tảng (cảm ứng vs chuột/bàn phím, iOS vs Android).",
       "trap": "",
       "difficulty": "medium",
@@ -4054,9 +4054,9 @@ const APP_DATA = {
       "question": "Điểm khác biệt quan trọng giữa **`MediaQuery`** và **`LayoutBuilder`** khi thiết kế giao diện responsive là gì?",
       "options": [
         "`MediaQuery` cung cấp kích thước toàn màn hình/cửa sổ ứng dụng; `LayoutBuilder` cung cấp ràng buộc kích thước (`BoxConstraints`) thực tế của widget cha trực tiếp",
-        "`MediaQuery` chỉ chạy trên Web; `LayoutBuilder` chỉ chạy trên Android",
+        "`MediaQuery` chỉ dùng để phát âm thanh và video",
         "`LayoutBuilder` không đọc được chiều rộng (`maxWidth`)",
-        "`MediaQuery` chỉ dùng để phát âm thanh và video"
+        "`MediaQuery` chỉ chạy trên Web; `LayoutBuilder` chỉ chạy trên Android"
       ],
       "answer": 0,
       "explain": "`MediaQuery.of(context).size` trả về kích thước toàn màn hình, còn `LayoutBuilder` cho biết không gian thực tế mà vùng chứa cha cấp cho widget con (rất hữu ích cho widget tái sử dụng).",
@@ -4070,12 +4070,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Khái niệm **Breakpoint** trong thiết kế Responsive UI dùng để làm gì?",
       "options": [
-        "Đặt điểm dừng gỡ lỗi (debug) trong VS Code",
-        "Các mốc ngưỡng kích thước màn hình (vd Mobile / Tablet / Desktop) để quyết định thay đổi cấu trúc bố cục như số cột hoặc thanh điều hướng",
         "Ngắt kết nối mạng khi ứng dụng chạy nền",
-        "Chia nhỏ tệp dữ liệu JSON thành nhiều dòng"
+        "Chia nhỏ tệp dữ liệu JSON thành nhiều dòng",
+        "Đặt điểm dừng gỡ lỗi (debug) trong VS Code",
+        "Các mốc ngưỡng kích thước màn hình (vd Mobile / Tablet / Desktop) để quyết định thay đổi cấu trúc bố cục như số cột hoặc thanh điều hướng"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Breakpoint là các ngưỡng độ rộng (ví dụ < 600px là Mobile, 600–1024px là Tablet, > 1024px là Desktop) dùng để chuyển đổi bố cục hợp lý.",
       "trap": "",
       "difficulty": "medium",
@@ -4087,12 +4087,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Khi thiết kế ứng dụng Adaptive chạy trên cả điện thoại (cảm ứng) và máy tính (chuột, bàn phím), nguyên tắc nào sau đây là hợp lý?",
       "options": [
-        "Bố trí điều hướng phù hợp (vd thanh dưới ở mobile, thanh bên ở màn hình rộng) và hỗ trợ thêm tương tác chuột/bàn phím (hover, phím tắt, focus)",
+        "Bắt buộc người dùng desktop phải xoay màn hình dọc",
         "Luôn khóa cố định giao diện ở độ rộng 360px kể cả trên màn hình desktop lớn",
-        "Ẩn toàn bộ nút bấm khi người dùng dùng chuột",
-        "Bắt buộc người dùng desktop phải xoay màn hình dọc"
+        "Bố trí điều hướng phù hợp (vd thanh dưới ở mobile, thanh bên ở màn hình rộng) và hỗ trợ thêm tương tác chuột/bàn phím (hover, phím tắt, focus)",
+        "Ẩn toàn bộ nút bấm khi người dùng dùng chuột"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Adaptive UI cân nhắc cả kích thước màn hình lẫn phương thức nhập liệu (cảm ứng vs chuột/bàn phím) để tối ưu trải nghiệm từng thiết bị.",
       "trap": "",
       "difficulty": "medium",
@@ -4104,12 +4104,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Khi một thẻ (card) có thể được đặt ở cả cột hẹp (sidebar) lẫn vùng nội dung rộng, công cụ nào phù hợp hơn để thẻ tự điều chỉnh bố cục bên trong nó?",
       "options": [
-        "`LayoutBuilder` vì nó dựa vào không gian thực tế của vùng cha chứa thẻ",
-        "`Navigator`",
         "`StreamController`",
-        "`GlobalKey<FormState>`"
+        "`GlobalKey<FormState>`",
+        "`Navigator`",
+        "`LayoutBuilder` vì nó dựa vào không gian thực tế của vùng cha chứa thẻ"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`LayoutBuilder` đọc `constraints.maxWidth` của chính vùng chứa cha thay vì độ rộng toàn màn hình, giúp component tái sử dụng tự thích nghi chính xác.",
       "trap": "",
       "difficulty": "medium",
@@ -4121,12 +4121,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Hai bộ ngôn ngữ thiết kế tích hợp sẵn trong Flutter dùng cho phong cách Android và phong cách iOS lần lượt là gì?",
       "options": [
-        "Material Design và Cupertino",
+        "HTML5 và SwiftUI",
         "Bootstrap và Tailwind",
         "Fluent UI và GTK",
-        "HTML5 và SwiftUI"
+        "Material Design và Cupertino"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Flutter cung cấp sẵn thư viện `material.dart` (Material Design của Google) và `cupertino.dart` (phong cách thiết kế của Apple/iOS).",
       "trap": "",
       "difficulty": "medium",
@@ -4138,12 +4138,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Vai trò chính của widget **`Scaffold`** trong ứng dụng Material Design là gì?",
       "options": [
-        "Cung cấp bộ khung bố cục cơ bản cho một màn hình như `AppBar`, `body`, `floatingActionButton`, `drawer`, `bottomNavigationBar`",
-        "Dùng để gửi yêu cầu HTTP lên máy chủ",
         "Dùng để lưu trữ biến toàn cục của ứng dụng",
+        "Dùng để gửi yêu cầu HTTP lên máy chủ",
+        "Cung cấp bộ khung bố cục cơ bản cho một màn hình như `AppBar`, `body`, `floatingActionButton`, `drawer`, `bottomNavigationBar`",
         "Dùng để biên dịch mã Dart sang mã máy"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "`Scaffold` dựng khung cấu trúc chuẩn cho màn hình Material (thanh tiêu đề `AppBar`, vùng nội dung `body`, nút nổi, thanh điều hướng dưới...).",
       "trap": "",
       "difficulty": "medium",
@@ -4157,8 +4157,8 @@ const APP_DATA = {
       "options": [
         "Đảm bảo tính nhất quán về màu sắc, phông chữ trên toàn ứng dụng và dễ dàng thay đổi giao diện (như đổi màu thương hiệu hoặc Light/Dark mode)",
         "Tự động tạo cơ sở dữ liệu lưu người dùng",
-        "Loại bỏ hoàn toàn lỗi Overflow trong `Row`",
-        "Không cần khai báo widget `Text` nữa"
+        "Không cần khai báo widget `Text` nữa",
+        "Loại bỏ hoàn toàn lỗi Overflow trong `Row`"
       ],
       "answer": 0,
       "explain": "`ThemeData` giúp chuẩn hóa hệ thống màu và typography, giữ giao diện đồng bộ và dễ bảo trì.",
@@ -4172,12 +4172,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Yếu tố nào sau đây góp phần quan trọng vào **khả năng đọc (readability)** và **khả năng tiếp cận cơ bản (accessibility)** trên giao diện?",
       "options": [
-        "Độ tương phản rõ giữa chữ và nền, cỡ chữ hợp lý và kích thước vùng chạm đủ lớn",
         "Dùng chữ xám rất nhạt trên nền trắng với cỡ chữ 9px để hiển thị được nhiều nội dung hơn",
         "Tắt mọi phản hồi khi người dùng bấm nút",
-        "Dùng 7 màu nhấn khác nhau trên cùng một thanh tiêu đề"
+        "Dùng 7 màu nhấn khác nhau trên cùng một thanh tiêu đề",
+        "Độ tương phản rõ giữa chữ và nền, cỡ chữ hợp lý và kích thước vùng chạm đủ lớn"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Khả năng đọc và tiếp cận cơ bản đòi hỏi độ tương phản đủ cao, phân cấp chữ rõ ràng, vùng chạm đủ rộng và hỗ trợ mô tả ngữ nghĩa khi cần.",
       "trap": "",
       "difficulty": "medium",
@@ -4189,12 +4189,12 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Trong UX, tại sao giao diện cần có **phản hồi tương tác (interaction feedback)** khi người dùng nhấn nút hoặc gửi dữ liệu?",
       "options": [
-        "Giúp người dùng nhận biết thao tác của mình đã được hệ thống tiếp nhận (vd hiệu ứng chạm, trạng thái đang tải, thông báo kết quả)",
-        "Chỉ để làm tăng dung lượng ứng dụng",
         "Để ngăn người dùng quay lại màn hình trước",
+        "Chỉ để làm tăng dung lượng ứng dụng",
+        "Giúp người dùng nhận biết thao tác của mình đã được hệ thống tiếp nhận (vd hiệu ứng chạm, trạng thái đang tải, thông báo kết quả)",
         "Để bắt buộc ứng dụng luôn chạy trên Web"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Phản hồi tương tác kịp thời (hiệu ứng chạm, vòng chờ loading, thông báo thành công/lỗi) giúp người dùng an tâm và tránh bấm lặp nhiều lần.",
       "trap": "",
       "difficulty": "medium",
@@ -4223,9 +4223,9 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Widget Tree và các widget bố cục cơ bản** trong Flutter?",
       "options": [
-        "Giao diện Flutter được xây dựng bằng cách kết hợp các widget nhỏ thành Widget Tree",
         "`Row` sắp xếp các widget con theo chiều ngang; `Column` sắp xếp theo chiều dọc",
         "`Padding` dùng để tạo khoảng đệm, `SizedBox` thường dùng để đặt kích thước cố định hoặc tạo khoảng trống",
+        "Giao diện Flutter được xây dựng bằng cách kết hợp các widget nhỏ thành Widget Tree",
         "`StatelessWidget` luôn bắt buộc phải chứa phương thức `setState()`"
       ],
       "answer": [
@@ -4233,7 +4233,7 @@ const APP_DATA = {
         1,
         2
       ],
-      "explain": "`StatelessWidget` không có đối tượng `State` nên không có `setState()`; ba phát biểu đầu hoàn toàn chính xác.",
+      "explain": "`StatelessWidget` không có đối tượng `State` nên không có `setState()`; ba phát biểu còn lại đều chính xác.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -4244,15 +4244,15 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Những thuộc tính trang trí/bố cục nào thường được hỗ trợ bởi widget **`Container`**?",
       "options": [
-        "Khoảng đệm bên trong (`padding`) và lề bên ngoài (`margin`)",
         "Kích thước (`width`, `height`) và căn chỉnh (`alignment`)",
-        "Màu nền, viền và bo góc (thông qua `color` hoặc `decoration: BoxDecoration(...)`)",
-        "Quản lý ngăn xếp điều hướng nhiều màn hình thay cho `Navigator`"
+        "Khoảng đệm bên trong (`padding`) và lề bên ngoài (`margin`)",
+        "Quản lý ngăn xếp điều hướng nhiều màn hình thay cho `Navigator`",
+        "Màu nền, viền và bo góc (thông qua `color` hoặc `decoration: BoxDecoration(...)`)"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "`Container` hỗ trợ `padding`, `margin`, `width`/`height`, `alignment`, màu nền/viền/bo góc; điều hướng là vai trò của `Navigator`.",
       "trap": "",
@@ -4265,15 +4265,15 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Main Axis và Cross Axis**?",
       "options": [
+        "Trong cả `Row` và `Column`, Main Axis luôn là chiều dọc",
         "Trong `Row`: Main Axis là ngang, Cross Axis là dọc",
-        "Trong `Column`: Main Axis là dọc, Cross Axis là ngang",
         "`mainAxisAlignment` điều khiển phân bố phần tử dọc theo trục chính (như `start`, `center`, `spaceBetween`)",
-        "Trong cả `Row` và `Column`, Main Axis luôn là chiều dọc"
+        "Trong `Column`: Main Axis là dọc, Cross Axis là ngang"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Trục chính phụ thuộc vào hướng của widget: `Row` có trục chính ngang, `Column` có trục chính dọc.",
       "trap": "",
@@ -4287,14 +4287,14 @@ const APP_DATA = {
       "question": "Những giải pháp nào sau đây có thể dùng để **khắc phục lỗi Overflow** trong các bố cục Flutter?",
       "options": [
         "Bọc widget con trong `Row`/`Column` bằng `Expanded` hoặc `Flexible`",
+        "Đổi tất cả widget sang `StatelessWidget` để tự động co kích thước",
         "Bọc nội dung cao vượt màn hình (như biểu mẫu) bằng `SingleChildScrollView` hoặc `ListView`",
-        "Dùng `Wrap` để các phần tử tự động xuống dòng khi hết chiều ngang",
-        "Đổi tất cả widget sang `StatelessWidget` để tự động co kích thước"
+        "Dùng `Wrap` để các phần tử tự động xuống dòng khi hết chiều ngang"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Đổi sang `StatelessWidget` không liên quan đến ràng buộc kích thước; xử lý overflow cần `Expanded`/`Flexible`, `SingleChildScrollView`/`ListView` hoặc `Wrap`.",
       "trap": "",
@@ -4308,14 +4308,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **`Expanded`, `Flexible`, `Stack` và `Positioned`**?",
       "options": [
         "`Expanded` và `Flexible` đều hỗ trợ thuộc tính `flex` để chia tỷ lệ không gian trong `Row`/`Column`",
+        "`Positioned` có thể đặt trực tiếp làm con của `Row` để chia tỷ lệ cột",
         "`Expanded` bắt buộc con lấp đầy phần không gian được cấp, còn `Flexible` cho phép con chiếm nhỏ hơn",
-        "`Stack` xếp chồng các widget lên nhau, còn `Positioned` định vị con theo các cạnh của `Stack`",
-        "`Positioned` có thể đặt trực tiếp làm con của `Row` để chia tỷ lệ cột"
+        "`Stack` xếp chồng các widget lên nhau, còn `Positioned` định vị con theo các cạnh của `Stack`"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "`Positioned` chỉ có tác dụng khi là con của `Stack`, không dùng trong `Row`.",
       "trap": "",
@@ -4328,15 +4328,15 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Những thông tin nào có thể lấy được thông qua **`MediaQuery`** khi xây dựng giao diện Responsive?",
       "options": [
+        "Danh sách toàn bộ các tệp hình ảnh trong thư mục `assets/`",
         "Kích thước màn hình (`size.width`, `size.height`)",
-        "Hướng màn hình dọc hay ngang (`orientation`)",
         "Vùng đệm an toàn hệ thống (`padding` cho tai thỏ/thanh trạng thái) hoặc phần bàn phím ảo (`viewInsets`)",
-        "Danh sách toàn bộ các tệp hình ảnh trong thư mục `assets/`"
+        "Hướng màn hình dọc hay ngang (`orientation`)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "`MediaQuery` cung cấp dữ liệu môi trường hiển thị như kích thước, hướng xoay, vùng an toàn (`padding`), bàn phím (`viewInsets`) và tỷ lệ chữ.",
       "trap": "",
@@ -4349,15 +4349,15 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Những nguyên tắc nào thuộc về thiết kế **Responsive & Adaptive UI** tốt?",
       "options": [
-        "Sử dụng breakpoint hợp lý để chuyển đổi bố cục giữa điện thoại, máy tính bảng và desktop",
+        "Chỉ kiểm thử giao diện trên đúng một kích thước điện thoại duy nhất",
         "Tránh gán cứng kích thước tuyệt đối làm vỡ giao diện trên màn hình nhỏ",
-        "Cân nhắc phương thức nhập liệu khác nhau (cảm ứng trên mobile, chuột và bàn phím trên desktop)",
-        "Chỉ kiểm thử giao diện trên đúng một kích thước điện thoại duy nhất"
+        "Sử dụng breakpoint hợp lý để chuyển đổi bố cục giữa điện thoại, máy tính bảng và desktop",
+        "Cân nhắc phương thức nhập liệu khác nhau (cảm ứng trên mobile, chuột và bàn phím trên desktop)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Responsive & Adaptive UI cần kiểm thử trên nhiều kích thước màn hình và tính đến phương thức nhập liệu đa dạng.",
       "trap": "",
@@ -4370,9 +4370,9 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Những thành phần nào sau đây thuộc hệ sinh thái **Material Design** trong Flutter?",
       "options": [
-        "`MaterialApp` và `Scaffold`",
         "`AppBar` và `FloatingActionButton`",
         "`ThemeData` với `ColorScheme` và `TextTheme`",
+        "`MaterialApp` và `Scaffold`",
         "`CupertinoNavigationBar` (thanh điều hướng đặc trưng iOS)"
       ],
       "answer": [
@@ -4391,15 +4391,15 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Những nguyên tắc UX và khả năng tiếp cận cơ bản nào nên áp dụng khi thiết kế màn hình Flutter?",
       "options": [
-        "Giữ tính nhất quán về màu sắc, kiểu chữ và khoảng cách giữa các màn hình",
         "Cung cấp phản hồi rõ ràng khi người dùng tương tác hoặc chờ dữ liệu",
         "Đảm bảo độ tương phản màu dễ đọc, phân cấp tiêu đề rõ ràng và vùng chạm đủ lớn",
-        "Đặt toàn bộ nội dung bằng chữ in hoa cùng một cỡ chữ để đồng bộ"
+        "Đặt toàn bộ nội dung bằng chữ in hoa cùng một cỡ chữ để đồng bộ",
+        "Giữ tính nhất quán về màu sắc, kiểu chữ và khoảng cách giữa các màn hình"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Phân cấp chữ rõ ràng (heading/body/caption), độ tương phản tốt, nhất quán và phản hồi tương tác rõ ràng là nền tảng UX tốt.",
       "trap": "",
@@ -4412,8 +4412,8 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Khi tổ chức khoảng cách và căn chỉnh trong giao diện Flutter, những cách làm nào là hợp lý?",
       "options": [
-        "Dùng hệ thống khoảng cách đồng nhất (vd bội số 8px: 8, 16, 24) bằng `Padding` và `SizedBox`",
         "Kết hợp `mainAxisAlignment` và `crossAxisAlignment` trong `Row`/`Column` để căn lề gọn gàng",
+        "Dùng hệ thống khoảng cách đồng nhất (vd bội số 8px: 8, 16, 24) bằng `Padding` và `SizedBox`",
         "Tách các khối lặp lại (như thẻ thông tin, nút tùy biến) thành widget riêng để tái sử dụng",
         "Lồng 5 lớp `Container` rỗng liên tiếp chỉ để tạo một khoảng cách 16px"
       ],
@@ -4433,15 +4433,15 @@ const APP_DATA = {
       "cat": "c8",
       "question": "Khi so sánh **`Material`** và **`Cupertino`** trong thiết kế đa phong cách, những nhận định nào sau đây là ĐÚNG?",
       "options": [
-        "Material Design là hệ thống thiết kế của Google, thường dùng làm nền tảng chung cho ứng dụng Flutter",
         "Cupertino cung cấp các widget mang phong cách iOS (vd `CupertinoButton`, `CupertinoSwitch`)",
-        "Một ứng dụng có thể dùng widget thích ứng (như `Switch.adaptive`) để tự điều chỉnh giao diện theo nền tảng",
-        "Flutter cấm dùng bất kỳ widget Cupertino nào nếu ứng dụng chạy trên Android"
+        "Flutter cấm dùng bất kỳ widget Cupertino nào nếu ứng dụng chạy trên Android",
+        "Material Design là hệ thống thiết kế của Google, thường dùng làm nền tảng chung cho ứng dụng Flutter",
+        "Một ứng dụng có thể dùng widget thích ứng (như `Switch.adaptive`) để tự điều chỉnh giao diện theo nền tảng"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Flutter cho phép dùng Material, Cupertino hoặc các widget `.adaptive` linh hoạt trên cả Android và iOS.",
       "trap": "",
@@ -4454,12 +4454,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi cần hiển thị danh sách dài có hàng trăm hoặc hàng nghìn mục dữ liệu, widget nào nên được ưu tiên để đảm bảo hiệu năng?",
       "options": [
-        "`ListView.builder` vì áp dụng lazy loading, chỉ dựng các mục đang hiển thị trên màn hình",
+        "`Stack` xếp chồng 1000 mục",
         "`Column` bọc trong `SingleChildScrollView`",
-        "`ListView(children: [...])` dựng trước toàn bộ 1000 mục",
-        "`Stack` xếp chồng 1000 mục"
+        "`ListView.builder` vì áp dụng lazy loading, chỉ dựng các mục đang hiển thị trên màn hình",
+        "`ListView(children: [...])` dựng trước toàn bộ 1000 mục"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "`ListView.builder` chỉ tạo widget cho các phần tử nằm trong vùng nhìn thấy (lazy loading), tiết kiệm RAM và giữ cuộn mượt.",
       "trap": "",
       "difficulty": "medium",
@@ -4471,12 +4471,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Widget **`SingleChildScrollView`** phù hợp nhất trong tình huống nào sau đây?",
       "options": [
-        "Một màn hình ngắn có số lượng thành phần cố định (như biểu mẫu đăng ký) cần cuộn khi màn hình nhỏ hoặc bàn phím bật lên",
-        "Danh sách 10.000 sản phẩm tải từ máy chủ",
         "Lưới ảnh cuộn vô hạn",
-        "Thay thế hoàn toàn `Navigator`"
+        "Một màn hình ngắn có số lượng thành phần cố định (như biểu mẫu đăng ký) cần cuộn khi màn hình nhỏ hoặc bàn phím bật lên",
+        "Thay thế hoàn toàn `Navigator`",
+        "Danh sách 10.000 sản phẩm tải từ máy chủ"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "`SingleChildScrollView` dựng toàn bộ nội dung con một lần nên chỉ phù hợp với màn hình có lượng nội dung vừa phải, không dùng cho danh sách rất dài.",
       "trap": "",
       "difficulty": "medium",
@@ -4505,12 +4505,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi đặt một `ListView` bên trong một `Column` mà không giới hạn chiều cao cho `ListView`, điều gì thường xảy ra?",
       "options": [
-        "Lỗi ràng buộc chiều cao vô hạn (Unbounded height) vì `ListView` muốn mở rộng vô hạn trong `Column`",
+        "Không có vấn đề gì xảy ra",
         "`ListView` tự động chuyển thành `GridView`",
-        "Ứng dụng tự ẩn tất cả phần tử trong danh sách",
-        "Không có vấn đề gì xảy ra"
+        "Lỗi ràng buộc chiều cao vô hạn (Unbounded height) vì `ListView` muốn mở rộng vô hạn trong `Column`",
+        "Ứng dụng tự ẩn tất cả phần tử trong danh sách"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "`ListView` cần chiều cao hữu hạn khi nằm trong `Column` — thường khắc phục bằng cách bọc `ListView` bằng `Expanded` hoặc đặt chiều cao cụ thể.",
       "trap": "",
       "difficulty": "medium",
@@ -4522,12 +4522,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi dữ liệu danh sách tải về có `items.isEmpty == true`, cách xử lý giao diện tốt nhất cho trải nghiệm người dùng là gì?",
       "options": [
-        "Hiển thị trạng thái danh sách rỗng (Empty State) rõ ràng kèm thông báo phù hợp hoặc nút hành động",
-        "Để màn hình trắng hoàn toàn mà không có thông báo nào",
         "Ném ngoại lệ `RangeError` để người dùng biết",
-        "Tự động đóng ứng dụng"
+        "Hiển thị trạng thái danh sách rỗng (Empty State) rõ ràng kèm thông báo phù hợp hoặc nút hành động",
+        "Tự động đóng ứng dụng",
+        "Để màn hình trắng hoàn toàn mà không có thông báo nào"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Luôn xử lý rõ trạng thái danh sách rỗng để người dùng phân biệt được giữa 'không có dữ liệu' và 'lỗi tải trang'.",
       "trap": "",
       "difficulty": "medium",
@@ -4540,8 +4540,8 @@ const APP_DATA = {
       "question": "Điểm khác biệt chính giữa **`TextField`** và **`TextFormField`** là gì?",
       "options": [
         "`TextFormField` tích hợp sẵn với widget `Form`, hỗ trợ thuộc tính `validator` để kiểm tra đồng loạt nhiều trường nhập liệu",
-        "`TextField` chỉ nhập được số, còn `TextFormField` chỉ nhập được chữ",
         "`TextFormField` không dùng được `TextEditingController`",
+        "`TextField` chỉ nhập được số, còn `TextFormField` chỉ nhập được chữ",
         "Hai widget này hoàn toàn không liên quan đến nhập văn bản"
       ],
       "answer": 0,
@@ -4556,12 +4556,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Trong Flutter, **`GlobalKey<FormState>`** gắn vào widget `Form` thường dùng để làm gì?",
       "options": [
-        "Gọi `_formKey.currentState!.validate()` để kích hoạt kiểm tra hợp lệ cho tất cả `TextFormField` bên trong biểu mẫu",
-        "Đổi màu nền cho toàn bộ ứng dụng",
+        "Đẩy tác vụ nặng sang Isolate nền",
         "Tạo hiệu ứng gợn sóng khi chạm vào nút",
-        "Đẩy tác vụ nặng sang Isolate nền"
+        "Đổi màu nền cho toàn bộ ứng dụng",
+        "Gọi `_formKey.currentState!.validate()` để kích hoạt kiểm tra hợp lệ cho tất cả `TextFormField` bên trong biểu mẫu"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`GlobalKey<FormState>` cho phép truy cập `FormState` để gọi `validate()`, `save()` hoặc `reset()` đồng loạt các trường trong biểu mẫu.",
       "trap": "",
       "difficulty": "medium",
@@ -4573,10 +4573,10 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Trong hàm `validator: (value) { ... }` của `TextFormField`, giá trị trả về nào cho biết dữ liệu đầu vào là **HỢP LỆ**?",
       "options": [
-        "`true`",
         "`\"OK\"`",
+        "`\"\"` (chuỗi rỗng)",
         "`null`",
-        "`\"\"` (chuỗi rỗng)"
+        "`true`"
       ],
       "answer": 2,
       "explain": "Hàm `validator` trả về `null` khi dữ liệu hợp lệ; nếu trả về bất kỳ chuỗi `String` nào (kể cả chuỗi rỗng), chuỗi đó sẽ được hiểu là thông báo lỗi.",
@@ -4590,12 +4590,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Tại sao cần gọi `dispose()` cho **`TextEditingController`** và **`FocusNode`** trong phương thức `State.dispose()`?",
       "options": [
+        "Không cần gọi `dispose()` vì Flutter không bao giờ giữ listener của controller",
         "Để giải phóng bộ nhớ và hủy các listener gắn với chúng khi widget bị loại khỏi cây, tránh rò rỉ bộ nhớ",
         "Để tự động lưu văn bản lên máy chủ REST API",
-        "Để xóa sạch nội dung của các màn hình khác",
-        "Không cần gọi `dispose()` vì Flutter không bao giờ giữ listener của controller"
+        "Để xóa sạch nội dung của các màn hình khác"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "`TextEditingController` và `FocusNode` giữ các listener và tài nguyên hệ thống nên phải gọi `.dispose()` khi `State` bị hủy.",
       "trap": "",
       "difficulty": "medium",
@@ -4607,12 +4607,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "**`FocusNode`** trong biểu mẫu Flutter được sử dụng nhằm mục đích chính nào?",
       "options": [
-        "Điều khiển tiêu điểm nhập liệu (focus), như tự động chuyển con trỏ sang ô tiếp theo hoặc ẩn bàn phím khi hoàn tất",
         "Kiểm tra định dạng email bằng biểu thức chính quy",
+        "Quản lý định tuyến giữa các màn hình",
         "Tạo danh sách cuộn dạng lưới",
-        "Quản lý định tuyến giữa các màn hình"
+        "Điều khiển tiêu điểm nhập liệu (focus), như tự động chuyển con trỏ sang ô tiếp theo hoặc ẩn bàn phím khi hoàn tất"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`FocusNode` giúp quản lý trạng thái focus của các ô nhập liệu và hỗ trợ luồng nhập liệu mượt mà cho người dùng.",
       "trap": "",
       "difficulty": "medium",
@@ -4626,8 +4626,8 @@ const APP_DATA = {
       "options": [
         "`InkWell` hiển thị thêm hiệu ứng gợn sóng (ripple) chuẩn Material khi chạm, còn `GestureDetector` chỉ bắt cử chỉ mà không tạo hiệu ứng thị giác",
         "`GestureDetector` không hỗ trợ sự kiện `onTap`",
-        "`InkWell` chỉ dùng được cho việc nhập văn bản",
-        "`GestureDetector` bắt buộc phải nằm trong `Scaffold`"
+        "`GestureDetector` bắt buộc phải nằm trong `Scaffold`",
+        "`InkWell` chỉ dùng được cho việc nhập văn bản"
       ],
       "answer": 0,
       "explain": "`InkWell` cung cấp phản hồi thị giác (Material ripple) giúp người dùng thấy rõ vùng có thể bấm; `GestureDetector` dùng khi muốn bắt nhiều loại cử chỉ mà không cần hiệu ứng ripple.",
@@ -4641,12 +4641,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Trong Flutter, khi truyền `VoidCallback onPressed` từ widget cha xuống một widget nút con, vai trò của **sự kiện tương tác** và **nơi lưu giữ trạng thái** được phân tách như thế nào?",
       "options": [
-        "Widget con chỉ phát hiện thao tác và gọi callback `onPressed`; widget cha (nơi giữ state) xử lý logic và cập nhật trạng thái",
-        "Widget con tự ý sửa biến `final` của widget cha trực tiếp",
         "Cả sự kiện lẫn trạng thái đều phải đặt trong hàm `main()`",
+        "Widget con tự ý sửa biến `final` của widget cha trực tiếp",
+        "Widget con chỉ phát hiện thao tác và gọi callback `onPressed`; widget cha (nơi giữ state) xử lý logic và cập nhật trạng thái",
         "Callback chỉ dùng để đổi màu chữ, không thể thay đổi trạng thái"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Tách sự kiện tương tác (nút con gọi callback) khỏi nơi sở hữu state giúp widget con gọn nhẹ và dễ tái sử dụng ở nhiều ngữ cảnh.",
       "trap": "",
       "difficulty": "medium",
@@ -4658,12 +4658,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Trong một nút chuẩn như `ElevatedButton(onPressed: null, child: Text('Gửi'))`, việc truyền `onPressed: null` có ý nghĩa gì?",
       "options": [
+        "Xóa nút khỏi màn hình",
         "Vô hiệu hóa nút (disabled state) — người dùng không thể bấm và nút tự hiển thị kiểu bị khóa",
-        "Gây crash ứng dụng ngay lập tức",
         "Tự động bấm nút liên tục mỗi giây",
-        "Xóa nút khỏi màn hình"
+        "Gây crash ứng dụng ngay lập tức"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Truyền `onPressed: null` là cách chuẩn trong Flutter để đưa nút về trạng thái vô hiệu hóa (disabled), ví dụ khi biểu mẫu đang gửi dữ liệu.",
       "trap": "",
       "difficulty": "medium",
@@ -4675,12 +4675,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Để cập nhật giao diện ở mức cơ bản ngay sau khi người dùng bấm nút tăng bộ đếm trong một `StatefulWidget`, ta cần gọi gì bên trong callback `onPressed`?",
       "options": [
-        "Gọi `setState(() { count++; });`",
         "Chỉ cần viết `count++;` mà không cần gọi gì thêm",
+        "Gọi `Navigator.pop(context)`",
         "Gọi `dispose()`",
-        "Gọi `Navigator.pop(context)`"
+        "Gọi `setState(() { count++; });`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Thay đổi biến trong `setState(...)` báo cho Flutter biết trạng thái đã thay đổi và cần chạy lại hàm `build()` để cập nhật giao diện.",
       "trap": "",
       "difficulty": "medium",
@@ -4692,12 +4692,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi một phần tử giao diện tùy biến (như một thẻ card sản phẩm) cần có phản hồi chạm trực quan rõ ràng trên giao diện Material, ta nên bọc nó bằng widget nào?",
       "options": [
-        "`InkWell` (kết hợp `onTap` bên trong ngữ cảnh `Material`)",
         "`SizedBox`",
-        "`Padding`",
-        "`FutureBuilder`"
+        "`FutureBuilder`",
+        "`InkWell` (kết hợp `onTap` bên trong ngữ cảnh `Material`)",
+        "`Padding`"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "`InkWell` mang lại hiệu ứng ripple rõ ràng khi chạm, tăng trải nghiệm phản hồi tương tác.",
       "trap": "",
       "difficulty": "medium",
@@ -4726,12 +4726,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi nào nên sử dụng **`AnimationController`** thay vì Implicit Animation cơ bản?",
       "options": [
+        "Khi cần kiểm tra hợp lệ dữ liệu biểu mẫu",
         "Khi cần kiểm soát chi tiết tiến trình hoạt ảnh như chủ động chạy, dừng, lặp lại hoặc đảo ngược chuyển động",
-        "Khi chỉ cần đổi màu nền một nút bấm trong 200ms",
         "Khi không muốn viết bất kỳ mã quản lý tài nguyên nào",
-        "Khi cần kiểm tra hợp lệ dữ liệu biểu mẫu"
+        "Khi chỉ cần đổi màu nền một nút bấm trong 200ms"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "`AnimationController` (Explicit Animation) cho phép điều khiển linh hoạt (`forward`, `reverse`, `repeat`, `stop`) mà Implicit Animation không đáp ứng đủ.",
       "trap": "",
       "difficulty": "medium",
@@ -4743,12 +4743,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Nguyên tắc quan trọng nhất khi quản lý tài nguyên của **`AnimationController`** trong `StatefulWidget` là gì?",
       "options": [
-        "Luôn gọi `controller.dispose()` bên trong phương thức `State.dispose()` để tránh rò rỉ tài nguyên",
-        "Khởi tạo `AnimationController` mới bên trong mỗi lần chạy `build()`",
         "Không bao giờ dừng controller kể cả khi đã thoát màn hình",
-        "Lưu `AnimationController` trong biến `const`"
+        "Khởi tạo `AnimationController` mới bên trong mỗi lần chạy `build()`",
+        "Lưu `AnimationController` trong biến `const`",
+        "Luôn gọi `controller.dispose()` bên trong phương thức `State.dispose()` để tránh rò rỉ tài nguyên"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Giống các controller khác, `AnimationController` giữ ticker theo nhịp khung hình nên bắt buộc phải `dispose()` khi widget bị hủy.",
       "trap": "",
       "difficulty": "medium",
@@ -4760,12 +4760,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Nhận định nào sau đây ĐÚNG về **thời điểm sử dụng animation và tác động tới UX**?",
       "options": [
+        "Animation hoàn toàn không ảnh hưởng đến trải nghiệm người dùng",
         "Animation nên ngắn gọn, mượt và có mục đích rõ ràng (dẫn hướng sự chú ý, phản hồi thao tác); lạm dụng animation quá chậm sẽ gây khó chịu cho người dùng",
         "Mọi màn hình càng có nhiều hiệu ứng nhấp nháy kéo dài 3–5 giây thì UX càng tốt",
-        "Animation hoàn toàn không ảnh hưởng đến trải nghiệm người dùng",
         "Chỉ nên thêm animation sau khi tắt hết phản hồi tương tác"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Animation hiệu quả giúp giao diện tự nhiên và dễ hiểu trạng thái thay đổi, nhưng nếu quá dài hoặc thừa thãi sẽ làm chậm thao tác người dùng.",
       "trap": "",
       "difficulty": "medium",
@@ -4794,12 +4794,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Widget **`Navigator`** trong Flutter quản lý các màn hình (routes) theo cấu trúc dữ liệu nào?",
       "options": [
-        "Ngăn xếp (Stack — vào sau ra trước): `push` để mở màn hình mới, `pop` để quay lại màn hình trước",
+        "Tệp văn bản tuần tự",
         "Hàng đợi vòng tròn không thể quay lại",
         "Bảng băm ngẫu nhiên không có thứ tự",
-        "Tệp văn bản tuần tự"
+        "Ngăn xếp (Stack — vào sau ra trước): `push` để mở màn hình mới, `pop` để quay lại màn hình trước"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`Navigator` quản lý các `Route` theo ngăn xếp: `Navigator.push` đẩy màn hình mới lên đỉnh stack và `Navigator.pop` gỡ màn hình hiện tại để quay lại.",
       "trap": "",
       "difficulty": "medium",
@@ -4811,12 +4811,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Cách phổ biến và an toàn kiểu (type-safe) nhất để **truyền tham số** sang màn hình chi tiết khi dùng `Navigator.push` là gì?",
       "options": [
-        "Truyền trực tiếp dữ liệu qua **constructor** của widget màn hình đích trong `MaterialPageRoute`",
-        "Ghi dữ liệu vào một tệp tạm trên ổ cứng rồi đọc lại",
         "Nối tất cả dữ liệu vào tiêu đề `AppBar`",
-        "Dùng biến toàn cục `dynamic` cho mọi màn hình"
+        "Ghi dữ liệu vào một tệp tạm trên ổ cứng rồi đọc lại",
+        "Dùng biến toàn cục `dynamic` cho mọi màn hình",
+        "Truyền trực tiếp dữ liệu qua **constructor** của widget màn hình đích trong `MaterialPageRoute`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Truyền tham số trực tiếp qua constructor (vd `DetailScreen(product: item)`) rõ ràng, dễ kiểm tra kiểu lúc biên dịch.",
       "trap": "",
       "difficulty": "medium",
@@ -4829,8 +4829,8 @@ const APP_DATA = {
       "question": "Để màn hình B trả một kết quả (ví dụ lựa chọn của người dùng) về lại màn hình A khi quay về, ta kết hợp cặp thao tác nào?",
       "options": [
         "Màn hình A dùng `final result = await Navigator.push(...);` và màn hình B gọi `Navigator.pop(context, data);`",
-        "Màn hình B gọi `setState()` của màn hình A trực tiếp",
         "Màn hình A gọi `Navigator.pop()` trước khi mở màn hình B",
+        "Màn hình B gọi `setState()` của màn hình A trực tiếp",
         "Không thể trả dữ liệu ngược về màn hình trước trong Flutter"
       ],
       "answer": 0,
@@ -4845,12 +4845,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi ứng dụng có luồng điều hướng phức tạp (nhiều tầng lồng nhau, cần đồng bộ URL trên Web hoặc hỗ trợ deep linking), giải pháp điều hướng nào được Flutter khuyến nghị tìm hiểu?",
       "options": [
+        "Tạo nhiều hàm `main()` khác nhau",
         "Router API (Navigator 2.0 / các gói xây dựng trên Router API như `go_router`)",
         "Chỉ dùng duy nhất `setState()` để ẩn hiện toàn bộ ứng dụng trong một `Column`",
-        "Tạo nhiều hàm `main()` khác nhau",
         "Dùng `SingleChildScrollView` thay cho điều hướng"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Named routes phù hợp ứng dụng nhỏ/vừa, còn khi luồng phức tạp (deep link, Web URL, điều hướng lồng nhau) nên dùng Router API (như `go_router`).",
       "trap": "",
       "difficulty": "medium",
@@ -4862,12 +4862,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi người dùng đăng nhập thành công và chuyển sang màn hình chính (Home), tại sao thường dùng `Navigator.pushReplacement` thay vì `Navigator.push`?",
       "options": [
-        "Để thay thế màn hình Đăng nhập trong stack, tránh việc người dùng bấm nút Back lại quay ngược về màn hình Đăng nhập",
-        "Vì `Navigator.push` không mở được màn hình chính",
         "Để giữ lại 10 bản sao của màn hình Đăng nhập trong bộ nhớ",
-        "Để tắt hoàn toàn nút bấm trên màn hình chính"
+        "Để tắt hoàn toàn nút bấm trên màn hình chính",
+        "Để thay thế màn hình Đăng nhập trong stack, tránh việc người dùng bấm nút Back lại quay ngược về màn hình Đăng nhập",
+        "Vì `Navigator.push` không mở được màn hình chính"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Quản lý stack điều hướng hợp lý (như `pushReplacement` sau đăng nhập) giúp luồng quay lại tự nhiên và đúng kỳ vọng UX.",
       "trap": "",
       "difficulty": "medium",
@@ -4879,12 +4879,12 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Trong Named Routes, câu lệnh `Navigator.pushNamed(context, '/settings')` thực hiện việc gì?",
       "options": [
-        "Mở màn hình đã được đăng ký tương ứng với tên đường dẫn `'/settings'` trong bảng `routes` của ứng dụng",
-        "Đóng toàn bộ ứng dụng ngay lập tức",
+        "Tải lại tệp `pubspec.yaml`",
         "Xóa đường dẫn `'/settings'` khỏi bộ nhớ",
-        "Tải lại tệp `pubspec.yaml`"
+        "Mở màn hình đã được đăng ký tương ứng với tên đường dẫn `'/settings'` trong bảng `routes` của ứng dụng",
+        "Đóng toàn bộ ứng dụng ngay lập tức"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Named routes ánh xạ chuỗi tên đường dẫn (như `'/settings'`) tới màn hình tương ứng giúp quản lý điểm đến tập trung.",
       "trap": "",
       "difficulty": "medium",
@@ -4917,15 +4917,15 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi xử lý **cuộn lồng nhau (nested scrolling)** và **tập dữ liệu dài**, những lưu ý nào sau đây là ĐÚNG?",
       "options": [
-        "Lạm dụng `shrinkWrap: true` trên danh sách dài bên trong vùng cuộn khác có thể làm giảm hiệu năng vì mất lợi thế lazy loading",
-        "Cần xử lý rõ ràng trạng thái danh sách rỗng (Empty State) khi không có dữ liệu",
         "Có thể dùng `NeverScrollableScrollPhysics` cho danh sách con ngắn hoặc tổ chức lại thành một vùng cuộn thống nhất",
-        "Luôn đặt 3 `ListView` không giới hạn chiều cao lồng trực tiếp vào nhau để tăng tốc độ"
+        "Luôn đặt 3 `ListView` không giới hạn chiều cao lồng trực tiếp vào nhau để tăng tốc độ",
+        "Lạm dụng `shrinkWrap: true` trên danh sách dài bên trong vùng cuộn khác có thể làm giảm hiệu năng vì mất lợi thế lazy loading",
+        "Cần xử lý rõ ràng trạng thái danh sách rỗng (Empty State) khi không có dữ liệu"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Thiết kế một vùng cuộn thống nhất và tránh `shrinkWrap` trên danh sách dài giúp duy trì hiệu năng cuộn mượt.",
       "trap": "",
@@ -4939,8 +4939,8 @@ const APP_DATA = {
       "question": "Những thành phần nào sau đây thường phối hợp với nhau khi xây dựng **Biểu mẫu có kiểm tra dữ liệu (Form Validation)**?",
       "options": [
         "Widget `Form` và `GlobalKey<FormState>`",
-        "Các trường nhập `TextFormField` có thuộc tính `validator`",
         "`TextEditingController` để đọc/điều khiển văn bản và `FocusNode` để quản lý tiêu điểm",
+        "Các trường nhập `TextFormField` có thuộc tính `validator`",
         "`AnimatedOpacity` để kiểm tra định dạng email"
       ],
       "answer": [
@@ -4959,15 +4959,15 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Những nguyên tắc nào sau đây là TỐT khi kiểm tra dữ liệu đầu vào và phản hồi người dùng trên biểu mẫu?",
       "options": [
-        "Hiển thị thông báo lỗi rõ ràng, cụ thể ngay bên dưới trường nhập sai",
-        "Gọi `dispose()` cho `TextEditingController` và `FocusNode` khi widget bị hủy",
+        "Chỉ hiển thị duy nhất dòng chữ `'Lỗi'` chung chung mà không chỉ rõ trường nào bị sai",
         "Phản hồi rõ trạng thái khi người dùng gửi biểu mẫu (thành công, đang xử lý hoặc lỗi)",
-        "Chỉ hiển thị duy nhất dòng chữ `'Lỗi'` chung chung mà không chỉ rõ trường nào bị sai"
+        "Hiển thị thông báo lỗi rõ ràng, cụ thể ngay bên dưới trường nhập sai",
+        "Gọi `dispose()` cho `TextEditingController` và `FocusNode` khi widget bị hủy"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Thông báo lỗi cụ thể theo từng trường và giải phóng tài nguyên đúng cách giúp biểu mẫu thân thiện và ổn định.",
       "trap": "",
@@ -4981,14 +4981,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **sự kiện và tương tác người dùng** trong Flutter?",
       "options": [
         "Các nút như `ElevatedButton`, `IconButton` dùng callback `onPressed`",
-        "`GestureDetector` bắt được nhiều loại cử chỉ nhưng không tự có hiệu ứng gợn sóng",
+        "Sự kiện tương tác luôn bắt buộc phải trực tiếp lưu giữ toàn bộ trạng thái ứng dụng bên trong nút bấm",
         "`InkWell` hỗ trợ `onTap` kèm hiệu ứng ripple phản hồi trực quan theo Material Design",
-        "Sự kiện tương tác luôn bắt buộc phải trực tiếp lưu giữ toàn bộ trạng thái ứng dụng bên trong nút bấm"
+        "`GestureDetector` bắt được nhiều loại cử chỉ nhưng không tự có hiệu ứng gợn sóng"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Nên tách biệt rõ sự kiện tương tác (callback) với nơi lưu giữ trạng thái (widget cha / lớp quản lý state).",
       "trap": "",
@@ -5001,15 +5001,15 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Những phát biểu nào sau đây ĐÚNG về **Implicit Animation** (như `AnimatedContainer`)?",
       "options": [
-        "Tự động nội suy mượt giữa giá trị cũ và mới khi thuộc tính thay đổi",
         "Cần khai báo thuộc tính `duration` (và tùy chọn `curve`)",
         "Không cần lập trình viên tự khởi tạo và hủy `AnimationController`",
-        "Chỉ hoạt động khi viết mã C++ trong tầng Engine"
+        "Chỉ hoạt động khi viết mã C++ trong tầng Engine",
+        "Tự động nội suy mượt giữa giá trị cũ và mới khi thuộc tính thay đổi"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Implicit Animation cực kỳ tiện lợi cho chuyển đổi thuộc tính đơn giản vì Flutter tự quản lý vòng đời hoạt ảnh.",
       "trap": "",
@@ -5043,15 +5043,15 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Những thao tác điều hướng cơ bản nào được thực hiện thông qua **`Navigator`**?",
       "options": [
-        "`Navigator.push(...)` để mở màn hình mới lên đỉnh ngăn xếp",
-        "`Navigator.pop(context, result)` để quay lại màn hình trước và tùy chọn trả dữ liệu về",
         "`Navigator.pushNamed(...)` để chuyển tới màn hình theo tên đường dẫn đã khai báo",
-        "`Navigator.validateForm()` để kiểm tra trường nhập email"
+        "`Navigator.push(...)` để mở màn hình mới lên đỉnh ngăn xếp",
+        "`Navigator.validateForm()` để kiểm tra trường nhập email",
+        "`Navigator.pop(context, result)` để quay lại màn hình trước và tùy chọn trả dữ liệu về"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "`Navigator` chịu trách nhiệm đẩy/gỡ các route trong ngăn xếp điều hướng (`push`, `pop`, `pushNamed`, `pushReplacement`...).",
       "trap": "",
@@ -5066,13 +5066,13 @@ const APP_DATA = {
       "options": [
         "Truyền tham số trực tiếp qua constructor của widget màn hình đích",
         "Truyền qua thuộc tính `arguments` khi sử dụng Named Routes",
-        "Nhận dữ liệu trả về qua `await Navigator.push(...)` kết hợp `Navigator.pop(context, value)`",
-        "Dùng `SizedBox` để gửi dữ liệu qua mạng"
+        "Dùng `SizedBox` để gửi dữ liệu qua mạng",
+        "Nhận dữ liệu trả về qua `await Navigator.push(...)` kết hợp `Navigator.pop(context, value)`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Constructor, `arguments` (Named Routes) và `await push` + `pop(context, value)` là 3 cách trao đổi dữ liệu điều hướng chuẩn.",
       "trap": "",
@@ -5085,15 +5085,15 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Khi so sánh **Named Routes** với **Router API** (như `go_router`), những nhận định nào là ĐÚNG?",
       "options": [
-        "Named routes đơn giản, phù hợp các ứng dụng có cấu trúc màn hình không quá phức tạp",
         "Router API hữu ích khi ứng dụng có luồng điều hướng phức tạp, điều hướng lồng nhau hoặc cần deep link / đồng bộ URL Web",
-        "Thiết kế luồng điều hướng và hành vi nút quay lại (Back) rõ ràng có ảnh hưởng trực tiếp tới UX",
-        "Router API chỉ dùng được cho ứng dụng không có nút quay lại"
+        "Router API chỉ dùng được cho ứng dụng không có nút quay lại",
+        "Named routes đơn giản, phù hợp các ứng dụng có cấu trúc màn hình không quá phức tạp",
+        "Thiết kế luồng điều hướng và hành vi nút quay lại (Back) rõ ràng có ảnh hưởng trực tiếp tới UX"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Router API xử lý mạnh các tình huống phức tạp như deep link, URL trình duyệt và nested navigation.",
       "trap": "",
@@ -5106,15 +5106,15 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Trong việc xử lý tương tác và cập nhật giao diện ở mức cơ bản, những trường hợp nào thể hiện **phản hồi UX tốt**?",
       "options": [
-        "Hiển thị hiệu ứng chạm (`InkWell` / nút Material) ngay khi người dùng nhấn",
+        "Không thay đổi bất cứ hiển thị nào sau khi người dùng bấm nút lưu",
         "Vô hiệu hóa nút gửi (`onPressed: null`) và hiện chỉ báo chờ trong lúc đang xử lý",
-        "Hiển thị thông báo ngắn (vd `SnackBar`) sau khi thực hiện xong thao tác xóa hoặc lưu",
-        "Không thay đổi bất cứ hiển thị nào sau khi người dùng bấm nút lưu"
+        "Hiển thị hiệu ứng chạm (`InkWell` / nút Material) ngay khi người dùng nhấn",
+        "Hiển thị thông báo ngắn (vd `SnackBar`) sau khi thực hiện xong thao tác xóa hoặc lưu"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Phản hồi tức thì bằng hiệu ứng chạm, trạng thái loading/disabled và `SnackBar` giúp người dùng nắm rõ trạng thái ứng dụng.",
       "trap": "",
@@ -5127,17 +5127,17 @@ const APP_DATA = {
       "cat": "c9",
       "question": "Những nguyên nhân nào sau đây có thể gây **giảm hiệu năng** khi hiển thị danh sách dữ liệu lớn?",
       "options": [
+        "Sử dụng `ListView.builder` với `itemCount` rõ ràng",
         "Dùng `ListView(children: [...])` hoặc `Column` trong `SingleChildScrollView` cho hàng nghìn mục",
-        "Dùng `shrinkWrap: true` cho danh sách quá dài lồng trong một vùng cuộn khác",
         "Thực hiện các phép tính nặng lặp lại ngay trong hàm xây dựng từng item khi cuộn",
-        "Sử dụng `ListView.builder` với `itemCount` rõ ràng"
+        "Dùng `shrinkWrap: true` cho danh sách quá dài lồng trong một vùng cuộn khác"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "explain": "`ListView.builder` là giải pháp tối ưu hiệu năng; 3 trường hợp đầu đều làm tốn bộ nhớ hoặc gây giật khi cuộn.",
+      "explain": "`ListView.builder` là giải pháp tối ưu hiệu năng; ba phương án còn lại đều làm tốn bộ nhớ hoặc gây giật khi cuộn.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -5149,8 +5149,8 @@ const APP_DATA = {
       "question": "Trong `TextFormField`, những công việc nào có thể thực hiện bằng **`TextEditingController`**?",
       "options": [
         "Đọc giá trị văn bản người dùng đã nhập qua thuộc tính `.text`",
-        "Gán trước giá trị mặc định hoặc xóa trắng ô nhập bằng `.clear()`",
         "Lắng nghe thay đổi nội dung khi người dùng đang gõ",
+        "Gán trước giá trị mặc định hoặc xóa trắng ô nhập bằng `.clear()`",
         "Tự động tạo bảng điều hướng Named Routes"
       ],
       "answer": [
@@ -5171,13 +5171,13 @@ const APP_DATA = {
       "options": [
         "Mục đích sử dụng rõ ràng (chuyển trạng thái mượt, dẫn hướng mắt người dùng, phản hồi cử chỉ)",
         "Thời lượng hợp lý (thường vài trăm mili-giây) để không làm chậm thao tác",
-        "Giải phóng `AnimationController` trong `dispose()` nếu dùng Explicit Animation",
-        "Chạy thật nhiều animation vô hạn đồng thời dù không liên quan đến nội dung"
+        "Chạy thật nhiều animation vô hạn đồng thời dù không liên quan đến nội dung",
+        "Giải phóng `AnimationController` trong `dispose()` nếu dùng Explicit Animation"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Animation tốt cần có mục đích, thời lượng gọn nhẹ và quản lý tài nguyên cẩn thận.",
       "trap": "",
@@ -5208,11 +5208,11 @@ const APP_DATA = {
       "question": "Trong vòng đời cơ bản của `State` (`StatefulWidget`), phương thức nào chỉ chạy **một lần duy nhất khi `State` vừa được khởi tạo** (thích hợp để khởi tạo controller hoặc dữ liệu ban đầu)?",
       "options": [
         "`build()`",
+        "`setState()`",
         "`initState()`",
-        "`dispose()`",
-        "`setState()`"
+        "`dispose()`"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "`initState()` chạy một lần khi `State` được gắn vào cây widget; `build()` chạy lại nhiều lần mỗi khi cần vẽ lại; `dispose()` chạy một lần khi hủy `State`.",
       "trap": "",
       "difficulty": "medium",
@@ -5225,9 +5225,9 @@ const APP_DATA = {
       "question": "Phương thức **`dispose()`** trong vòng đời của `State` được gọi vào thời điểm nào và dùng để làm gì?",
       "options": [
         "Được gọi ngay trước khi `State` bị hủy vĩnh viễn khỏi cây, dùng để dọn dẹp tài nguyên (controller, stream subscription, focus node...)",
-        "Được gọi trước `initState()` để tạo biến mới",
+        "Dùng để tải dữ liệu từ Internet",
         "Được gọi mỗi khi người dùng bấm nút tăng bộ đếm",
-        "Dùng để tải dữ liệu từ Internet"
+        "Được gọi trước `initState()` để tạo biến mới"
       ],
       "answer": 0,
       "explain": "`dispose()` là nơi giải phóng tài nguyên tránh rò rỉ bộ nhớ (memory leak) khi widget không còn trên màn hình.",
@@ -5241,12 +5241,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Gọi **`setState(() { ... })`** bên trong `StatefulWidget` có tác dụng gì?",
       "options": [
-        "Cập nhật biến trạng thái và thông báo cho Flutter lên lịch gọi lại `build()` để cập nhật giao diện",
+        "Hủy bỏ widget hiện tại khỏi màn hình",
         "Khởi động lại toàn bộ ứng dụng từ hàm `main()`",
         "Tự động lưu trạng thái lên cơ sở dữ liệu đám mây",
-        "Hủy bỏ widget hiện tại khỏi màn hình"
+        "Cập nhật biến trạng thái và thông báo cho Flutter lên lịch gọi lại `build()` để cập nhật giao diện"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`setState()` đánh dấu widget là cần cập nhật để Flutter chạy lại phương thức `build()` với dữ liệu trạng thái mới.",
       "trap": "",
       "difficulty": "medium",
@@ -5258,12 +5258,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Trường hợp nào sau đây là ví dụ điển hình của **trạng thái cục bộ (local/ephemeral state)** nên quản lý đơn giản bằng `setState()`?",
       "options": [
-        "Trạng thái hiện/ẩn mật khẩu của một ô nhập hoặc tab đang chọn trong một màn hình",
+        "Chủ đề Sáng/Tối (Theme) áp dụng cho mọi màn hình",
         "Giỏ hàng mua sắm cần đồng bộ giữa màn hình danh sách, chi tiết và thanh toán",
-        "Trạng thái đăng nhập và thông tin người dùng dùng chung toàn ứng dụng",
-        "Chủ đề Sáng/Tối (Theme) áp dụng cho mọi màn hình"
+        "Trạng thái hiện/ẩn mật khẩu của một ô nhập hoặc tab đang chọn trong một màn hình",
+        "Trạng thái đăng nhập và thông tin người dùng dùng chung toàn ứng dụng"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Trạng thái chỉ ảnh hưởng nội bộ một widget duy nhất là trạng thái cục bộ; các trạng thái nhiều màn hình cùng dùng là trạng thái chia sẻ (shared/app state).",
       "trap": "",
       "difficulty": "medium",
@@ -5275,12 +5275,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Nếu thay đổi giá trị biến trạng thái (vd `counter++`) trong `StatefulWidget` mà **quên gọi `setState()`**, điều gì sẽ xảy ra trên giao diện?",
       "options": [
-        "Giá trị biến trong bộ nhớ đổi nhưng giao diện không được tự động dựng lại để hiển thị giá trị mới",
+        "Widget tự động chuyển thành `StatelessWidget`",
         "Flutter tự động chạy lại `initState()` ngay lập tức",
-        "Ứng dụng bị lỗi biên dịch",
-        "Widget tự động chuyển thành `StatelessWidget`"
+        "Giá trị biến trong bộ nhớ đổi nhưng giao diện không được tự động dựng lại để hiển thị giá trị mới",
+        "Ứng dụng bị lỗi biên dịch"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Flutter chỉ lên lịch rebuild widget khi `setState()` được gọi (hoặc khi listener từ cơ chế state management thông báo).",
       "trap": "",
       "difficulty": "medium",
@@ -5292,12 +5292,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Cách đơn giản nhất để một widget cha chia sẻ dữ liệu và nhận sự kiện thay đổi từ một widget con trực tiếp là gì?",
       "options": [
-        "Truyền dữ liệu xuống qua **constructor** của widget con và truyền hàm **callback** để con báo ngược lên cha",
-        "Dùng biến `const` ở widget con để sửa trực tiếp widget cha",
         "Tạo một `Navigator` mới mỗi lần đổi số",
-        "Gọi `dispose()` từ widget con"
+        "Gọi `dispose()` từ widget con",
+        "Truyền dữ liệu xuống qua **constructor** của widget con và truyền hàm **callback** để con báo ngược lên cha",
+        "Dùng biến `const` ở widget con để sửa trực tiếp widget cha"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Truyền dữ liệu xuống qua constructor và báo sự kiện lên qua callback là cơ chế chuẩn cho quan hệ cha – con gần nhau.",
       "trap": "",
       "difficulty": "medium",
@@ -5309,12 +5309,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Vấn đề **Prop Drilling** trong cây widget Flutter là gì?",
       "options": [
-        "Phải truyền lặp đi lặp lại dữ liệu/callback qua nhiều tầng widget trung gian dù các widget trung gian đó không hề sử dụng dữ liệu",
         "Lỗi khi `Row` bị tràn chiều ngang",
+        "Việc tách một file Dart lớn thành nhiều file nhỏ",
         "Lỗi khi `Future` vượt quá thời gian timeout",
-        "Việc tách một file Dart lớn thành nhiều file nhỏ"
+        "Phải truyền lặp đi lặp lại dữ liệu/callback qua nhiều tầng widget trung gian dù các widget trung gian đó không hề sử dụng dữ liệu"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Prop drilling khiến mã rườm rà, khó bảo trì khi cây widget sâu — đó là lý do cần các cơ chế chia sẻ như `InheritedWidget` hoặc `Provider`.",
       "trap": "",
       "difficulty": "medium",
@@ -5326,12 +5326,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Theo nguyên tắc xác định **nơi sở hữu trạng thái (Lifting State Up)**, nếu hai widget anh em cùng cần đọc và cập nhật một dữ liệu chung, trạng thái đó nên đặt ở đâu?",
       "options": [
-        "Ở widget cha chung gần nhất của cả hai widget (hoặc ở lớp quản lý trạng thái dùng chung phía trên chúng)",
-        "Tạo hai bản sao dữ liệu rời rạc ở mỗi widget con",
         "Đặt ngẫu nhiên trong một widget cháu ở nhánh khác",
-        "Chỉ lưu trong `TextEditingController`"
+        "Tạo hai bản sao dữ liệu rời rạc ở mỗi widget con",
+        "Chỉ lưu trong `TextEditingController`",
+        "Ở widget cha chung gần nhất của cả hai widget (hoặc ở lớp quản lý trạng thái dùng chung phía trên chúng)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Đưa trạng thái lên widget cha chung gần nhất (hoặc Provider ở phía trên) giúp đảm bảo một nguồn dữ liệu duy nhất (single source of truth).",
       "trap": "",
       "difficulty": "medium",
@@ -5343,12 +5343,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Vai trò nền tảng của **`InheritedWidget`** trong Flutter là gì?",
       "options": [
-        "Cho phép truyền và chia sẻ dữ liệu từ widget phía trên xuống các widget con cháu ở sâu bên dưới trong cây mà không cần truyền thủ công qua từng constructor",
         "Dùng để tạo hiệu ứng hoạt ảnh ẩn hiện",
-        "Dùng để chạy tác vụ nặng trên luồng nền",
-        "Dùng để kiểm tra dữ liệu nhập của `Form`"
+        "Cho phép truyền và chia sẻ dữ liệu từ widget phía trên xuống các widget con cháu ở sâu bên dưới trong cây mà không cần truyền thủ công qua từng constructor",
+        "Dùng để kiểm tra dữ liệu nhập của `Form`",
+        "Dùng để chạy tác vụ nặng trên luồng nền"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "`InheritedWidget` là cơ chế tích hợp sẵn của Flutter (nền tảng của `Theme.of`, `MediaQuery.of`, `Provider`) giúp chia sẻ dữ liệu theo cây widget tránh prop drilling.",
       "trap": "",
       "difficulty": "medium",
@@ -5360,12 +5360,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Khi nào nên sử dụng **`ValueNotifier<T>`** thay vì viết một lớp `ChangeNotifier` đầy đủ?",
       "options": [
-        "Khi chỉ cần chia sẻ và lắng nghe sự thay đổi của **một giá trị đơn lẻ** (như một biến `int`, `bool` hoặc `ThemeMode`)",
-        "Khi cần quản lý 20 trường dữ liệu phức tạp kèm nhiều phương thức nghiệp vụ",
         "Khi cần định tuyến đa màn hình với Router API",
-        "Khi cần gọi API mạng song song"
+        "Khi cần gọi API mạng song song",
+        "Khi chỉ cần chia sẻ và lắng nghe sự thay đổi của **một giá trị đơn lẻ** (như một biến `int`, `bool` hoặc `ThemeMode`)",
+        "Khi cần quản lý 20 trường dữ liệu phức tạp kèm nhiều phương thức nghiệp vụ"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "`ValueNotifier<T>` gọn nhẹ cho một giá trị đơn duy nhất (tự thông báo mỗi khi `.value` thay đổi), còn `ChangeNotifier` phù hợp cho trạng thái gồm nhiều thuộc tính/nghiệp vụ.",
       "trap": "",
       "difficulty": "medium",
@@ -5378,11 +5378,11 @@ const APP_DATA = {
       "question": "Trong lớp kế thừa **`ChangeNotifier`**, phương thức nào phải được gọi sau khi cập nhật dữ liệu trạng thái để báo cho các widget đang lắng nghe cập nhật lại giao diện?",
       "options": [
         "`setState()`",
-        "`notifyListeners()`",
         "`rebuildAll()`",
-        "`initState()`"
+        "`initState()`",
+        "`notifyListeners()`"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "`ChangeNotifier` sử dụng `notifyListeners()` để thông báo tới tất cả listener (như `Consumer`, `context.watch`, `ListenableBuilder`) rằng trạng thái đã thay đổi.",
       "trap": "",
       "difficulty": "medium",
@@ -5394,12 +5394,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Vai trò của **`ChangeNotifierProvider`** trong gói `provider` là gì?",
       "options": [
-        "Khởi tạo/cung cấp thể hiện của `ChangeNotifier` xuống toàn bộ cây widget con bên dưới và tự động dọn dẹp (`dispose`) khi không còn dùng",
         "Thay thế hoàn toàn `MaterialApp` và `Scaffold`",
-        "Dùng để gửi yêu cầu HTTP GET",
-        "Chỉ dùng để tạo danh sách cuộn"
+        "Khởi tạo/cung cấp thể hiện của `ChangeNotifier` xuống toàn bộ cây widget con bên dưới và tự động dọn dẹp (`dispose`) khi không còn dùng",
+        "Chỉ dùng để tạo danh sách cuộn",
+        "Dùng để gửi yêu cầu HTTP GET"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "`ChangeNotifierProvider` đặt ở phía trên các widget cần dùng state, cung cấp đối tượng `ChangeNotifier` và quản lý vòng đời của nó.",
       "trap": "",
       "difficulty": "medium",
@@ -5412,9 +5412,9 @@ const APP_DATA = {
       "question": "Sự khác biệt quan trọng nhất giữa **`context.watch<T>()`** và **`context.read<T>()`** trong Provider là gì?",
       "options": [
         "`context.watch<T>()` lắng nghe và khiến widget **rebuild khi state thay đổi**; `context.read<T>()` chỉ lấy đối tượng để gọi phương thức và **không lắng nghe rebuild**",
+        "Hai phương thức hoàn toàn giống nhau",
         "`context.read<T>()` tự động rebuild widget, còn `context.watch<T>()` thì không",
-        "`context.watch<T>()` chỉ dùng trong `onPressed`, còn `context.read<T>()` chỉ dùng trong `build()`",
-        "Hai phương thức hoàn toàn giống nhau"
+        "`context.watch<T>()` chỉ dùng trong `onPressed`, còn `context.read<T>()` chỉ dùng trong `build()`"
       ],
       "answer": 0,
       "explain": "Quy tắc cốt lõi: `context.watch<T>()` dùng trong `build()` để hiển thị và tự cập nhật UI; `context.read<T>()` dùng trong callback (như `onPressed`) để gọi hành động.",
@@ -5428,12 +5428,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Trong callback `onPressed` của một nút bấm tăng giỏ hàng, cách gọi đúng theo Provider là gì?",
       "options": [
-        "`onPressed: () => context.read<CartModel>().addItem(item)`",
         "`onPressed: () => context.watch<CartModel>().addItem(item)`",
+        "`onPressed: () => setState(() => context.watch<CartModel>())`",
         "`onPressed: () => CartModel().notifyListeners()`",
-        "`onPressed: () => setState(() => context.watch<CartModel>())`"
+        "`onPressed: () => context.read<CartModel>().addItem(item)`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Trong callback sự kiện (`onPressed`, `onTap`) luôn dùng `context.read<T>()` để gọi hành động; dùng `context.watch<T>()` trong callback sẽ gây lỗi runtime.",
       "trap": "",
       "difficulty": "medium",
@@ -5445,12 +5445,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Ưu điểm chính của việc dùng widget **`Consumer<T>`** khi xây dựng một màn hình lớn là gì?",
       "options": [
+        "Cho phép bỏ qua việc gọi `notifyListeners()`",
         "Giới hạn phạm vi rebuild chỉ trong phần giao diện nhỏ cần hiển thị dữ liệu thay đổi (và giữ nguyên phần tĩnh qua tham số `child`)",
         "Tự động tạo cơ sở dữ liệu cục bộ",
-        "Cho phép bỏ qua việc gọi `notifyListeners()`",
         "Thay thế `ChangeNotifierProvider` ở gốc ứng dụng"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "`Consumer<T>` giúp khoanh vùng rebuild nhỏ gọn thay vì dựng lại toàn bộ màn hình lớn mỗi khi state đổi.",
       "trap": "",
       "difficulty": "medium",
@@ -5463,9 +5463,9 @@ const APP_DATA = {
       "question": "Lợi ích cốt lõi của việc quản lý trạng thái bằng **Provider + ChangeNotifier** so với nhồi nhét toàn bộ logic vào `setState()` trong widget là gì?",
       "options": [
         "Tách biệt rõ giao diện (Widget), trạng thái và logic nghiệp vụ; dễ chia sẻ state giữa nhiều màn hình và dễ kiểm thử",
-        "Không cần viết bất kỳ phương thức `build()` nào nữa",
+        "Tự động biến ứng dụng thành ứng dụng web tĩnh",
         "Loại bỏ hoàn toàn nhu cầu dùng `Navigator`",
-        "Tự động biến ứng dụng thành ứng dụng web tĩnh"
+        "Không cần viết bất kỳ phương thức `build()` nào nữa"
       ],
       "answer": 0,
       "explain": "Provider + ChangeNotifier giúp mã sạch sẽ, phân tách rõ trách nhiệm UI vs State/Logic và tránh prop drilling.",
@@ -5496,12 +5496,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Trong `ChangeNotifier`, tại sao các phương thức cập nhật dữ liệu (vd `increment()`, `addToCart()`) nên đặt **bên trong lớp `ChangeNotifier`** thay vì để widget tự sửa trực tiếp danh sách rồi gọi `notifyListeners()`?",
       "options": [
+        "Để tăng số lần gọi `setState()` trong widget",
         "Để đóng gói logic nghiệp vụ tập trung một chỗ, đảm bảo dữ liệu luôn nhất quán và gọi `notifyListeners()` đúng lúc",
-        "Vì Dart cấm widget gọi phương thức của lớp khác",
         "Vì `ChangeNotifier` không thể chứa biến private",
-        "Để tăng số lần gọi `setState()` trong widget"
+        "Vì Dart cấm widget gọi phương thức của lớp khác"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Đặt logic nghiệp vụ trong lớp `ChangeNotifier` giúp tách rời hoàn toàn logic khỏi giao diện và dễ viết unit test.",
       "trap": "",
       "difficulty": "medium",
@@ -5513,12 +5513,12 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Trong Flutter, khi quyết định chọn giữa `setState()`, `ValueNotifier` và `Provider + ChangeNotifier`, nguyên tắc chung nào là hợp lý nhất?",
       "options": [
+        "Chỉ dùng `InheritedWidget` viết tay cho mọi bài toán nhỏ",
         "State cục bộ đơn giản trong 1 widget dùng `setState()`; một giá trị đơn chia sẻ nhẹ dùng `ValueNotifier`; state phức tạp chia sẻ nhiều màn hình dùng `Provider + ChangeNotifier`",
-        "Mọi biến dù chỉ dùng để bật/tắt 1 biểu tượng cũng bắt buộc tạo Provider toàn cục",
         "Tuyệt đối không bao giờ dùng `setState()` trong Flutter",
-        "Chỉ dùng `InheritedWidget` viết tay cho mọi bài toán nhỏ"
+        "Mọi biến dù chỉ dùng để bật/tắt 1 biểu tượng cũng bắt buộc tạo Provider toàn cục"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Chọn công cụ phù hợp quy mô trạng thái giúp mã đơn giản, dễ hiểu và tránh phức tạp hóa không cần thiết.",
       "trap": "",
       "difficulty": "medium",
@@ -5530,10 +5530,10 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Những phát biểu nào sau đây ĐÚNG về **State và vòng đời `StatefulWidget`** trong Flutter?",
       "options": [
-        "Giao diện phản ánh trạng thái hiện tại theo nguyên tắc `UI = f(State)`",
-        "`initState()` chạy một lần khi khởi tạo `State`, thích hợp cho thiết lập ban đầu",
         "`setState()` thông báo Flutter chạy lại `build()` để phản ánh trạng thái mới",
-        "`dispose()` chạy một lần trước khi `State` bị hủy để dọn dẹp tài nguyên"
+        "`dispose()` chạy một lần trước khi `State` bị hủy để dọn dẹp tài nguyên",
+        "Giao diện phản ánh trạng thái hiện tại theo nguyên tắc `UI = f(State)`",
+        "`initState()` chạy một lần khi khởi tạo `State`, thích hợp cho thiết lập ban đầu"
       ],
       "answer": [
         0,
@@ -5553,16 +5553,16 @@ const APP_DATA = {
       "question": "Những ví dụ nào sau đây thường được xếp vào **trạng thái cần chia sẻ (shared/app state)** thay vì trạng thái cục bộ?",
       "options": [
         "Thông tin phiên đăng nhập của người dùng hiện tại",
+        "Trạng thái đóng/mở tạm thời của một ô nhập mật khẩu duy nhất",
         "Danh sách sản phẩm trong giỏ hàng hiển thị ở nhiều màn hình",
-        "Cài đặt ngôn ngữ hoặc giao diện Sáng/Tối toàn ứng dụng",
-        "Trạng thái đóng/mở tạm thời của một ô nhập mật khẩu duy nhất"
+        "Cài đặt ngôn ngữ hoặc giao diện Sáng/Tối toàn ứng dụng"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
-      "explain": "Trạng thái ẩn/hiện mật khẩu chỉ dùng nội bộ 1 widget nên là trạng thái cục bộ; 3 trường hợp đầu cần chia sẻ xuyên suốt nhiều màn hình.",
+      "explain": "Trạng thái ẩn/hiện mật khẩu chỉ dùng nội bộ 1 widget nên là trạng thái cục bộ; ba trạng thái còn lại cần chia sẻ xuyên suốt nhiều màn hình.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -5574,14 +5574,14 @@ const APP_DATA = {
       "question": "Những nhược điểm nào phát sinh từ vấn đề **Prop Drilling** khi chỉ truyền dữ liệu qua constructor trên cây widget sâu?",
       "options": [
         "Các widget trung gian phải nhận và chuyển tiếp nhiều tham số dù không hề dùng đến chúng",
-        "Khi thêm hoặc đổi kiểu một tham số, phải sửa hàng loạt widget trung gian trên đường đi",
         "Mã nguồn trở nên rườm rà, khó đọc và khó tái sử dụng widget",
-        "Làm cho `StatelessWidget` không thể hiển thị văn bản `Text`"
+        "Làm cho `StatelessWidget` không thể hiển thị văn bản `Text`",
+        "Khi thêm hoặc đổi kiểu một tham số, phải sửa hàng loạt widget trung gian trên đường đi"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Prop drilling gây phụ thuộc chặt chẽ giữa nhiều tầng widget và khó bảo trì khi dự án lớn lên.",
       "trap": "",
@@ -5596,13 +5596,13 @@ const APP_DATA = {
       "options": [
         "`InheritedWidget` (cơ chế nền tảng của Flutter)",
         "`ValueNotifier` kết hợp `ValueListenableBuilder`",
-        "`ChangeNotifier` kết hợp `ListenableBuilder` hoặc gói `Provider`",
-        "`SizedBox` và `Padding`"
+        "`SizedBox` và `Padding`",
+        "`ChangeNotifier` kết hợp `ListenableBuilder` hoặc gói `Provider`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "`InheritedWidget`, `ValueNotifier` và `ChangeNotifier` (cùng `Provider`) là các cơ chế chia sẻ trạng thái chuẩn trong Flutter.",
       "trap": "",
@@ -5615,15 +5615,15 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Những phát biểu nào sau đây ĐÚNG về **`ChangeNotifier` và `notifyListeners()`**?",
       "options": [
+        "`ChangeNotifier` tự động gửi thông báo sau mỗi dòng gán biến mà không cần gọi `notifyListeners()`",
         "Lớp trạng thái kế thừa hoặc dùng mixin `ChangeNotifier`",
         "Gọi `notifyListeners()` sau khi thay đổi dữ liệu để thông báo cho các widget đang lắng nghe",
-        "Giúp tách trạng thái và logic nghiệp vụ ra khỏi mã dựng giao diện của Widget",
-        "`ChangeNotifier` tự động gửi thông báo sau mỗi dòng gán biến mà không cần gọi `notifyListeners()`"
+        "Giúp tách trạng thái và logic nghiệp vụ ra khỏi mã dựng giao diện của Widget"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Khác với `ValueNotifier` (tự gọi khi `.value` đổi), `ChangeNotifier` yêu cầu gọi `notifyListeners()` khi muốn phát tín hiệu cập nhật.",
       "trap": "",
@@ -5636,9 +5636,9 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Những cách sử dụng **`context.watch()`**, **`context.read()`** và **`Consumer`** nào sau đây là ĐÚNG chuẩn?",
       "options": [
+        "Dùng `Consumer<T>` để chỉ rebuild một nhánh giao diện nhỏ cần cập nhật",
         "Dùng `context.watch<T>()` trong phương thức `build()` để lấy dữ liệu và tự động rebuild khi dữ liệu thay đổi",
         "Dùng `context.read<T>()` trong `onPressed` hoặc `onTap` để gọi hàm cập nhật trạng thái",
-        "Dùng `Consumer<T>` để chỉ rebuild một nhánh giao diện nhỏ cần cập nhật",
         "Dùng `context.watch<T>()` bên trong `onPressed` của nút bấm"
       ],
       "answer": [
@@ -5657,15 +5657,15 @@ const APP_DATA = {
       "cat": "c10",
       "question": "Những nguyên tắc nào giúp **xác định đúng nơi sở hữu trạng thái** trong ứng dụng Flutter?",
       "options": [
-        "Nếu chỉ 1 widget cần dữ liệu đó, giữ state cục bộ ngay trong widget đó",
-        "Nếu nhiều widget cần cùng một dữ liệu, nâng state lên widget cha chung gần nhất (Lifting State Up)",
+        "Nhân bản cùng một dữ liệu vào 4 biến riêng biệt ở 4 màn hình rồi tự đồng bộ tay",
         "Nếu state cần truy cập ở nhiều màn hình khác nhau, đặt vào lớp quản lý trạng thái (`ChangeNotifier` / `Provider`) ở tầng trên",
-        "Nhân bản cùng một dữ liệu vào 4 biến riêng biệt ở 4 màn hình rồi tự đồng bộ tay"
+        "Nếu chỉ 1 widget cần dữ liệu đó, giữ state cục bộ ngay trong widget đó",
+        "Nếu nhiều widget cần cùng một dữ liệu, nâng state lên widget cha chung gần nhất (Lifting State Up)"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Tránh nhân bản state ở nhiều nơi gây lệch dữ liệu; luôn đặt state ở vị trí chung hợp lý nhất.",
       "trap": "",
@@ -5679,14 +5679,14 @@ const APP_DATA = {
       "question": "Trong gói `provider`, **`ChangeNotifierProvider`** đảm nhận những nhiệm vụ nào?",
       "options": [
         "Cung cấp đối tượng `ChangeNotifier` cho các widget con trong cây",
+        "Tự động chuyển đổi mọi `Future` thành `Isolate`",
         "Lắng nghe thay đổi từ `ChangeNotifier` để thông báo cho các widget sử dụng `watch`/`Consumer`",
-        "Tự động gọi `dispose()` trên `ChangeNotifier` khi `ChangeNotifierProvider` bị gỡ khỏi cây",
-        "Tự động chuyển đổi mọi `Future` thành `Isolate`"
+        "Tự động gọi `dispose()` trên `ChangeNotifier` khi `ChangeNotifierProvider` bị gỡ khỏi cây"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "`ChangeNotifierProvider` tạo, chia sẻ, lắng nghe và tự động `dispose()` đối tượng `ChangeNotifier`.",
       "trap": "",
@@ -5700,8 +5700,8 @@ const APP_DATA = {
       "question": "Những lợi ích nào đạt được khi **tách giao diện, trạng thái và logic nghiệp vụ** bằng Provider + ChangeNotifier?",
       "options": [
         "Widget chỉ tập trung hiển thị UI và chuyển tiếp sự kiện người dùng",
-        "Logic nghiệp vụ có thể kiểm thử độc lập (unit test) mà không cần dựng toàn bộ giao diện",
         "Nhiều màn hình có thể dùng chung và phản ứng đồng bộ với cùng một nguồn trạng thái",
+        "Logic nghiệp vụ có thể kiểm thử độc lập (unit test) mà không cần dựng toàn bộ giao diện",
         "Không cần khai báo bất kỳ `Widget` nào trong ứng dụng"
       ],
       "answer": [
@@ -5742,12 +5742,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Trong Flutter, khi cần thực hiện một tác vụ chờ một lần (như tải thông tin hồ sơ từ API) mà không làm đơ giao diện, ta dùng cơ chế nào?",
       "options": [
-        "`Future` kết hợp cú pháp `async` / `await`",
         "Vòng lặp `while (true)` chờ trên Main Thread",
         "Chỉ dùng `SizedBox`",
-        "`GlobalKey<FormState>`"
+        "`GlobalKey<FormState>`",
+        "`Future` kết hợp cú pháp `async` / `await`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`Future` + `async`/`await` xử lý gọn gàng các tác vụ chờ đơn lẻ mà không chặn luồng giao diện chính.",
       "trap": "",
       "difficulty": "medium",
@@ -5759,12 +5759,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Trong Flutter, widget nào dùng để tự động lắng nghe một **`Stream`** dữ liệu liên tục và cập nhật giao diện mỗi khi có sự kiện mới?",
       "options": [
-        "`StreamBuilder`",
-        "`SingleChildScrollView`",
         "`AnimatedContainer`",
-        "`GestureDetector`"
+        "`GestureDetector`",
+        "`SingleChildScrollView`",
+        "`StreamBuilder`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`StreamBuilder` đăng ký lắng nghe `Stream` và tự gọi lại hàm `builder(context, snapshot)` mỗi khi có dữ liệu, lỗi hoặc thay đổi trạng thái kết nối.",
       "trap": "",
       "difficulty": "medium",
@@ -5793,12 +5793,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Trong hàm `builder: (context, snapshot)` của `StreamBuilder`, đối tượng **`snapshot` (`AsyncSnapshot`)** cho biết những thông tin gì để dựng giao diện?",
       "options": [
-        "Trạng thái kết nối (`connectionState`), đã có dữ liệu hay chưa (`hasData`, `data`) và có lỗi hay không (`hasError`, `error`)",
+        "Danh sách tất cả các route trong `Navigator`",
         "Chỉ cho biết chiều rộng màn hình",
-        "Chỉ cho biết tên hệ điều hành Android hay iOS",
-        "Danh sách tất cả các route trong `Navigator`"
+        "Trạng thái kết nối (`connectionState`), đã có dữ liệu hay chưa (`hasData`, `data`) và có lỗi hay không (`hasError`, `error`)",
+        "Chỉ cho biết tên hệ điều hành Android hay iOS"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Dựa vào `snapshot` (`connectionState`, `hasError`, `hasData`, `data`), giao diện hiển thị linh hoạt trạng thái đang chờ, lỗi hoặc dữ liệu mới nhất.",
       "trap": "",
       "difficulty": "medium",
@@ -5811,8 +5811,8 @@ const APP_DATA = {
       "question": "Tại sao bắt buộc phải **hủy lắng nghe (`subscription.cancel()`) và đóng `StreamController` (`controller.close()`)** trong phương thức `dispose()`?",
       "options": [
         "Để tránh rò rỉ bộ nhớ (memory leak) và ngăn các sự kiện tiếp tục gọi vào widget đã bị hủy khỏi màn hình",
-        "Để tăng số lượng dữ liệu phát ra sau khi thoát màn hình",
         "Vì Flutter không cho phép khai báo `StreamController` nếu thiếu `async*`",
+        "Để tăng số lượng dữ liệu phát ra sau khi thoát màn hình",
         "Để xóa dữ liệu trên máy chủ backend"
       ],
       "answer": 0,
@@ -5827,12 +5827,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Khi gọi `setState()` sau khi một tác vụ `await` hoàn tất trong `StatefulWidget`, tại sao nên kiểm tra **`if (mounted)`** trước khi gọi `setState()`?",
       "options": [
+        "Để đổi từ `StatelessWidget` sang `StatefulWidget`",
         "Để đảm bảo widget vẫn còn tồn tại trên màn hình (người dùng chưa thoát màn hình trong lúc chờ `await`), tránh lỗi gọi `setState()` sau `dispose()`",
         "Để buộc `Future` chạy lại lần thứ hai",
-        "Để hủy `StreamController`",
-        "Để đổi từ `StatelessWidget` sang `StatefulWidget`"
+        "Để hủy `StreamController`"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Nếu người dùng đã rời màn hình trước khi `await` xong, `mounted` sẽ là `false`; kiểm tra `if (mounted)` giúp tránh lỗi runtime.",
       "trap": "",
       "difficulty": "medium",
@@ -5844,12 +5844,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Hiện tượng **UI Jank / Freeze** (giật khung hình hoặc đơ giao diện) trong Flutter xảy ra khi nào?",
       "options": [
-        "Khi thực hiện các tác vụ tính toán hoặc xử lý dữ liệu nặng (vd parse JSON rất lớn, xử lý ảnh) trực tiếp trên Main Thread (luồng giao diện chính)",
-        "Khi sử dụng `StatelessWidget` cho các nhãn văn bản ngắn",
         "Khi dùng `SizedBox(height: 8)` giữa hai nút bấm",
-        "Khi gọi `Navigator.pop(context)`"
+        "Khi thực hiện các tác vụ tính toán hoặc xử lý dữ liệu nặng (vd parse JSON rất lớn, xử lý ảnh) trực tiếp trên Main Thread (luồng giao diện chính)",
+        "Khi gọi `Navigator.pop(context)`",
+        "Khi sử dụng `StatelessWidget` cho các nhãn văn bản ngắn"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Main Thread vừa lo vẽ giao diện vừa xử lý sự kiện; nếu bị chiếm dụng bởi tác vụ CPU nặng, khung hình sẽ bị nghẽn gây giật hoặc đơ UI.",
       "trap": "",
       "difficulty": "medium",
@@ -5862,9 +5862,9 @@ const APP_DATA = {
       "question": "Giải pháp xử lý đa luồng đơn giản tích hợp sẵn trong Flutter để đẩy một tác vụ tính toán nặng chạy ngầm mà không làm đơ giao diện là gì?",
       "options": [
         "Sử dụng hàm **`compute()`** (chạy tác vụ trên một Isolate nền và trả về `Future`)",
-        "Đặt tác vụ nặng vào trong `setState()`",
+        "Tăng `duration` của `AnimatedContainer`",
         "Gọi tác vụ nặng bên trong phương thức `build()`",
-        "Tăng `duration` của `AnimatedContainer`"
+        "Đặt tác vụ nặng vào trong `setState()`"
       ],
       "answer": 0,
       "explain": "Hàm `compute(callback, message)` tự động tạo Isolate nền để xử lý tác vụ nặng song song với Main Thread, giữ UI luôn mượt mà.",
@@ -5878,12 +5878,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Tại sao chỉ dùng `async`/`await` với `Future` **vẫn không đủ** để chống đơ giao diện nếu bên trong là một vòng lặp tính toán CPU rất nặng?",
       "options": [
-        "Vì `Future` và `async`/`await` vẫn chạy trên cùng Main Thread (cùng một Isolate); chỉ khi đẩy sang **Isolate** khác (như qua `compute()`) mới giải phóng Main Thread",
-        "Vì `async`/`await` chỉ chạy trên Android",
+        "Vì `async`/`await` tự động tạo 100 luồng gây hết RAM",
         "Vì `Future` không thể trả về số hoặc danh sách",
-        "Vì `async`/`await` tự động tạo 100 luồng gây hết RAM"
+        "Vì `async`/`await` chỉ chạy trên Android",
+        "Vì `Future` và `async`/`await` vẫn chạy trên cùng Main Thread (cùng một Isolate); chỉ khi đẩy sang **Isolate** khác (như qua `compute()`) mới giải phóng Main Thread"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`async`/`await` tốt cho tác vụ chờ I/O (mạng, file), còn tác vụ tốn nhiều CPU cần đẩy sang Isolate nền qua `compute()`.",
       "trap": "",
       "difficulty": "medium",
@@ -5895,12 +5895,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Hàm xử lý nặng truyền vào tham số đầu tiên của **`compute(heavyTask, input)`** trong Flutter cần thỏa mãn yêu cầu nào?",
       "options": [
-        "Phải là một hàm cấp cao nhất (top-level function) hoặc phương thức tĩnh (`static`), không phụ thuộc trực tiếp vào trạng thái `this` của widget",
         "Bắt buộc phải là phương thức `build()` của `StatelessWidget`",
         "Bắt buộc phải gọi `setState()` trực tiếp bên trong",
+        "Phải là một hàm cấp cao nhất (top-level function) hoặc phương thức tĩnh (`static`), không phụ thuộc trực tiếp vào trạng thái `this` của widget",
         "Chỉ được trả về kiểu `void`"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Do các Isolate không dùng chung bộ nhớ, hàm truyền vào `compute()` cần là top-level function hoặc `static` method để tách biệt hoàn toàn với đối tượng widget.",
       "trap": "",
       "difficulty": "medium",
@@ -5912,12 +5912,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Tác vụ nào sau đây là trường hợp phù hợp nhất để dùng hàm **`compute()`**?",
       "options": [
-        "Phân tích (parse) một chuỗi JSON rất lớn chứa hàng chục nghìn bản ghi hoặc xử lý nén/lọc ảnh nặng",
         "Cộng hai số `a + b` khi người dùng bấm nút",
         "Đổi màu nền của một nút bấm từ trắng sang xanh",
+        "Phân tích (parse) một chuỗi JSON rất lớn chứa hàng chục nghìn bản ghi hoặc xử lý nén/lọc ảnh nặng",
         "Kiểm tra một chuỗi email có chứa ký tự `@` hay không"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "`compute()` dành cho tác vụ tốn nhiều CPU có nguy cơ gây nghẽn khung hình; không cần dùng cho các phép tính siêu nhẹ vì tạo Isolate cũng có chi phí khởi tạo nhỏ.",
       "trap": "",
       "difficulty": "medium",
@@ -5929,12 +5929,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Kiểu giá trị trả về khi gọi `compute(parseLargeJson, rawString)` là gì?",
       "options": [
-        "Một `Future<R>` chứa kết quả tính toán từ Isolate nền, có thể chờ bằng `await`",
         "Một `Widget` để gắn trực tiếp vào `Scaffold.body`",
         "Một `GlobalKey`",
-        "Luôn trả về `null`"
+        "Luôn trả về `null`",
+        "Một `Future<R>` chứa kết quả tính toán từ Isolate nền, có thể chờ bằng `await`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "`compute<M, R>(callback, message)` trả về `Future<R>`, giúp mã gọi dùng `await compute(...)` gọn gàng như bất kỳ tác vụ bất đồng bộ nào.",
       "trap": "",
       "difficulty": "medium",
@@ -5946,12 +5946,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Trong kiến trúc **MVVM** của Flutter, vai trò chính của tầng **Model** là gì?",
       "options": [
+        "Bắt sự kiện chạm nút của người dùng",
         "Biểu diễn cấu trúc dữ liệu nghiệp vụ và logic chuyển đổi dữ liệu (như parse JSON với `fromJson` / `toJson`)",
         "Vẽ các widget `Scaffold`, `AppBar`, `ListView` lên màn hình",
-        "Bắt sự kiện chạm nút của người dùng",
         "Điều hướng chuyển giữa các trang"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Model là lớp dữ liệu thuần Dart (ví dụ `Product`, `User`) cùng các phương thức ánh xạ dữ liệu như `fromJson` / `toJson`.",
       "trap": "",
       "difficulty": "medium",
@@ -5965,8 +5965,8 @@ const APP_DATA = {
       "options": [
         "Hiển thị dữ liệu theo trạng thái từ ViewModel và chuyển tiếp tương tác người dùng cho ViewModel xử lý",
         "Gọi trực tiếp REST API bằng `http.get()` và tự parse JSON ngay trong hàm `build()`",
-        "Lưu trữ toàn bộ quy tắc nghiệp vụ phức tạp và truy vấn cơ sở dữ liệu",
-        "Tự tạo lớp `Model` mới thay cho ViewModel"
+        "Tự tạo lớp `Model` mới thay cho ViewModel",
+        "Lưu trữ toàn bộ quy tắc nghiệp vụ phức tạp và truy vấn cơ sở dữ liệu"
       ],
       "answer": 0,
       "explain": "View chỉ lo hiển thị UI và gửi hành động người dùng sang ViewModel — giữ tầng giao diện mỏng, gọn và dễ bảo trì.",
@@ -5980,12 +5980,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Trong mô hình **MVVM**, tầng **ViewModel** đảm nhận vai trò gì?",
       "options": [
-        "Chứa logic nghiệp vụ, quản lý trạng thái màn hình (loading, dữ liệu, lỗi), gọi tầng Service lấy dữ liệu và thông báo cập nhật cho View",
-        "Chỉ định nghĩa bảng màu và font chữ của `ThemeData`",
+        "Thay thế hoàn toàn lớp `Model`",
         "Chỉ chứa các widget `Row`, `Column`, `Container`",
-        "Thay thế hoàn toàn lớp `Model`"
+        "Chỉ định nghĩa bảng màu và font chữ của `ThemeData`",
+        "Chứa logic nghiệp vụ, quản lý trạng thái màn hình (loading, dữ liệu, lỗi), gọi tầng Service lấy dữ liệu và thông báo cập nhật cho View"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "ViewModel đóng vai trò cầu nối giữa Model/Service và View: xử lý nghiệp vụ, giữ state màn hình và phát thông báo cập nhật (thường qua `ChangeNotifier`).",
       "trap": "",
       "difficulty": "medium",
@@ -5998,8 +5998,8 @@ const APP_DATA = {
       "question": "Trình tự nào mô tả đúng **Luồng dữ liệu một chiều (Unidirectional Data Flow)** trong kiến trúc MVVM?",
       "options": [
         "Người dùng tương tác (View) → ViewModel xử lý logic & cập nhật state → View tự động cập nhật giao diện theo state mới",
-        "View tự sửa dữ liệu trên máy chủ → Model vẽ lại màn hình → ViewModel chỉ đứng xem",
         "Model bắt sự kiện bấm nút → View gọi API → ViewModel bị bỏ qua",
+        "View tự sửa dữ liệu trên máy chủ → Model vẽ lại màn hình → ViewModel chỉ đứng xem",
         "Dữ liệu chạy ngẫu nhiên hai chiều không theo trình tự"
       ],
       "answer": 0,
@@ -6014,12 +6014,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Tại sao cần **tách biệt tầng Dịch vụ Mạng (Network Service)** dùng `http`/`dio` thành lớp độc lập không phụ thuộc vào widget?",
       "options": [
-        "Để đóng gói logic gọi REST API tập trung, dễ tái sử dụng cho nhiều ViewModel, dễ thay thế thư viện và dễ viết kiểm thử (mock/test)",
-        "Vì thư viện `http`/`dio` không thể chạy nếu gọi từ bên ngoài widget",
+        "Để bỏ qua việc xử lý lỗi mạng",
         "Để bắt buộc mọi màn hình phải truyền `BuildContext` vào lớp gọi API",
-        "Để bỏ qua việc xử lý lỗi mạng"
+        "Để đóng gói logic gọi REST API tập trung, dễ tái sử dụng cho nhiều ViewModel, dễ thay thế thư viện và dễ viết kiểm thử (mock/test)",
+        "Vì thư viện `http`/`dio` không thể chạy nếu gọi từ bên ngoài widget"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Network Service độc lập (không nhận `BuildContext` hay widget) giúp tách rõ tầng dữ liệu khỏi UI, dễ bảo trì và kiểm thử.",
       "trap": "",
       "difficulty": "medium",
@@ -6031,12 +6031,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Cơ chế phổ biến và nhẹ nhàng nhất trong Flutter để **liên kết View với ViewModel** (kế thừa `ChangeNotifier`) mà không cần phụ thuộc phức tạp là gì?",
       "options": [
+        "Dùng `SingleChildScrollView`",
         "Dùng **`ListenableBuilder`** (tích hợp sẵn trong Flutter) hoặc **`Provider`** cơ bản (`ChangeNotifierProvider` / `Consumer` / `context.watch`)",
         "Dùng vòng lặp `Timer` gọi `setState()` mỗi 10 mili-giây",
-        "Dùng `SingleChildScrollView`",
         "Dùng `GlobalKey<FormState>`"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "ViewModel kế thừa `ChangeNotifier` có thể liên kết rất gọn với View bằng `ListenableBuilder` có sẵn của Flutter hoặc `Provider` cơ bản.",
       "trap": "",
       "difficulty": "medium",
@@ -6048,12 +6048,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Trong ViewModel thực hiện tải danh sách từ Network Service, 3 trạng thái giao diện cơ bản nào nên được quản lý rõ ràng để View hiển thị?",
       "options": [
-        "Đang tải (Loading), Thành công có dữ liệu (Success) và Có lỗi (Error)",
-        "Chỉ cần trạng thái Thành công, bỏ qua lỗi mạng",
+        "Trạng thái `Padding`, `Margin` và `Border`",
         "Chỉ cần trạng thái Đang tải",
-        "Trạng thái `Padding`, `Margin` và `Border`"
+        "Đang tải (Loading), Thành công có dữ liệu (Success) và Có lỗi (Error)",
+        "Chỉ cần trạng thái Thành công, bỏ qua lỗi mạng"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Quản lý rõ Loading / Success / Error trong ViewModel giúp View luôn phản hồi rõ ràng (vòng chờ, dữ liệu, hoặc thông báo lỗi kèm nút thử lại).",
       "trap": "",
       "difficulty": "medium",
@@ -6065,12 +6065,12 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Khi ViewModel kế thừa `ChangeNotifier` cập nhật xong biến `isLoading = false` và `items = data`, ViewModel cần gọi lệnh nào để `ListenableBuilder` / `Provider` cập nhật View?",
       "options": [
-        "`notifyListeners();`",
         "`Navigator.pop();`",
+        "`notifyListeners();`",
         "`compute();`",
         "`stream.close();`"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Gọi `notifyListeners()` là tín hiệu chuẩn của `ChangeNotifier` giúp `ListenableBuilder` hoặc `Provider` dựng lại phần View liên quan.",
       "trap": "",
       "difficulty": "medium",
@@ -6083,14 +6083,14 @@ const APP_DATA = {
       "question": "Những phát biểu nào sau đây ĐÚNG về **lập trình bất đồng bộ với `Future` & `Stream` trong Flutter**?",
       "options": [
         "`Future` và `async`/`await` dùng để xử lý tác vụ chờ một lần như gọi API",
-        "`StreamController` dùng để phát chuỗi sự kiện/dữ liệu liên tục vào `Stream`",
         "`StreamBuilder` lắng nghe `Stream` và tự động cập nhật giao diện theo `AsyncSnapshot`",
-        "Không cần đóng `StreamController` hay hủy `StreamSubscription` khi màn hình bị đóng"
+        "Không cần đóng `StreamController` hay hủy `StreamSubscription` khi màn hình bị đóng",
+        "`StreamController` dùng để phát chuỗi sự kiện/dữ liệu liên tục vào `Stream`"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Luôn phải `cancel()` subscription và `close()` `StreamController` trong `dispose()` để tránh rò rỉ bộ nhớ.",
       "trap": "",
@@ -6103,17 +6103,17 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Những hành động **dọn dẹp tài nguyên** nào nên thực hiện trong phương thức `dispose()` để tránh rò rỉ bộ nhớ (memory leak)?",
       "options": [
-        "Gọi `subscription.cancel()` với các `StreamSubscription` đang lắng nghe thủ công",
+        "Gọi `setState()` liên tục trong `dispose()`",
         "Gọi `controller.close()` với các `StreamController` do widget sở hữu",
-        "Gọi `.dispose()` với các controller như `TextEditingController`, `AnimationController`, `FocusNode`",
-        "Gọi `setState()` liên tục trong `dispose()`"
+        "Gọi `subscription.cancel()` với các `StreamSubscription` đang lắng nghe thủ công",
+        "Gọi `.dispose()` với các controller như `TextEditingController`, `AnimationController`, `FocusNode`"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "explain": "Không bao giờ gọi `setState()` trong `dispose()`; ba hành động đầu là các bước dọn dẹp quan trọng chống memory leak.",
+      "explain": "Không bao giờ gọi `setState()` trong `dispose()`; ba thao tác còn lại đều là các bước dọn dẹp quan trọng chống memory leak.",
       "trap": "",
       "difficulty": "medium",
       "theory": true,
@@ -6146,14 +6146,14 @@ const APP_DATA = {
       "question": "Trong kiến trúc **MVVM** của Flutter, những phân công trách nhiệm nào sau đây là CHÍNH XÁC?",
       "options": [
         "**Model:** định nghĩa cấu trúc dữ liệu nghiệp vụ và parse JSON (`fromJson`/`toJson`)",
-        "**View:** hiển thị giao diện và chuyển tiếp thao tác người dùng cho ViewModel",
         "**ViewModel:** chứa logic nghiệp vụ, quản lý trạng thái màn hình và điều phối gọi dữ liệu",
-        "**Model:** trực tiếp dựng `Scaffold` và `AppBar` của màn hình"
+        "**Model:** trực tiếp dựng `Scaffold` và `AppBar` của màn hình",
+        "**View:** hiển thị giao diện và chuyển tiếp thao tác người dùng cho ViewModel"
       ],
       "answer": [
         0,
         1,
-        2
+        3
       ],
       "explain": "Model chỉ chứa dữ liệu và parse JSON, hoàn toàn không dính dáng đến widget giao diện.",
       "trap": "",
@@ -6166,15 +6166,15 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Những đặc điểm nào sau đây ĐÚNG với **Luồng dữ liệu một chiều (Unidirectional Data Flow)** trong MVVM?",
       "options": [
-        "Người dùng tương tác trên View và kích hoạt hành động của ViewModel",
-        "ViewModel xử lý nghiệp vụ, cập nhật trạng thái và phát thông báo thay đổi",
+        "View tự ý sửa ngầm dữ liệu nội bộ của Network Service mà không qua ViewModel",
         "View lắng nghe trạng thái từ ViewModel để tự động cập nhật giao diện",
-        "View tự ý sửa ngầm dữ liệu nội bộ của Network Service mà không qua ViewModel"
+        "ViewModel xử lý nghiệp vụ, cập nhật trạng thái và phát thông báo thay đổi",
+        "Người dùng tương tác trên View và kích hoạt hành động của ViewModel"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Luồng một chiều đi theo vòng khép kín rõ ràng: View (tương tác) → ViewModel (xử lý & đổi state) → View (cập nhật UI).",
       "trap": "",
@@ -6187,15 +6187,15 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Những lợi ích nào có được khi **tách biệt tầng Network Service (`http`/`dio`)** độc lập khỏi widget?",
       "options": [
+        "Giúp ứng dụng tự động hoạt động mà không cần kết nối Internet",
         "Đóng gói logic gọi REST API ở một nơi duy nhất, không lặp mã gọi mạng trong nhiều widget",
         "Không phụ thuộc vào widget hay `BuildContext`, dễ tái sử dụng cho nhiều ViewModel",
-        "Dễ dàng thay thế mock service khi viết kiểm thử (unit test) cho ViewModel",
-        "Giúp ứng dụng tự động hoạt động mà không cần kết nối Internet"
+        "Dễ dàng thay thế mock service khi viết kiểm thử (unit test) cho ViewModel"
       ],
       "answer": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "explain": "Tách tầng Network Service giúp tái sử dụng, bảo trì dễ dàng và kiểm thử ViewModel độc lập.",
       "trap": "",
@@ -6208,15 +6208,15 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Những công cụ nào sau đây phù hợp để **liên kết View với ViewModel** kế thừa `ChangeNotifier`?",
       "options": [
-        "`ListenableBuilder` (widget tích hợp sẵn trong Flutter)",
         "`ChangeNotifierProvider` kết hợp `Consumer` hoặc `context.watch` (từ gói `provider`)",
+        "`GridView.count` (tự động lắng nghe mọi `ChangeNotifier`)",
         "Truyền hàm hành động của ViewModel cho nút bấm (qua `viewModel.loadData()` hoặc `context.read<VM>().loadData()`)",
-        "`GridView.count` (tự động lắng nghe mọi `ChangeNotifier`)"
+        "`ListenableBuilder` (widget tích hợp sẵn trong Flutter)"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "`ListenableBuilder` và `Provider` cơ bản (`ChangeNotifierProvider`, `Consumer`, `context.watch`/`read`) đều liên kết rất gọn View với `ChangeNotifier` ViewModel.",
       "trap": "",
@@ -6229,15 +6229,15 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Khi sử dụng **`StreamBuilder`** trong Flutter, những trạng thái nào của `snapshot` thường cần kiểm tra trong hàm `builder`?",
       "options": [
-        "`snapshot.connectionState == ConnectionState.waiting` để hiển thị trạng thái đang chờ dữ liệu đầu tiên",
         "`snapshot.hasError` để hiển thị thông báo lỗi thân thiện khi luồng gặp sự cố",
-        "`snapshot.hasData` để lấy `snapshot.data` và hiển thị nội dung lên giao diện",
-        "`snapshot.isAnimationFinished` để hủy `Navigator`"
+        "`snapshot.isAnimationFinished` để hủy `Navigator`",
+        "`snapshot.connectionState == ConnectionState.waiting` để hiển thị trạng thái đang chờ dữ liệu đầu tiên",
+        "`snapshot.hasData` để lấy `snapshot.data` và hiển thị nội dung lên giao diện"
       ],
       "answer": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "explain": "Ba kiểm tra chuẩn trên `AsyncSnapshot` gồm `connectionState`, `hasError` và `hasData`.",
       "trap": "",
@@ -6250,8 +6250,8 @@ const APP_DATA = {
       "cat": "c11",
       "question": "Khi nào nên dùng **`Future` (`async`/`await`)**, khi nào dùng **`Stream` (`StreamBuilder`)**, và khi nào dùng **`compute()` (Isolate)**?",
       "options": [
-        "`Future` (`async`/`await`): tác vụ bất đồng bộ trả về **một kết quả duy nhất** (vd gọi 1 API lấy chi tiết sản phẩm)",
         "`Stream` (`StreamBuilder`): luồng dữ liệu phát ra **liên tục theo thời gian** (vd bộ đếm thời gian, tin nhắn realtime, trạng thái kết nối)",
+        "`Future` (`async`/`await`): tác vụ bất đồng bộ trả về **một kết quả duy nhất** (vd gọi 1 API lấy chi tiết sản phẩm)",
         "`compute()` (Isolate): tác vụ **tính toán CPU nặng** có nguy cơ gây giật/đơ Main Thread",
         "`StreamBuilder`: dùng để thay thế mọi nút bấm `ElevatedButton`"
       ],
@@ -6273,8 +6273,8 @@ const APP_DATA = {
       "options": [
         "`PostModel` chứa thuộc tính bài viết và `factory PostModel.fromJson(Map<String, dynamic> json)`",
         "`PostApiService` dùng `http`/`dio` để gọi REST API lấy danh sách JSON",
-        "`PostViewModel extends ChangeNotifier` gọi `PostApiService`, quản lý `isLoading`/`posts`/`error` và gọi `notifyListeners()`",
-        "`PostListView` lắng nghe `PostViewModel` (qua `ListenableBuilder` hoặc `Provider`) để hiển thị danh sách"
+        "`PostListView` lắng nghe `PostViewModel` (qua `ListenableBuilder` hoặc `Provider`) để hiển thị danh sách",
+        "`PostViewModel extends ChangeNotifier` gọi `PostApiService`, quản lý `isLoading`/`posts`/`error` và gọi `notifyListeners()`"
       ],
       "answer": [
         0,

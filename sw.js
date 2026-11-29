@@ -1,5 +1,5 @@
 // Service Worker for Offline PWA Support - On Thi Dart & Flutter
-const CACHE_NAME = "on-thi-dart-v17.0";
+const CACHE_NAME = "on-thi-dart-v18.0";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
