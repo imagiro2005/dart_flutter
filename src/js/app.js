@@ -1126,7 +1126,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (presetVal === "40_30_final") {
         // Weighted Final Exam Simulation (Flutter/Async + 4 Slides Dart) without duplicates
         const shuffleArr = (arr) => [...arr].sort(() => 0.5 - Math.random());
-        const flAll = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10"].includes(q.cat));
+        const flAll = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10", "c11"].includes(q.cat));
         const flMulti = shuffleArr(flAll.filter(q => getCorrectList(q).length > 1));
         const flSingle = shuffleArr(flAll.filter(q => getCorrectList(q).length === 1));
         const pickedFl = [...flMulti.slice(0, 14), ...flSingle.slice(0, 12)];
@@ -1145,8 +1145,8 @@ document.addEventListener("DOMContentLoaded", () => {
         qCount = Math.min(40, pool.length);
         minutes = 30;
       } else if (presetVal === "40_30_flutter") {
-        // 40 Flutter, Isolate & Async Questions (c7-c10)
-        const flutterPool = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10"].includes(q.cat));
+        // 40 Flutter Questions across all 15 Flutter topics (c8-c11)
+        const flutterPool = APP_DATA.questions.filter(q => ["c8", "c9", "c10", "c11"].includes(q.cat));
         pool = flutterPool.length > 0 ? flutterPool : APP_DATA.questions;
         qCount = Math.min(40, pool.length);
         minutes = 30;
@@ -1163,7 +1163,7 @@ document.addEventListener("DOMContentLoaded", () => {
         qCount = Math.min(40, pool.length);
         minutes = 30;
       } else if (presetVal === "all_flutter_theory") {
-        const flAll = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10"].includes(q.cat));
+        const flAll = APP_DATA.questions.filter(q => ["c7", "c8", "c9", "c10", "c11"].includes(q.cat));
         pool = flAll.length > 0 ? flAll : APP_DATA.questions;
         qCount = pool.length;
         minutes = 0;

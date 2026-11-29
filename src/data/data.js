@@ -1,5 +1,5 @@
 // Ngân Hàng Câu Hỏi Ôn Thi Lập Trình Đa Nền Tảng (Dart & Flutter - DUT)
-// Bám sát 4 slide của TS. Nguyễn Duy Nhật Viễn (Chương 1-4) + Chuyên đề Flutter (P1-P3)
+// 4 Slide Dart của TS. Nguyễn Duy Nhật Viễn (c1-c7) + 15 Chủ đề Flutter Cơ bản & Trọng tâm (c8-c11)
 const APP_DATA = {
   "categories": [
     {
@@ -39,17 +39,22 @@ const APP_DATA = {
     },
     {
       "id": "c8",
-      "title": "Flutter (P1): Kiến trúc Flutter, Platform Channels & JIT/AOT",
+      "title": "Flutter (P1): Bố cục Giao diện, Không gian, Responsive & UX",
       "icon": ""
     },
     {
       "id": "c9",
-      "title": "Flutter (P2): Flutter Core, Bố cục & Giao diện (12 Chủ đề)",
+      "title": "Flutter (P2): Danh sách, Biểu mẫu, Tương tác, Animation & Điều hướng",
       "icon": ""
     },
     {
       "id": "c10",
-      "title": "Flutter (P3): Quản lý Trạng thái & Kiến trúc (Provider, MVVM, Isolate)",
+      "title": "Flutter (P3): Quản lý Trạng thái, Chia sẻ State & Provider",
+      "icon": ""
+    },
+    {
+      "id": "c11",
+      "title": "Flutter (P4): Bất đồng bộ (StreamBuilder), Isolate (compute) & MVVM",
       "icon": ""
     }
   ],
@@ -131,48 +136,45 @@ const APP_DATA = {
       "content": "\n<h3>1. Tổng quan &amp; 6 khái niệm cơ bản (Slide Chương 4, P3–P5)</h3>\n<ul>\n  <li><b>4 lợi ích của lập trình bất đồng bộ:</b> (1) <b>Cải thiện hiệu suất</b> (chạy nhiều tác vụ đồng thời không làm chậm ứng dụng), (2) <b>Tránh treo/đơ ứng dụng</b> khi tải mạng hoặc đọc/ghi tệp, (3) <b>Cải thiện trải nghiệm người dùng</b> (ứng dụng vẫn phản hồi trong khi chờ), (4) <b>Quản lý tác vụ phức tạp</b> từ nhiều nguồn sự kiện.</li>\n  <li><b>6 khái niệm nền tảng (P5):</b>\n    <ul>\n      <li><b><code>Future</code>:</b> Đại diện cho <b>một giá trị đơn lẻ</b> sẽ có trong tương lai (hoặc lỗi).</li>\n      <li><b><code>async</code>:</b> Đánh dấu hàm là bất đồng bộ; hàm <code>async</code> luôn trả về một <code>Future</code>.</li>\n      <li><b><code>await</code>:</b> Tạm dừng đoạn mã bên trong hàm <code>async</code> cho đến khi <code>Future</code> hoàn thành và trả về kết quả.</li>\n      <li><b><code>Stream</code>:</b> Luồng dữ liệu/sự kiện liên tục phát ra theo thời gian thực.</li>\n      <li><b><code>StreamSubscription</code>:</b> Đối tượng đại diện cho lượt đăng ký lắng nghe <code>Stream</code>, cho phép tạm dừng, tiếp tục hoặc hủy đăng ký.</li>\n      <li><b><code>Completer</code>:</b> Cho phép tự tạo một <code>Future</code> và chủ động hoàn thành nó sau này (hữu ích khi bọc mã không phải bất đồng bộ thành <code>Future</code>).</li>\n    </ul>\n  </li>\n</ul>\n\n<h3>2. Làm việc với Future &amp; Timeouts (Slide Chương 4, P6–P11)</h3>\n<ul>\n  <li><b>Khởi tạo Future:</b> Dùng <code>Future.delayed(Duration(...))</code>, <code>Future.value(...)</code> hoặc tự định nghĩa hàm <code>async</code> trả về <code>Future&lt;T&gt;</code>.</li>\n  <li><b>Xử lý kết quả &amp; lỗi:</b>\n    <ul>\n      <li>Dùng <code>async</code> / <code>await</code> kết hợp khối <code>try-catch</code> (cú pháp rõ ràng, giống mã đồng bộ).</li>\n      <li>Hoặc dùng chuỗi callback <code>.then()</code> (khi thành công) và <code>.catchError()</code> (khi có lỗi).</li>\n    </ul>\n  </li>\n  <li><b>Timeouts (P10–P11):</b> Thiết lập thời gian chờ tối đa bằng <code>future.timeout(Duration(seconds: 2))</code>. Nếu tác vụ không kịp hoàn thành trong khoảng thời gian quy định, nó sẽ bị hủy và ném ra ngoại lệ <b><code>TimeoutException</code></b>.</li>\n</ul>\n\n<h3>3. Luồng dữ liệu — Stream (Slide Chương 4, P12–P19)</h3>\n<ul>\n  <li><b>Mô hình 3 thành phần (P14):</b>\n    <ul>\n      <li><b>Generator:</b> Tạo dữ liệu mới liên tục và đẩy vào Stream.</li>\n      <li><b>Stream:</b> Kênh/luồng truyền dẫn chuỗi sự kiện theo thời gian.</li>\n      <li><b>Subscribers (sinks):</b> Đối tượng gọi <code>listen()</code> để nhận thông báo mỗi khi có dữ liệu mới.</li>\n    </ul>\n  </li>\n  <li><b>Hàm sinh luồng (<code>async*</code> và <code>yield</code>) (P15):</b> Đánh dấu hàm bằng <code>async*</code> để trả về <code>Stream&lt;T&gt;</code> và dùng từ khóa <code>yield</code> để phát từng giá trị ra luồng.</li>\n  <li><b>Lắng nghe Stream &amp; Quản lý <code>StreamSubscription</code> (P16–P17):</b>\n    <ul>\n      <li>Gọi <code>stream.listen(onData, onError: ..., onDone: ...)</code> để xử lý dữ liệu, lỗi và sự kiện hoàn tất.</li>\n      <li>Điều khiển bằng <code>StreamSubscription</code>: <code>pause()</code> (tạm dừng), <code>resume()</code> (tiếp tục) và <code>cancel()</code> (hủy đăng ký lắng nghe để tránh rò rỉ bộ nhớ).</li>\n    </ul>\n  </li>\n  <li><b>5 phương thức khởi tạo Stream trong Slide (P18–P19):</b>\n    <ul>\n      <li><code>Stream.fromIterable([1, 2, 3])</code>: tạo từ một <code>Iterable</code> (như <code>List</code>).</li>\n      <li><code>Stream.periodic(Duration(seconds: 1), (count) =&gt; count + 1)</code>: phát giá trị định kỳ theo chu kỳ (thường kết hợp <code>.take(n)</code> để giới hạn số lần).</li>\n      <li><code>StreamController</code>: tạo Stream tùy chỉnh chủ động phát sự kiện.</li>\n      <li><code>Stream.value(42)</code>: phát một giá trị duy nhất rồi đóng.</li>\n      <li><code>Stream.empty()</code>: tạo Stream rỗng không phát giá trị nào.</li>\n    </ul>\n  </li>\n</ul>\n\n<h3>4. StreamController &amp; Broadcast Stream (Slide Chương 4, P20–P26)</h3>\n<ul>\n  <li><b><code>StreamController&lt;T&gt;</code> (<code>dart:async</code>):</b>\n    <ul>\n      <li><code>controller.stream</code>: cung cấp Stream để các subscriber lắng nghe.</li>\n      <li><code>controller.add(value)</code>: thêm/phát dữ liệu mới vào Stream.</li>\n      <li><code>controller.addError(err)</code>: phát ra lỗi cho callback <code>onError</code>.</li>\n      <li><code>controller.close()</code>: kết thúc Stream (kích hoạt callback <code>onDone</code>).</li>\n    </ul>\n  </li>\n  <li><b>Nhiều Subscribers &amp; Broadcast Stream (P22–P26):</b> Stream mặc định của <code>StreamController</code> chỉ cho phép một listener (single-subscription). Để đăng ký <b>nhiều Subscribers cùng lắng nghe một Stream</b>, chuyển sang Broadcast Stream bằng <b><code>controller.stream.asBroadcastStream()</code></b> (mỗi subscriber nhận đủ dữ liệu và xử lý độc lập).</li>\n</ul>\n"
     },
     "c8": {
-      "title": "Flutter (Phần 1): Kiến trúc Flutter, Platform Channels & JIT/AOT",
+      "title": "Flutter (Phần 1): Bố cục Giao diện, Không gian, Responsive & UX",
       "objectives": [
-        "Hiểu kiến trúc 3 tầng cốt lõi của Flutter: Framework (Dart) -> Engine (C/C++) -> Embedder (Platform-specific)",
-        "Phân biệt cơ chế dựng UI riêng của Flutter (Skia / Impeller) so với cầu nối Native Bridge của React Native",
-        "Hiểu cơ chế giao tiếp phần cứng/native qua Platform Channels (MethodChannel, EventChannel)",
-        "Phân biệt chế độ biên dịch JIT (Debug: Stateful Hot Reload vs Hot Restart) và AOT (Release: Native Machine Code) kèm Tree Shaking"
+        "Nắm Widget Tree, nguyên tắc xây dựng giao diện theo thành phần và vai trò của StatelessWidget, StatefulWidget, Container, Padding, SizedBox, Row, Column",
+        "Hiểu Main Axis, Cross Axis, căn chỉnh, Expanded, Flexible, Stack/Positioned và cách xử lý lỗi Overflow",
+        "Phân biệt Responsive và Adaptive UI, cách dùng MediaQuery, LayoutBuilder và Breakpoints",
+        "Nắm tổng quan Material Design vs Cupertino, Scaffold, AppBar, Theme, Typography, màu sắc và nguyên tắc UX/khả năng tiếp cận cơ bản"
       ],
-      "content": "\n<h3>1. Kiến trúc 3 tầng của Flutter</h3>\n<ul>\n  <li><b>Tầng Framework (Dart):</b> Tầng lập trình viên tương tác trực tiếp, chứa Material/Cupertino, Widgets, Rendering, Animation, Painting, Gestures và Foundation.</li>\n  <li><b>Tầng Engine (C/C++):</b> Chứa công cụ đồ họa <b>Skia / Impeller</b>, <b>Dart Runtime</b> và bố cục văn bản (Text Layout), chịu trách nhiệm rasterize trực tiếp từng pixel ở 60–120 FPS.</li>\n  <li><b>Tầng Embedder (Platform-specific):</b> Viết bằng ngôn ngữ gốc từng hệ điều hành (Java/Kotlin, Objective-C/Swift, C++) làm cầu nối khởi chạy Engine, cung cấp bề mặt hiển thị (Surface) và chuyển tiếp sự kiện hệ thống.</li>\n</ul>\n\n<h3>2. Cơ chế dựng UI &amp; Platform Channels</h3>\n<ul>\n  <li><b>Tự vẽ toàn bộ UI (Own Rendering Engine):</b> Khác với React Native dùng Bridge ánh xạ sang UI Native, Flutter vẽ trực tiếp mọi Widget lên canvas nhờ Skia/Impeller → giao diện đồng nhất trên mọi hệ điều hành và không nghẽn cổ chai Bridge.</li>\n  <li><b>Platform Channels:</b> Khi cần gọi API phần cứng/HĐH (Camera, GPS, cảm biến, pin), Flutter giao tiếp bất đồng bộ qua <code>MethodChannel</code> (gọi lời gọi 1 lần) và <code>EventChannel</code> (luồng sự kiện liên tục).</li>\n</ul>\n\n<h3>3. Biên dịch JIT vs AOT &amp; Hot Reload vs Hot Restart</h3>\n<ul>\n  <li><b>JIT (Debug mode):</b> Hỗ trợ <b>Stateful Hot Reload</b> (bơm mã nguồn mới vào Dart VM dưới 1 giây, giữ nguyên trạng thái <code>State</code> hiện tại) và <b>Hot Restart</b> (khởi động lại app, xóa toàn bộ State về ban đầu).</li>\n  <li><b>AOT (Release mode):</b> Biên dịch thẳng ra mã máy gốc (ARM64/x86_64) kết hợp <b>Tree Shaking</b> (loại bỏ mã không dùng đến) cho tốc độ khởi chạy nhanh và kích thước gọn nhẹ.</li>\n</ul>\n"
+      "content": "\n<h3>1. Cơ sở thiết kế bố cục giao diện trong Flutter</h3>\n<ul>\n  <li><b>Widget Tree &amp; Tư duy thành phần:</b> Mọi thành phần giao diện trong Flutter (chữ, nút, khoảng trắng, bố cục) đều là Widget được lồng ghép tạo thành <b>Widget Tree</b>. Chia giao diện lớn thành các widget con nhỏ giúp dễ đọc, dễ bảo trì và <b>tái sử dụng</b>.</li>\n  <li><b><code>StatelessWidget</code> vs <code>StatefulWidget</code>:</b> <code>StatelessWidget</code> dùng cho phần giao diện tĩnh không tự thay đổi trạng thái bên trong; <code>StatefulWidget</code> dùng khi widget cần lưu giữ và thay đổi trạng thái theo tương tác hoặc dữ liệu.</li>\n  <li><b>Các widget bố cục nền tảng:</b>\n    <ul>\n      <li><code>Row</code> (xếp con theo hàng ngang) và <code>Column</code> (xếp con theo cột dọc).</li>\n      <li><code>Container</code>: khung đa năng hỗ trợ màu nền, viền, bo góc, kích thước, padding/margin.</li>\n      <li><code>Padding</code>: tạo khoảng đệm bên trong quanh widget con.</li>\n      <li><code>SizedBox</code>: đặt kích thước cố định hoặc tạo khoảng trống (spacing) gọn nhẹ giữa các phần tử.</li>\n    </ul>\n  </li>\n</ul>\n\n<h3>2. Tổ chức bố cục linh hoạt &amp; Xử lý không gian</h3>\n<ul>\n  <li><b>Main Axis &amp; Cross Axis:</b>\n    <ul>\n      <li>Với <code>Row</code>: Main Axis là <b>trục ngang</b>, Cross Axis là <b>trục dọc</b>.</li>\n      <li>Với <code>Column</code>: Main Axis là <b>trục dọc</b>, Cross Axis là <b>trục ngang</b>.</li>\n      <li>Căn chỉnh qua <code>mainAxisAlignment</code> và <code>crossAxisAlignment</code>.</li>\n    </ul>\n  </li>\n  <li><b><code>Expanded</code> và <code>Flexible</code>:</b> Dùng bên trong <code>Row</code>/<code>Column</code> để chia không gian còn lại theo tỷ lệ <code>flex</code>. <code>Expanded</code> buộc widget con chiếm hết phần không gian được cấp; <code>Flexible</code> cho phép widget con nhỏ hơn hoặc tối đa bằng phần không gian được cấp.</li>\n  <li><b><code>Stack</code> và <code>Positioned</code>:</b> <code>Stack</code> xếp chồng các widget lên nhau theo chiều sâu; <code>Positioned</code> định vị chính xác widget con theo các cạnh (<code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>).</li>\n  <li><b>Lỗi Overflow &amp; Cách xử lý:</b> Xảy ra khi nội dung vượt quá kích thước khả dụng của <code>Row</code>/<code>Column</code> hoặc khi bàn phím ảo đẩy lên. Khắc phục bằng cách bọc con bằng <code>Expanded</code>/<code>Flexible</code>, dùng <code>Wrap</code> để tự xuống dòng, hoặc bọc bố cục bằng <code>SingleChildScrollView</code> / <code>ListView</code>.</li>\n</ul>\n\n<h3>3. Responsive và Adaptive UI</h3>\n<ul>\n  <li><b>Responsive Design:</b> Tự động điều chỉnh bố cục, kích thước và tỷ lệ hiển thị linh hoạt theo độ rộng/cao màn hình (điện thoại, máy tính bảng, desktop).</li>\n  <li><b>Adaptive Design:</b> Thích nghi hành vi, điều hướng và phương thức nhập liệu (cảm ứng, chuột, bàn phím) cũng như chuẩn giao diện từng hệ điều hành (Android, iOS, Desktop).</li>\n  <li><b>Công cụ cốt lõi:</b>\n    <ul>\n      <li><code>MediaQuery</code>: lấy thông tin toàn màn hình (kích thước, hướng xoay, vùng an toàn, cỡ chữ).</li>\n      <li><code>LayoutBuilder</code>: cung cấp ràng buộc kích thước thực tế (<code>BoxConstraints</code>) của widget cha chứa nó.</li>\n      <li><b>Breakpoint:</b> các mốc độ rộng (ví dụ Mobile &lt; 600px, Tablet 600–1024px, Desktop &gt; 1024px) để đổi số cột hoặc kiểu điều hướng.</li>\n    </ul>\n  </li>\n</ul>\n\n<h3>4. Thiết kế giao diện đa phong cách &amp; Nguyên tắc UX</h3>\n<ul>\n  <li><b>Material Design vs Cupertino:</b> Material là hệ thống thiết kế của Google (mặc định trên Android, dùng <code>MaterialApp</code>, <code>Scaffold</code>); Cupertino mô phỏng phong cách iOS (<code>CupertinoApp</code>, <code>CupertinoNavigationBar</code>).</li>\n  <li><b>Khung màn hình &amp; Chủ đề:</b> <code>Scaffold</code> cung cấp cấu trúc chuẩn (<code>AppBar</code>, <code>body</code>, <code>floatingActionButton</code>, <code>bottomNavigationBar</code>); <code>ThemeData</code> quản lý tập trung bảng màu (<code>ColorScheme</code>) và kiểu chữ (<code>TextTheme</code> / Typography).</li>\n  <li><b>Nguyên tắc UX &amp; Tiếp cận cơ bản:</b> Duy trì tính nhất quán (consistency), cung cấp phản hồi trực quan khi chạm/tải dữ liệu, đảm bảo độ tương phản màu – cỡ chữ dễ đọc và kích thước vùng chạm đủ lớn (hỗ trợ nhãn ngữ nghĩa <code>Semantics</code> khi cần).</li>\n</ul>\n"
     },
     "c9": {
-      "title": "Flutter (Phần 2): Flutter Core, Bố cục & Giao diện (12 Chủ đề)",
+      "title": "Flutter (Phần 2): Danh sách, Biểu mẫu, Tương tác, Animation & Điều hướng",
       "objectives": [
-        "Kiến trúc 3 cây: Widget Tree (cấu hình), Element Tree (vòng đời & state), RenderObject Tree (layout & painting)",
-        "Phân biệt StatelessWidget vs StatefulWidget và vòng đời đầy đủ của State (initState -> didChangeDependencies -> build -> didUpdateWidget -> dispose)",
-        "Quy tắc trục trong Row và Column: Main Axis vs Cross Axis, Expanded (tight) vs Flexible (loose)",
-        "Xử lý dứt điểm lỗi sọc vàng đen RenderFlex Overflow (SingleChildScrollView, Expanded)",
-        "Tổ chức không gian xếp chồng với Stack và Positioned",
-        "Thiết kế Responsive & Adaptive: MediaQuery (toàn màn hình) vs LayoutBuilder (BoxConstraints widget cha), Breakpoints",
-        "Hệ thống Material Design 3 (Scaffold, AppBar, ThemeData) vs Cupertino iOS",
-        "Tối ưu hiệu năng cuộn với ListView.builder (Lazy Rendering O(1)) thay vì ListView thường",
-        "Biểu mẫu và Validation: Form, GlobalKey<FormState>, validator, TextEditingController, FocusNode",
-        "Bắt sự kiện và tương tác: GestureDetector vs InkWell (Material Ripple effect)",
-        "Hoạt ảnh chuyển động: Implicit Animations (AnimatedContainer, AnimatedOpacity) vs Explicit Animations (AnimationController, Tween)",
-        "Điều hướng màn hình: Navigator.push, Navigator.pop, pushReplacement, MaterialPageRoute và Named Routes"
+        "Phân biệt SingleChildScrollView, ListView, ListView.builder, GridView; hiểu lazy loading, cuộn lồng nhau và xử lý danh sách rỗng",
+        "Sử dụng Form, GlobalKey<FormState>, TextField, TextFormField, validator, TextEditingController và FocusNode",
+        "Phân biệt sự kiện tương tác (callback, onPressed, onTap, GestureDetector, InkWell) với nơi lưu giữ trạng thái",
+        "Nắm cơ bản về Implicit Animation (AnimatedContainer), AnimationController, quản lý tài nguyên (dispose) và tác động UX",
+        "Thành thạo điều hướng với Navigator (push/pop), truyền tham số, Named routes và tổng quan Router API"
       ],
-      "content": "\n<h3>1. Cấu trúc 3 Cây (Three Trees) & Vòng đời Widget</h3>\n<ul>\n  <li><b>Widget Tree:</b> Cực nhẹ, bất biến (Immutable), đóng vai trò như bản vẽ thiết kế (Blueprint) mô tả giao diện cần hiển thị.</li>\n  <li><b>Element Tree:</b> Cầu nối trung gian quản lý vòng đời và giữ trạng thái (State). Element quyết định khi nào cần cập nhật hay tái sử dụng RenderObject.</li>\n  <li><b>RenderObject Tree:</b> Đối tượng nặng chịu trách nhiệm tính toán kích thước hình học (Layout/Constraints) và vẽ trực tiếp từng pixel lên màn hình (Painting).</li>\n  <li><b>Vòng đời State (StatefulWidget Lifecycle):</b>\n    <ol>\n      <li><code>initState()</code>: Gọi <b>duy nhất 1 lần</b> khi State được khởi tạo và gắn vào cây. Dùng để khởi tạo controller, đăng ký Stream/Timer.</li>\n      <li><code>didChangeDependencies()</code>: Gọi ngay sau <code>initState()</code> hoặc khi một <code>InheritedWidget</code> phụ thuộc thay đổi giá trị.</li>\n      <li><code>build()</code>: Được gọi nhiều lần để trả về cây widget tương ứng với State hiện tại.</li>\n      <li><code>didUpdateWidget()</code>: Gọi khi widget cha rebuild và gửi cấu hình mới cùng kiểu <code>runtimeType</code> và <code>key</code>.</li>\n      <li><code>dispose()</code>: Gọi khi widget bị hủy vĩnh viễn khỏi cây. <b>Bắt buộc</b> gọi <code>controller.dispose()</code>, <code>timer.cancel()</code> để chống rò rỉ bộ nhớ.</li>\n    </ol>\n  </li>\n</ul>\n\n<h3>2. Tổ chức Bố cục (Layout) & Bẫy RenderFlex Overflow</h3>\n<ul>\n  <li><b>Quy ước trục:</b>\n    <ul>\n      <li><b><code>Row</code>:</b> Main Axis là chiều ngang (Horizontal); Cross Axis là chiều dọc (Vertical).</li>\n      <li><b><code>Column</code>:</b> Main Axis là chiều dọc (Vertical); Cross Axis là chiều ngang (Horizontal).</li>\n    </ul>\n  </li>\n  <li><b><code>Expanded</code> vs <code>Flexible</code>:</b>\n    <ul>\n      <li><code>Expanded</code> (tương đương <code>fit: FlexFit.tight</code>): Ép widget con phải giãn nở chiếm hết phần không gian còn trống của Row/Column.</li>\n      <li><code>Flexible</code> (mặc định <code>fit: FlexFit.loose</code>): Cho phép widget con co giãn linh hoạt nhưng không ép buộc phải chiếm hết không gian.</li>\n    </ul>\n  </li>\n  <li><b>📌 Lưu ý lỗi sọc vàng đen <code>RenderFlex overflowed by ... pixels</code>:</b>\n    <ul>\n      <li><b>Nguyên nhân:</b> Kích thước tổng thể của các widget con vượt quá chiều dài vật lý của màn hình (hoặc khi bàn phím ảo xuất hiện đẩy màn hình lên).</li>\n      <li><b>Giải pháp khắc phục:</b> Bọc widget con dài trong <code>Expanded</code> / <code>Flexible</code>, hoặc bọc toàn bộ khung chứa bằng <code>SingleChildScrollView</code> để cho phép cuộn.</li>\n    </ul>\n  </li>\n  <li><b><code>Stack</code> & <code>Positioned</code>:</b> Xếp chồng các widget lên nhau theo chiều sâu trục Z. Dùng <code>Positioned(top, left, right, bottom)</code> để định vị tuyệt đối phần tử con.</li>\n</ul>\n\n<h3>3. Thiết kế Responsive & Adaptive UI</h3>\n<ul>\n  <li><b><code>MediaQuery.of(context)</code>:</b> Cung cấp kích thước tổng thể toàn màn hình (<code>size.width</code>, <code>size.height</code>), hướng xoay (<code>orientation</code>) và vùng đệm hệ thống (<code>padding</code>).</li>\n  <li><b><code>LayoutBuilder</code>:</b> Cung cấp <code>BoxConstraints</code> (<code>maxWidth</code>, <code>maxHeight</code>) của <b>chính widget cha trực tiếp</b>. Rất hữu ích khi xây dựng custom widget tái sử dụng.</li>\n  <li><b>Chiến lược Breakpoints chuẩn:</b> Mobile (&lt; 600px: hiển thị 1 cột, BottomNavigationBar) &rarr; Tablet (600 - 900px: 2 cột) &rarr; Desktop (&gt; 900px: nhiều cột, NavigationRail / Drawer cố định).</li>\n</ul>\n\n<h3>4. Thành phần Giao diện Thiết yếu (Components & UX)</h3>\n<ul>\n  <li><b><code>Scaffold</code>:</b> Bộ khung layout chuẩn của Material Design (cung cấp <code>appBar</code>, <code>body</code>, <code>floatingActionButton</code>, <code>drawer</code>, <code>bottomNavigationBar</code>).</li>\n  <li><b><code>ListView.builder</code> (Lazy Rendering):</b> Chỉ khởi tạo và vẽ những phần tử đang xuất hiện trong tầm nhìn (viewport). <b>Tuyệt đối không dùng <code>ListView(children: [...])</code></b> với danh sách lớn vì sẽ làm tràn RAM và giật lag.</li>\n  <li><b>Biểu mẫu Form & Validation:</b> Dùng <code>GlobalKey<FormState>()</code> làm chìa khóa điều khiển. Gọi <code>_formKey.currentState!.validate()</code> để kích hoạt hàm <code>validator</code> của từng <code>TextFormField</code>. Quản lý văn bản bằng <code>TextEditingController</code>.</li>\n  <li><b>Tương tác:</b> <code>GestureDetector</code> (bắt cử chỉ toàn diện, không hiệu ứng) vs <code>InkWell</code> (tạo hiệu ứng sóng gợn Material Ripple, bắt buộc phải có tổ tiên <code>Material</code>).</li>\n  <li><b>Hoạt ảnh (Animation):</b>\n    <ul>\n      <li><i>Implicit (Ngầm định):</i> <code>AnimatedContainer</code>, <code>AnimatedOpacity</code> (chỉ cần đổi giá trị thuộc tính kèm <code>duration</code>, Flutter tự động nội suy chuyển động).</li>\n      <li><i>Explicit (Tường minh):</i> Dùng <code>AnimationController</code> kết hợp với <code>CurvedAnimation</code> (đường cong gia tốc) và <code>Tween</code> (dải giá trị).</li>\n    </ul>\n  </li>\n  <li><b>Điều hướng (Navigation Stack):</b> <code>Navigator.push()</code> (thêm màn hình), <code>Navigator.pop()</code> (đóng màn hình), <code>Navigator.pushReplacement()</code> (thay thế màn hình hiện tại, dùng cho Splash &rarr; Home).</li>\n</ul>\n\n<h3>5. Material Design 3 vs Cupertino, GridView & Widget Keys</h3>\n<ul>\n  <li><b>Material 3 vs Cupertino:</b> <code>MaterialApp</code> / <code>Scaffold</code> / <code>ThemeData(useMaterial3: true, colorScheme: ...)</code> mang phong cách Google Android hiện đại; <code>CupertinoApp</code> / <code>CupertinoPageScaffold</code> mô phỏng chuẩn giao diện iOS.</li>\n  <li><b><code>GridView.builder</code> & Empty State:</b> Dùng cho bố cục lưới nhiều cột kết hợp <code>SliverGridDelegateWithFixedCrossAxisCount</code>; luôn kiểm tra <code>list.isEmpty</code> để hiển thị giao diện trạng thái rỗng (Empty State) thân thiện.</li>\n  <li><b>FocusNode & TextEditingController:</b> <code>TextEditingController</code> đọc/ghi nội dung ô nhập liệu; <code>FocusNode</code> điều khiển focus bàn phím; cả hai phải được gọi <code>.dispose()</code> khi hủy Widget.</li>\n  <li><b>Widget Keys:</b> Dùng để Flutter phân biệt các Widget cùng loại khi thay đổi thứ tự/xóa phần tử trong danh sách động: <code>ValueKey</code> (theo ID/giá trị), <code>ObjectKey</code> (theo object), <code>UniqueKey</code> (duy nhất), và <code>GlobalKey</code> (truy cập State từ bên ngoài như <code>GlobalKey&lt;FormState&gt;</code>).</li>\n</ul>\n"
+      "content": "\n<h3>1. Danh sách, lưới dữ liệu và cuộn</h3>\n<ul>\n  <li><b><code>SingleChildScrollView</code>:</b> Dùng cho bố cục ngắn có thể cuộn (như màn hình biểu mẫu) khi nội dung vượt chiều cao màn hình.</li>\n  <li><b><code>ListView</code> vs <code>ListView.builder</code>:</b> <code>ListView(children: [...])</code> dựng toàn bộ phần tử ngay lập tức (chỉ hợp danh sách ít phần tử); <b><code>ListView.builder</code></b> áp dụng <b>lazy loading</b> ở mức giao diện — chỉ dựng các mục đang hiển thị trên màn hình, giúp mượt mà với danh sách dài.</li>\n  <li><b><code>GridView</code>:</b> Hiển thị dữ liệu dạng lưới nhiều cột (dùng <code>GridView.builder</code> cho dữ liệu lớn).</li>\n  <li><b>Cuộn lồng nhau &amp; Trạng thái rỗng:</b> Khi đặt danh sách bên trong vùng cuộn khác cần chú ý ràng buộc kích thước và chính sách cuộn (<code>shrinkWrap</code>, <code>NeverScrollableScrollPhysics</code> hoặc ưu tiên thiết kế một vùng cuộn duy nhất để giữ hiệu năng). Luôn xử lý trạng thái <b>danh sách rỗng (Empty State)</b> bằng thông báo rõ ràng thay vì màn hình trắng.</li>\n</ul>\n\n<h3>2. Biểu mẫu và kiểm tra dữ liệu đầu vào</h3>\n<ul>\n  <li><b><code>TextField</code> vs <code>TextFormField</code>:</b> <code>TextField</code> là ô nhập văn bản độc lập; <code>TextFormField</code> tích hợp sẵn với <code>Form</code> để hỗ trợ kiểm tra hợp lệ (<code>validator</code>).</li>\n  <li><b><code>Form</code> &amp; <code>GlobalKey&lt;FormState&gt;</code>:</b> Nhóm nhiều trường nhập và kiểm tra đồng loạt bằng <code>_formKey.currentState!.validate()</code>. Hàm <code>validator</code> trả về chuỗi thông báo lỗi nếu sai, hoặc <code>null</code> nếu hợp lệ.</li>\n  <li><b>Quản lý <code>TextEditingController</code> &amp; <code>FocusNode</code>:</b> Controller đọc/ghi nội dung ô nhập; FocusNode điều khiển tiêu điểm bàn phím. Cả hai <b>cần được gọi <code>dispose()</code></b> trong <code>State.dispose()</code> để tránh rò rỉ bộ nhớ.</li>\n  <li><b>Nguyên tắc kiểm tra dữ liệu:</b> Kiểm tra rõ ràng, hiển thị thông báo lỗi cụ thể ngay dưới trường sai và phản hồi kịp thời khi người dùng nhập/gửi biểu mẫu.</li>\n</ul>\n\n<h3>3. Sự kiện và tương tác người dùng</h3>\n<ul>\n  <li><b>Callback tương tác:</b> Các nút chuẩn cung cấp <code>onPressed</code> (như <code>ElevatedButton</code>); các phần tử tùy biến bắt thao tác chạm qua <code>onTap</code>.</li>\n  <li><b><code>GestureDetector</code> vs <code>InkWell</code>:</b> <code>GestureDetector</code> bắt đa dạng cử chỉ (chạm, chạm đúp, nhấn giữ, kéo) nhưng không có hiệu ứng thị giác; <code>InkWell</code> cung cấp thêm <b>hiệu ứng gợn sóng (ripple)</b> chuẩn Material để phản hồi rõ ràng cho người dùng.</li>\n  <li><b>Tách sự kiện với trạng thái:</b> Widget con nhận callback (vd <code>VoidCallback onTap</code>) chỉ báo sự kiện lên widget giữ trạng thái; nơi giữ state mới cập nhật dữ liệu và gọi <code>setState()</code> để dựng lại giao diện.</li>\n</ul>\n\n<h3>4. Animation và cử chỉ nâng cao</h3>\n<ul>\n  <li><b>Implicit Animation:</b> Tự động tạo chuyển động mượt mỗi khi thuộc tính thay đổi (vd <code>AnimatedContainer</code>, <code>AnimatedOpacity</code>) — chỉ cần cung cấp <code>duration</code>, không cần tự quản lý controller.</li>\n  <li><b><code>AnimationController</code> &amp; Quản lý tài nguyên:</b> Dùng khi cần kiểm soát chi tiết (chạy, dừng, lặp, đảo ngược) kết hợp với các transition cơ bản. Bắt buộc gọi <b><code>controller.dispose()</code></b> khi widget bị hủy để giải phóng tài nguyên.</li>\n  <li><b>Cử chỉ &amp; Tác động UX:</b> Animation nên ngắn gọn, có mục đích rõ ràng (dẫn hướng sự chú ý, phản hồi cử chỉ vuốt/chạm), tránh lạm dụng chuyển động quá dài gây chậm hoặc rối mắt.</li>\n</ul>\n\n<h3>5. Điều hướng và quản lý luồng màn hình</h3>\n<ul>\n  <li><b><code>Navigator</code> &amp; Route:</b> Quản lý màn hình theo cơ chế ngăn xếp (stack): <code>Navigator.push()</code> để mở màn hình mới, <code>Navigator.pop()</code> để quay lại màn hình trước.</li>\n  <li><b>Truyền và nhận tham số:</b> Truyền dữ liệu qua constructor của màn hình đích (hoặc <code>arguments</code>); nhận dữ liệu trả về bằng <code>await Navigator.push(...)</code> kết hợp <code>Navigator.pop(context, result)</code>.</li>\n  <li><b>Named Routes &amp; Router API:</b> Named routes đặt tên chuỗi cho đường dẫn (vd <code>'/detail'</code>); khi ứng dụng có luồng phức tạp (deep link, đồng bộ URL trên Web, điều hướng lồng nhau), sử dụng <b>Router API</b> (hoặc gói như <code>go_router</code>).</li>\n</ul>\n"
     },
     "c10": {
-      "title": "Flutter (Phần 3): Quản lý Trạng thái & Kiến trúc (Provider, MVVM, Isolate)",
+      "title": "Flutter (Phần 3): Quản lý Trạng thái, Chia sẻ State & Provider",
       "objectives": [
-        "Triết lý cốt lõi: UI = f(State), phân biệt Ephemeral State (cục bộ) vs App State (toàn cục)",
-        "Vấn đề Prop Drilling & Nguyên tắc Lifting State Up (LCA)",
-        "Cơ chế InheritedWidget với độ phức tạp tra cứu O(1)",
-        "Quản lý trạng thái chuyên nghiệp với Provider: ChangeNotifier, ChangeNotifierProvider, Consumer",
-        "Bẫy kinh điển: Phân biệt chính xác context.watch() vs context.read() và bẫy gọi sai vị trí",
-        "Bẫy bất đồng bộ: setState() called after dispose() và giải pháp if (mounted)",
-        "Lập trình Realtime với Stream và StreamBuilder, giải phóng tài nguyên ở dispose()",
-        "Xử lý tác vụ tính toán nặng với Isolate và hàm compute() để bảo toàn 60 FPS / 120 FPS",
-        "Kiến trúc phần mềm 4 tầng MVVM (Model, Service, ViewModel, View), luồng dữ liệu một chiều",
-        "Kỹ thuật xử lý lỗi tập trung Safe Execution Wrapper và Custom Exception chống crash app"
+        "Hiểu khái niệm State, mối quan hệ UI = f(State), vòng đời cơ bản của State và cơ chế setState()",
+        "Phân biệt trạng thái cục bộ (local/ephemeral state) với trạng thái cần chia sẻ (shared/app state)",
+        "Hiểu truyền dữ liệu qua constructor/callback, vấn đề prop drilling và các cơ chế chia sẻ (InheritedWidget, ValueNotifier, ChangeNotifier)",
+        "Thành thạo quản lý trạng thái với Provider: ChangeNotifier, notifyListeners(), ChangeNotifierProvider, Consumer, context.watch() và context.read()"
       ],
-      "content": "\n<h3>1. Cơ sở Quản lý Trạng thái (State Management)</h3>\n<ul>\n  <li><b>Triết lý Declarative UI:</b> <code>UI = f(State)</code>. Giao diện người dùng là kết quả trực tiếp của trạng thái dữ liệu. Khi dữ liệu thay đổi, ta không can thiệp sửa trực tiếp cây UI (như cách DOM làm) mà cập nhật State và để Flutter tự vẽ lại.</li>\n  <li><b>Ephemeral State vs App State:</b>\n    <ul>\n      <li><b>Ephemeral State:</b> Trạng thái cục bộ nội bộ của 1 widget (như index tab đang chọn, bật/tắt checkbox). Quản lý đơn giản bằng <code>StatefulWidget</code> và <code>setState()</code>.</li>\n      <li><b>App State:</b> Trạng thái dùng chung xuyên suốt nhiều màn hình (thông tin user đăng nhập, giỏ hàng, theme ứng dụng). Cần các giải pháp như <code>Provider</code>, <code>Bloc</code>, <code>Riverpod</code>.</li>\n    </ul>\n  </li>\n  <li><b>Prop Drilling & Lifting State Up (LCA):</b> Thay vì truyền dữ liệu qua nhiều tầng widget con cháu (Prop Drilling), ta chuyển state lên nút tổ tiên chung thấp nhất (Lowest Common Ancestor - LCA).</li>\n  <li><b><code>InheritedWidget</code>:</b> Widget nền tảng của Flutter cho phép con cháu ở mọi độ sâu truy cập dữ liệu với tốc độ <b><code>O(1)</code></b> thông qua bảng băm của Element Tree.</li>\n</ul>\n\n<h3>2. Quản lý Trạng thái với Provider (ChangeNotifier)</h3>\n<ul>\n  <li><b><code>ChangeNotifier</code>:</b> Lớp chứa dữ liệu và logic nghiệp vụ. Khi dữ liệu thay đổi, gọi phương thức <b><code>notifyListeners()</code></b> để phát tín hiệu cập nhật cho các widget đang theo dõi.</li>\n  <li><b><code>ChangeNotifierProvider</code>:</b> Widget bọc ở tầng trên của cây để cung cấp instance của <code>ChangeNotifier</code> cho toàn bộ các widget con bên dưới.</li>\n  <li><b>📌 Quy tắc quan trọng: <code>context.watch<T>()</code> vs <code>context.read<T>()</code>:</b>\n    <table style=\"width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9em;\">\n      <tr style=\"border-bottom: 2px solid var(--border-color); text-align: left;\">\n        <th style=\"padding: 6px;\">Phương thức</th>\n        <th style=\"padding: 6px;\">Hành vi</th>\n        <th style=\"padding: 6px;\">Vị trí sử dụng</th>\n        <th style=\"padding: 6px;\">Lưu ý vị trí dùng</th>\n      </tr>\n      <tr style=\"border-bottom: 1px solid var(--border-color);\">\n        <td style=\"padding: 6px;\"><b><code>context.watch<T>()</code></b></td>\n        <td style=\"padding: 6px;\">Đăng ký lắng nghe & <b>tự động rebuild</b> widget khi có thông báo</td>\n        <td style=\"padding: 6px;\"><b>Chỉ trong hàm <code>build()</code></b></td>\n        <td style=\"padding: 6px;\">❌ Gọi trong <code>onPressed()</code> hoặc callback &rarr; <b>Văng Crash Exception!</b></td>\n      </tr>\n      <tr>\n        <td style=\"padding: 6px;\"><b><code>context.read<T>()</code></b></td>\n        <td style=\"padding: 6px;\">Chỉ đọc đối tượng 1 lần, <b>KHÔNG lắng nghe</b>, không rebuild</td>\n        <td style=\"padding: 6px;\"><b>Trong callback sự kiện (<code>onPressed</code>)</b></td>\n        <td style=\"padding: 6px;\">❌ Dùng trong <code>build()</code> để hiển thị dữ liệu &rarr; <b>Giao diện không bao giờ cập nhật!</b></td>\n      </tr>\n    </table>\n  </li>\n  <li><b><code>Consumer<T></code>:</b> Giúp thu hẹp phạm vi rebuild. Chỉ widget con nằm trong builder của <code>Consumer</code> bị rebuild, các phần tử tĩnh truyền vào tham số <code>child</code> được giữ nguyên giúp tối ưu hiệu năng.</li>\n  <li><b>📌 Lưu ý bất đồng bộ: <code>setState() called after dispose()</code>:</b> Khi tác vụ <code>await</code> mạng hoàn tất, nếu người dùng đã bấm Back thoát màn hình thì widget đã bị unmount. Gọi <code>setState()</code> sẽ gây lỗi crash. <b>Khắc phục:</b> Luôn kiểm tra <code>if (mounted) { setState(...) }</code>.</li>\n</ul>\n\n<h3>3. Lập trình Realtime với Stream & Tối ưu Luồng với Isolate</h3>\n<ul>\n  <li><b><code>StreamBuilder<T></code>:</b> Tự động lắng nghe một luồng <code>Stream</code> và dựng lại giao diện mỗi khi có sự kiện mới. Quản lý qua <code>snapshot.connectionState</code> (waiting, active, done) và <code>snapshot.data</code>.</li>\n  <li><b>Giải phóng tài nguyên:</b> Mọi <code>StreamSubscription</code> và <code>StreamController</code> bắt buộc phải gọi <code>.cancel()</code> và <code>.close()</code> trong hàm <code>dispose()</code> để chống rò rỉ bộ nhớ (Memory Leak).</li>\n  <li><b>Xử lý tác vụ nặng với <code>compute()</code>:</b> Khi tính toán ma trận lớn, phân tích file JSON khổng lồ hay mã hóa dữ liệu:\n    <ul>\n      <li>Nếu chạy trực tiếp trên Main Thread: UI bị đơ cứng (UI Jank/Freeze), thanh cuộn bị giật, con quay <code>CircularProgressIndicator</code> bị đứng hình.</li>\n      <li><b>Giải pháp:</b> Gọi <code>await compute(myHeavyFunction, data)</code>. Hàm này tự động tạo <b>Isolate</b> nền độc lập để tính toán trên nhân CPU khác và trả kết quả về, giữ trọn vẹn <b>60 FPS / 120 FPS</b> mượt mà cho giao diện.</li>\n      <li><i>Lưu ý:</i> Hàm truyền vào <code>compute()</code> bắt buộc phải là <b>Top-level function</b> hoặc <b>static method</b>.</li>\n    </ul>\n  </li>\n</ul>\n\n<h3>4. Kiến trúc Ứng dụng Chuẩn 4 Tầng MVVM</h3>\n<ul>\n  <li><b>Model:</b> Đại diện cấu trúc thực thể dữ liệu (Data Class), chứa phương thức chuyển đổi <code>factory Model.fromJson(...)</code> và <code>toJson()</code>.</li>\n  <li><b>Service (Data Layer):</b> Chịu trách nhiệm giao tiếp với thế giới bên ngoài (gọi REST API qua <code>http</code>, truy vấn cơ sở dữ liệu SQLite, đọc cache SharedPreferences). Bọc bằng <b>Safe Execution Wrapper</b> với khối <code>try-catch</code> tập trung để chống sập ứng dụng.</li>\n  <li><b>ViewModel (Logic Layer):</b> Kế thừa <code>ChangeNotifier</code>, nắm giữ trạng thái giao diện (State: Loading, Success, Error). Tiếp nhận yêu cầu từ View, gọi Service xử lý, cập nhật biến state và gọi <code>notifyListeners()</code>.</li>\n  <li><b>View (UI Layer):</b> Các widget Flutter thuần túy. Chỉ đảm nhận 2 nhiệm vụ: (1) Hiển thị dữ liệu từ ViewModel thông qua <code>context.watch()</code> hoặc <code>Consumer</code>; (2) Chuyển tiếp hành vi bấm nút của người dùng cho ViewModel thông qua <code>context.read()</code>.</li>\n  <li><b>Quy tắc 3 trạng thái bất đồng bộ:</b> Tầng View luôn phải xử lý mượt mà 3 trạng thái: <b>Loading</b> (hiển thị vòng xoay đang tải), <b>Success</b> (hiển thị danh sách dữ liệu), và <b>Error</b> (hiển thị thông báo thân thiện kèm nút Thử lại - Retry).</li>\n</ul>\n\n<h3>5. Tối ưu với Selector, FutureBuilder & Safe Execution Wrapper</h3>\n<ul>\n  <li><b><code>Selector&lt;ViewModel, FieldType&gt;</code>:</b> Lọc chính xác một trường dữ liệu cụ thể từ Provider; Widget chỉ rebuild khi giá trị trường được chọn thay đổi (tối ưu hơn <code>Consumer</code> khi ViewModel chứa nhiều trường).</li>\n  <li><b><code>MultiProvider</code>:</b> Khai báo gọn nhiều Provider ở tầng gốc ứng dụng mà không bị lồng nhiều cấp ngoặc sâu.</li>\n  <li><b><code>FutureBuilder&lt;T&gt;</code>:</b> Tự động lắng nghe trạng thái của một <code>Future</code> thông qua <code>AsyncSnapshot</code> (<code>ConnectionState.waiting</code>, <code>hasError</code>, <code>hasData</code>). Lưu ý khởi tạo biến <code>Future</code> trong <code>initState()</code> chứ không gọi trực tiếp hàm fetch bên trong <code>build()</code>.</li>\n  <li><b>Safe Execution Wrapper & Custom Exception:</b> Bao bọc các lệnh gọi API/Database ở tầng Service trong một hàm an toàn chung (<code>try - on TimeoutException / SocketException - catch</code>) và ném ra Custom Exception có thông điệp rõ ràng cho tầng ViewModel xử lý.</li>\n</ul>\n"
+      "content": "\n<h3>1. Cơ sở quản lý trạng thái và cập nhật giao diện</h3>\n<ul>\n  <li><b>State &amp; Giao diện:</b> <b>State</b> là dữ liệu có thể thay đổi theo thời gian và quyết định giao diện hiển thị (triết lý <code>UI = f(State)</code>). Khi state đổi, Flutter gọi lại <code>build()</code> để vẽ giao diện mới.</li>\n  <li><b><code>StatelessWidget</code> vs <code>StatefulWidget</code> &amp; Vòng đời <code>State</code>:</b>\n    <ul>\n      <li><code>initState()</code>: chạy một lần khi tạo <code>State</code> (khởi tạo dữ liệu, controller, lắng nghe ban đầu).</li>\n      <li><code>build()</code>: dựng giao diện, chạy lại mỗi khi <code>setState()</code> được gọi hoặc cấu hình thay đổi.</li>\n      <li><code>dispose()</code>: chạy một lần trước khi hủy <code>State</code> để dọn dẹp tài nguyên.</li>\n    </ul>\n  </li>\n  <li><b><code>setState()</code>:</b> Thông báo cho Flutter biết trạng thái nội bộ đã thay đổi để lên lịch chạy lại <code>build()</code>.</li>\n  <li><b>Trạng thái cục bộ vs Trạng thái chia sẻ:</b> Trạng thái chỉ dùng trong 1 widget (vd tab đang chọn, trạng thái hiện/ẩn mật khẩu) nên giữ cục bộ bằng <code>setState()</code>; trạng thái nhiều màn hình cùng dùng (vd giỏ hàng, thông tin đăng nhập, theme) cần được chia sẻ.</li>\n</ul>\n\n<h3>2. Chia sẻ trạng thái giữa các widget</h3>\n<ul>\n  <li><b>Constructor &amp; Callback:</b> Widget cha truyền dữ liệu xuống con qua constructor và nhận thay đổi từ con qua hàm callback.</li>\n  <li><b>Vấn đề Prop Drilling:</b> Khi cây widget sâu, việc truyền dữ liệu/callback qua nhiều tầng widget trung gian không thực sự dùng đến dữ liệu đó làm mã rườm rà, khó bảo trì.</li>\n  <li><b>Nguyên tắc xác định nơi sở hữu trạng thái:</b> Đặt trạng thái tại <b>widget cha chung gần nhất</b> của các widget cần dùng (Lifting State Up), hoặc đưa ra tầng quản lý trạng thái dùng chung nếu cần truy cập rộng khắp ứng dụng.</li>\n  <li><b>Các cơ chế chia sẻ phổ biến trong Flutter:</b>\n    <ul>\n      <li><code>InheritedWidget</code>: cơ chế nền tảng của Flutter cho phép các widget con bên dưới truy cập dữ liệu từ trên xuống mà không phải truyền thủ công qua từng tầng.</li>\n      <li><code>ValueNotifier</code>: lưu một giá trị đơn giản và tự thông báo tới listener (thường dùng với <code>ValueListenableBuilder</code>) khi giá trị đổi.</li>\n      <li><code>ChangeNotifier</code>: lớp quản lý trạng thái phức tạp hơn nhiều trường dữ liệu, thông báo cập nhật qua <code>notifyListeners()</code>.</li>\n    </ul>\n  </li>\n</ul>\n\n<h3>3. Quản lý trạng thái với Provider và ChangeNotifier</h3>\n<ul>\n  <li><b><code>ChangeNotifier</code>:</b> Chứa dữ liệu trạng thái và các phương thức xử lý nghiệp vụ; sau khi cập nhật trạng thái thì gọi <b><code>notifyListeners()</code></b> để báo cho các widget đang lắng nghe.</li>\n  <li><b><code>ChangeNotifierProvider</code>:</b> Cung cấp một thể hiện của <code>ChangeNotifier</code> xuống cây widget con (và tự động quản lý vòng đời/<code>dispose()</code> của nó).</li>\n  <li><b>Cách đọc &amp; lắng nghe dữ liệu:</b>\n    <ul>\n      <li><b><code>context.watch&lt;T&gt;()</code>:</b> Đọc dữ liệu và <b>đăng ký rebuild</b> widget khi dữ liệu thay đổi — chỉ dùng bên trong <code>build()</code>.</li>\n      <li><b><code>context.read&lt;T&gt;()</code>:</b> Chỉ đọc tham chiếu để gọi phương thức hành động, <b>không đăng ký rebuild</b> — dùng trong callback như <code>onPressed</code>.</li>\n      <li><b><code>Consumer&lt;T&gt;</code>:</b> Bọc đúng phần giao diện nhỏ cần cập nhật lại để giảm phạm vi rebuild không cần thiết.</li>\n    </ul>\n  </li>\n  <li><b>Lợi ích:</b> Tách biệt rõ giao diện (Widget), trạng thái và logic nghiệp vụ giúp mã sạch, dễ kiểm thử và dễ mở rộng.</li>\n</ul>\n"
+    },
+    "c11": {
+      "title": "Flutter (Phần 4): Bất đồng bộ (StreamBuilder), Isolate (compute) & Kiến trúc MVVM",
+      "objectives": [
+        "Vận dụng Future, async/await, StreamController và StreamBuilder để cập nhật giao diện theo luồng dữ liệu, kèm cơ chế cancel/dispose tránh rò rỉ bộ nhớ",
+        "Hiểu khái niệm nghẽn luồng giao diện (UI Jank/Freeze) trên Main Thread và cách dùng hàm compute() với Isolate cho tác vụ nặng",
+        "Nắm cấu trúc kiến trúc MVVM (Model, View, ViewModel), luồng dữ liệu một chiều (Unidirectional Data Flow) và tách biệt tầng Network Service (http/dio)",
+        "Hiểu cách liên kết View – ViewModel và cập nhật giao diện bằng ChangeNotifier / ListenableBuilder hoặc Provider cơ bản"
+      ],
+      "content": "\n<h3>1. Lập trình Bất đồng bộ với Future &amp; Stream trong Flutter</h3>\n<ul>\n  <li><b><code>Future</code> &amp; <code>async</code>/<code>await</code>:</b> Xử lý tác vụ chờ một lần (như tải dữ liệu API, đọc tệp) mà không chặn luồng chính.</li>\n  <li><b>Luồng dữ liệu liên tục với <code>Stream</code> &amp; <code>StreamBuilder</code>:</b>\n    <ul>\n      <li>Dùng <code>StreamController</code> để phát dữ liệu liên tục (<code>add()</code>, <code>addError()</code>, <code>close()</code>).</li>\n      <li>Dùng widget <b><code>StreamBuilder</code></b> để tự động lắng nghe <code>Stream</code> và dựng lại giao diện dựa trên <code>AsyncSnapshot</code> (đang chờ, có dữ liệu, có lỗi).</li>\n    </ul>\n  </li>\n  <li><b>Cơ chế dọn dẹp chống Memory Leak:</b> Khi widget bị hủy (trong hàm <code>dispose()</code>), bắt buộc gọi <code>subscription.cancel()</code> đối với <code>StreamSubscription</code> và <code>controller.close()</code> đối với <code>StreamController</code> để tránh rò rỉ bộ nhớ.</li>\n</ul>\n\n<h3>2. Xử lý tác vụ nặng với Isolate (Hàm <code>compute</code>)</h3>\n<ul>\n  <li><b>Nghẽn luồng giao diện (UI Jank / Freeze):</b> Dart chạy giao diện trên một luồng chính (Main Thread / UI Isolate). Nếu chạy tác vụ tính toán nặng (parse JSON rất lớn, xử lý ảnh, tính toán phức tạp) trực tiếp trên Main Thread, khung hình sẽ bị khựng (jank) hoặc đơ giao diện (freeze).</li>\n  <li><b>Giải pháp đơn giản với <code>compute()</code>:</b> Hàm <code>compute(heavyFunction, input)</code> của Flutter tự động tạo một <b>Isolate</b> nền độc lập để thực thi tác vụ nặng rồi trả kết quả về dưới dạng <code>Future</code>, giữ cho giao diện luôn mượt mà. (Hàm truyền vào <code>compute</code> cần là hàm top-level hoặc <code>static</code>.)</li>\n</ul>\n\n<h3>3. Kiến trúc ứng dụng Flutter — Mô hình MVVM &amp; Quản lý trạng thái tách biệt</h3>\n<ul>\n  <li><b>Phân tách 3 thành phần MVVM:</b>\n    <ul>\n      <li><b>Model:</b> Định nghĩa cấu trúc dữ liệu nghiệp vụ và logic chuyển đổi dữ liệu (như <code>fromJson</code> / <code>toJson</code>).</li>\n      <li><b>View:</b> Các widget hiển thị giao diện và chuyển tiếp thao tác người dùng sang ViewModel, không chứa logic gọi API hay xử lý nghiệp vụ phức tạp.</li>\n      <li><b>ViewModel:</b> Nắm giữ trạng thái màn hình (loading, dữ liệu, lỗi), điều phối logic nghiệp vụ và gọi tầng dịch vụ để lấy dữ liệu.</li>\n    </ul>\n  </li>\n  <li><b>Luồng dữ liệu một chiều (Unidirectional Data Flow):</b> <b>Người dùng tương tác (View) → ViewModel xử lý logic &amp; cập nhật state → View tự động cập nhật giao diện</b>. Luồng rõ ràng giúp dễ theo dõi và ít lỗi trạng thái.</li>\n  <li><b>Tách biệt tầng Dịch vụ Mạng (Network Service):</b> Đóng gói các lệnh gọi REST API bằng <code>http</code> hoặc <code>dio</code> vào lớp Service độc lập, không phụ thuộc vào <code>BuildContext</code> hay widget để dễ tái sử dụng và viết kiểm thử.</li>\n  <li><b>Liên kết View – ViewModel:</b> ViewModel kế thừa <code>ChangeNotifier</code> và gọi <code>notifyListeners()</code> khi state đổi; View lắng nghe bằng <b><code>ListenableBuilder</code></b> hoặc <b><code>Provider</code></b> cơ bản (<code>Consumer</code> / <code>context.watch</code>) để tự động cập nhật giao diện.</li>\n</ul>\n"
     }
   },
   "questions": [
@@ -3860,1836 +3862,1678 @@ const APP_DATA = {
       "syntax": false
     },
     {
-      "id": "c9_35",
+      "id": "fl1_1",
       "cat": "c8",
-      "question": "Khác biệt kiến trúc CỐT TỬ về cơ chế dựng giao diện (UI Rendering) giữa Flutter và React Native là gì?",
+      "question": "Trong Flutter, giao diện người dùng được tổ chức theo cấu trúc nào?",
       "options": [
-        "Flutter chạy bên trong WebView, còn React Native chạy mã máy native",
-        "React Native sử dụng JavaScript Bridge để điều khiển các widget Native của hệ điều hành, trong khi Flutter sở hữu engine đồ họa riêng (Skia/Impeller) tự vẽ trực tiếp từng pixel lên canvas mà không dùng Bridge",
-        "Flutter chỉ hỗ trợ nền tảng Web, còn React Native chỉ chạy trên Android",
-        "React Native không dùng JavaScript mà dùng ngôn ngữ Dart"
-      ],
-      "answer": 1,
-      "explain": "React Native phải gửi dữ liệu JSON qua tầng JavaScript Bridge trung gian để yêu cầu các widget Native của HĐH vẽ giao diện (gây nghẽn cổ chai khi scroll nhanh). Ngược lại, Flutter mang theo engine đồ họa riêng (Skia hoặc Impeller) tự vẽ thẳng lên Canvas ở tầng mã máy, loại bỏ hoàn toàn Bridge và đạt độ mượt mà cao.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c9_m2",
-      "cat": "c8",
-      "question": "Những phát biểu nào sau đây ĐÚNG về cơ chế biên dịch JIT và AOT trong hệ sinh thái Flutter?",
-      "options": [
-        "JIT (Just-In-Time) được kích hoạt trong chế độ Debug để cung cấp khả năng Stateful Hot Reload và Hot Restart tức thì",
-        "AOT (Ahead-Of-Time) được dùng trong chế độ Release để biên dịch mã nguồn Dart trực tiếp thành mã máy ARM/x86 gốc",
-        "Ứng dụng biên dịch bằng AOT trong chế độ Release có tốc độ khởi động nhanh hơn và kích thước tối ưu hơn hẳn bản Debug JIT",
-        "Chế độ Release vẫn giữ lại toàn bộ Dart VM service và cho phép kết nối DevTools để Hot Reload từ xa"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "JIT dùng cho Debug hỗ trợ Hot Reload; AOT dùng cho Release biên dịch trực tiếp ra mã nhị phân ARM/x86 cho hiệu năng cao nhất. Trong Release mode, toàn bộ VM debugging services và JIT compiler bị vô hiệu hóa hoàn toàn, không thể Hot Reload.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c9_t1",
-      "cat": "c8",
-      "question": "Kiến trúc tổng thể của Flutter được tổ chức theo 3 tầng (Layers) từ trên xuống dưới gồm những tầng nào?",
-      "options": [
-        "Framework (Dart) -> Engine (C/C++, Skia/Impeller, Dart VM) -> Embedder (Mã nhúng riêng của Android/iOS/Desktop)",
-        "HTML/CSS -> JavaScript Bridge -> Native OEM Views",
-        "Database -> Controller -> View",
-        "JVM -> Dalvik -> Kernel"
+        "Cây các thành phần lồng nhau gọi là Widget Tree",
+        "Danh sách phẳng các tệp HTML và CSS tách rời",
+        "Bảng cơ sở dữ liệu quan hệ giữa các màn hình",
+        "Các đoạn mã vẽ từng pixel thủ công không có thành phần con"
       ],
       "answer": 0,
-      "explain": "Flutter gồm 3 tầng phân cấp rõ ràng: (1) Framework viết bằng Dart (Widgets, Material, Cupertino, Rendering); (2) Engine viết bằng C/C++ (đồ họa Skia/Impeller, Dart Runtime, Text layout); (3) Embedder giao tiếp trực tiếp với từng hệ điều hành đích.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "Flutter xây dựng giao diện theo nguyên tắc thành phần (composition): các widget lồng nhau tạo thành Widget Tree.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c9_t2",
+      "id": "fl1_2",
       "cat": "c8",
-      "question": "Sự khác biệt bản chất nhất về cơ chế dựng giao diện (UI Rendering) giúp Flutter đạt độ nhất quán giao diện cao và mượt mà 60–120 FPS so với React Native là gì?",
+      "question": "Khi nào nên sử dụng **`StatelessWidget`** thay vì `StatefulWidget`?",
       "options": [
-        "Flutter sử dụng HTML và CSS bên trong WebView ẩn",
-        "Flutter tự sở hữu Engine đồ họa riêng (Skia / Impeller) để vẽ trực tiếp từng điểm ảnh lên Canvas của màn hình mà KHÔNG phụ thuộc vào các Native UI Components qua cầu nối JS Bridge",
-        "Flutter dịch tự động mã nguồn Dart sang mã React JavaScript",
-        "Flutter ép hệ điều hành tải thêm trình duyệt Chrome nhúng sẵn"
-      ],
-      "answer": 1,
-      "explain": "React Native (kiến trúc Bridge truyền thống) phải chuyển dữ liệu qua JS Bridge để điều khiển Native OEM Views. Flutter bỏ qua tầng OEM Widgets, tự vẽ 100% giao diện trực tiếp lên Skia/Impeller Canvas nên giao diện đồng nhất trên mọi phiên bản Android/iOS.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c9_t3",
-      "cat": "c8",
-      "question": "Trong Flutter, **Platform Channels** (như `MethodChannel`, `EventChannel`) được sử dụng để giải quyết bài toán gì?",
-      "options": [
-        "Truyền dữ liệu giữa hai Widget con trong cùng màn hình",
-        "Cho phép mã nguồn Dart giao tiếp bất đồng bộ hai chiều với mã Native của hệ điều hành (Kotlin/Java trên Android, Swift/Obj-C trên iOS) để gọi phần cứng hoặc SDK gốc",
-        "Tăng tốc độ tải trang web trên Internet",
-        "Biên dịch code Flutter sang mã WebAssembly"
-      ],
-      "answer": 1,
-      "explain": "Khi cần dùng cảm biến, Bluetooth, camera chuyên sâu hoặc SDK thanh toán của riêng Android/iOS chưa có plugin sẵn, Flutter dùng Platform Channels gửi nhận thông điệp giữa Dart và tầng Native.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c9_t4",
-      "cat": "c8",
-      "question": "Phân biệt chính xác hai cơ chế phát triển nhanh trên Flutter: **Stateful Hot Reload** và **Hot Restart**?",
-      "options": [
-        "Hot Reload nạp code mới vào Dart VM trong chưa tới 1 giây và GIỮ NGUYÊN State hiện tại của ứng dụng; Hot Restart khởi động lại toàn bộ ứng dụng từ `main()` và ĐẶT LẠI (mất) toàn bộ State về ban đầu",
-        "Hot Reload làm mất toàn bộ dữ liệu đang nhập trên màn hình",
-        "Hot Restart hoạt động ngay cả trên file APK/IPA bản Release ngoài thực tế",
-        "Không có sự khác biệt nào giữa hai thao tác này"
+        "Khi widget chỉ hiển thị giao diện dựa trên dữ liệu truyền vào và không cần tự thay đổi trạng thái nội bộ",
+        "Khi widget cần gọi `setState()` liên tục mỗi giây",
+        "Khi widget cần quản lý `TextEditingController` và `AnimationController`",
+        "Chỉ dùng cho màn hình có danh sách dài hơn 1000 mục"
       ],
       "answer": 0,
-      "explain": "Hot Reload (nhờ JIT compiler ở Debug mode) chỉ tiêm mã nguồn cập nhật vào Dart VM và gọi lại `build()`, giữ nguyên trạng thái đang chạy (State). Khi sửa biến toàn cục, sửa `main()` hoặc `initState()`, lập trình viên cần dùng Hot Restart.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "`StatelessWidget` phù hợp cho phần giao diện tĩnh không lưu trạng thái thay đổi bên trong; nếu cần quản lý trạng thái thay đổi theo tương tác thì dùng `StatefulWidget`.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c9_t6",
+      "id": "fl1_3",
       "cat": "c8",
-      "question": "Những tầng thành phần nào sau đây nằm trong **Tầng Framework (viết bằng ngôn ngữ Dart)** của kiến trúc Flutter?",
+      "question": "Để tạo một khoảng trống (spacing) đơn giản giữa hai widget trong `Column` hoặc `Row`, widget nào nhẹ và thường được ưu tiên nhất?",
       "options": [
-        "Thư viện thiết kế Material Design và Cupertino (iOS style)",
-        "Hệ thống Widgets, Gestures (cử chỉ) và Animation",
-        "Tầng Rendering (quản lý bố cục, cây RenderObject)",
-        "Bộ máy đồ họa C++ Skia / Impeller và Dart VM"
+        "`SizedBox` (ví dụ `SizedBox(height: 12)`)",
+        "`Scaffold`",
+        "`Stack`",
+        "`Navigator`"
+      ],
+      "answer": 0,
+      "explain": "`SizedBox` rất gọn nhẹ để đặt kích thước cố định hoặc tạo khoảng cách giữa các phần tử trong `Row`/`Column`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_4",
+      "cat": "c8",
+      "question": "Sự khác nhau cơ bản về vai trò giữa **`Padding`** và **`Container`** trong Flutter là gì?",
+      "options": [
+        "`Padding` chuyên dùng để tạo khoảng đệm quanh widget con; `Container` là khung đa năng hỗ trợ thêm màu nền, viền, bo góc, kích thước và margin",
+        "`Padding` chỉ dùng được trong `Row`, còn `Container` chỉ dùng trong `Column`",
+        "`Container` không thể chứa widget con, còn `Padding` chứa được nhiều widget con",
+        "Hai widget này hoàn toàn giống nhau về mọi thuộc tính"
+      ],
+      "answer": 0,
+      "explain": "`Padding` làm đúng một nhiệm vụ là tạo khoảng đệm; `Container` tổng hợp nhiều chức năng trang trí và định kích thước.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_5",
+      "cat": "c8",
+      "question": "Lợi ích lớn nhất của việc tách một màn hình phức tạp thành nhiều **widget con nhỏ** là gì?",
+      "options": [
+        "Tăng khả năng tái sử dụng, giúp mã giao diện dễ đọc và dễ bảo trì hơn",
+        "Bắt buộc mọi widget con đều phải dùng `StatefulWidget`",
+        "Loại bỏ hoàn toàn nhu cầu dùng `Row` và `Column`",
+        "Giúp ứng dụng không cần biên dịch mã Dart"
+      ],
+      "answer": 0,
+      "explain": "Chia nhỏ giao diện thành các widget độc lập giúp tái sử dụng ở nhiều nơi, dễ đọc và dễ sửa đổi.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_6",
+      "cat": "c8",
+      "question": "Trong Flutter, **Main Axis (trục chính)** và **Cross Axis (trục phụ)** của **`Row`** lần lượt là hai hướng nào?",
+      "options": [
+        "Main Axis là trục ngang, Cross Axis là trục dọc",
+        "Main Axis là trục dọc, Cross Axis là trục ngang",
+        "Cả Main Axis và Cross Axis đều là trục ngang",
+        "Main Axis luôn là trục chiều sâu Z"
+      ],
+      "answer": 0,
+      "explain": "Với `Row` (xếp ngang): Main Axis là trục ngang và Cross Axis là trục dọc. Ngược lại, với `Column`: Main Axis là trục dọc và Cross Axis là trục ngang.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_7",
+      "cat": "c8",
+      "question": "Điểm khác biệt chính giữa **`Expanded`** và **`Flexible`** khi đặt bên trong `Row` hoặc `Column` là gì?",
+      "options": [
+        "`Expanded` buộc widget con lấp đầy toàn bộ phần không gian được chia; `Flexible` cho phép widget con có kích thước nhỏ hơn hoặc tối đa bằng phần không gian được chia",
+        "`Flexible` chỉ dùng trong `Row`, còn `Expanded` chỉ dùng trong `Column`",
+        "`Expanded` xếp chồng các widget lên nhau, còn `Flexible` tạo khoảng trống",
+        "`Flexible` không hỗ trợ thuộc tính `flex`"
+      ],
+      "answer": 0,
+      "explain": "`Expanded` tương đương `Flexible(fit: FlexFit.tight)` — ép con chiếm hết không gian được cấp, còn `Flexible` mặc định là `loose` nên con chỉ chiếm vừa đủ kích thước của nó.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_8",
+      "cat": "c8",
+      "question": "Khi muốn đặt một nhãn giảm giá nhỏ đè lên góc trên bên phải của một tấm ảnh sản phẩm, cặp widget nào phù hợp nhất?",
+      "options": [
+        "`Row` và `SizedBox`",
+        "`Stack` và `Positioned`",
+        "`Column` và `Padding`",
+        "`SingleChildScrollView` và `Expanded`"
+      ],
+      "answer": 1,
+      "explain": "`Stack` cho phép xếp chồng các widget lên nhau, kết hợp với `Positioned(top: ..., right: ...)` để định vị chính xác theo các cạnh.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_9",
+      "cat": "c8",
+      "question": "Nguyên nhân phổ biến nhất gây ra lỗi **Overflow** (dải sọc vàng đen) trong `Row` hoặc `Column` là gì?",
+      "options": [
+        "Tổng kích thước nội dung các widget con vượt quá không gian khả dụng của `Row`/`Column` (hoặc bị bàn phím ảo thu hẹp chiều cao)",
+        "Đặt quá nhiều comment trong mã Dart",
+        "Dùng `StatelessWidget` thay vì `StatefulWidget`",
+        "Sử dụng màu chữ quá nhạt"
+      ],
+      "answer": 0,
+      "explain": "Overflow xảy ra khi kích thước con vượt quá ràng buộc không gian của cha (ví dụ chuỗi `Text` quá dài trong `Row`, hoặc `Column` không cuộn được khi bàn phím hiện lên).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_10",
+      "cat": "c8",
+      "question": "Trong một `Row` chứa một biểu tượng và một đoạn `Text` rất dài bị tràn ngang (overflow), cách xử lý đơn giản và chuẩn nhất là gì?",
+      "options": [
+        "Bọc widget `Text` bằng `Expanded` (hoặc `Flexible`) để văn bản tự động gói trong phần chiều rộng còn lại",
+        "Đổi `Row` thành `Stack`",
+        "Xóa bỏ thuộc tính `padding` của toàn ứng dụng",
+        "Tăng cỡ chữ của `Text` lên gấp đôi"
+      ],
+      "answer": 0,
+      "explain": "Bọc `Text` bằng `Expanded` trong `Row` giúp giới hạn độ rộng của `Text` vào phần không gian còn dư và tự xuống dòng hoặc cắt gọn bằng `overflow: TextOverflow.ellipsis`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_11",
+      "cat": "c8",
+      "question": "Sự khác nhau cơ bản giữa **Responsive Design** và **Adaptive Design** trong Flutter là gì?",
+      "options": [
+        "Responsive điều chỉnh bố cục/kích thước linh hoạt theo độ rộng màn hình; Adaptive thích nghi hành vi, điều hướng và phương thức nhập liệu phù hợp từng thiết bị/nền tảng",
+        "Responsive chỉ dùng cho Android; Adaptive chỉ dùng cho iOS",
+        "Responsive dùng cho văn bản; Adaptive chỉ dùng cho hình ảnh",
+        "Hai khái niệm này trái ngược nhau và không thể kết hợp trong cùng một ứng dụng"
+      ],
+      "answer": 0,
+      "explain": "Responsive tập trung co giãn/thay đổi bố cục theo kích thước màn hình; Adaptive tập trung thích nghi tương tác, điều hướng và quy ước nền tảng (cảm ứng vs chuột/bàn phím, iOS vs Android).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_12",
+      "cat": "c8",
+      "question": "Điểm khác biệt quan trọng giữa **`MediaQuery`** và **`LayoutBuilder`** khi thiết kế giao diện responsive là gì?",
+      "options": [
+        "`MediaQuery` cung cấp kích thước toàn màn hình/cửa sổ ứng dụng; `LayoutBuilder` cung cấp ràng buộc kích thước (`BoxConstraints`) thực tế của widget cha trực tiếp",
+        "`MediaQuery` chỉ chạy trên Web; `LayoutBuilder` chỉ chạy trên Android",
+        "`LayoutBuilder` không đọc được chiều rộng (`maxWidth`)",
+        "`MediaQuery` chỉ dùng để phát âm thanh và video"
+      ],
+      "answer": 0,
+      "explain": "`MediaQuery.of(context).size` trả về kích thước toàn màn hình, còn `LayoutBuilder` cho biết không gian thực tế mà vùng chứa cha cấp cho widget con (rất hữu ích cho widget tái sử dụng).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_13",
+      "cat": "c8",
+      "question": "Khái niệm **Breakpoint** trong thiết kế Responsive UI dùng để làm gì?",
+      "options": [
+        "Đặt điểm dừng gỡ lỗi (debug) trong VS Code",
+        "Các mốc ngưỡng kích thước màn hình (vd Mobile / Tablet / Desktop) để quyết định thay đổi cấu trúc bố cục như số cột hoặc thanh điều hướng",
+        "Ngắt kết nối mạng khi ứng dụng chạy nền",
+        "Chia nhỏ tệp dữ liệu JSON thành nhiều dòng"
+      ],
+      "answer": 1,
+      "explain": "Breakpoint là các ngưỡng độ rộng (ví dụ < 600px là Mobile, 600–1024px là Tablet, > 1024px là Desktop) dùng để chuyển đổi bố cục hợp lý.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_14",
+      "cat": "c8",
+      "question": "Khi thiết kế ứng dụng Adaptive chạy trên cả điện thoại (cảm ứng) và máy tính (chuột, bàn phím), nguyên tắc nào sau đây là hợp lý?",
+      "options": [
+        "Bố trí điều hướng phù hợp (vd thanh dưới ở mobile, thanh bên ở màn hình rộng) và hỗ trợ thêm tương tác chuột/bàn phím (hover, phím tắt, focus)",
+        "Luôn khóa cố định giao diện ở độ rộng 360px kể cả trên màn hình desktop lớn",
+        "Ẩn toàn bộ nút bấm khi người dùng dùng chuột",
+        "Bắt buộc người dùng desktop phải xoay màn hình dọc"
+      ],
+      "answer": 0,
+      "explain": "Adaptive UI cân nhắc cả kích thước màn hình lẫn phương thức nhập liệu (cảm ứng vs chuột/bàn phím) để tối ưu trải nghiệm từng thiết bị.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_15",
+      "cat": "c8",
+      "question": "Khi một thẻ (card) có thể được đặt ở cả cột hẹp (sidebar) lẫn vùng nội dung rộng, công cụ nào phù hợp hơn để thẻ tự điều chỉnh bố cục bên trong nó?",
+      "options": [
+        "`LayoutBuilder` vì nó dựa vào không gian thực tế của vùng cha chứa thẻ",
+        "`Navigator`",
+        "`StreamController`",
+        "`GlobalKey<FormState>`"
+      ],
+      "answer": 0,
+      "explain": "`LayoutBuilder` đọc `constraints.maxWidth` của chính vùng chứa cha thay vì độ rộng toàn màn hình, giúp component tái sử dụng tự thích nghi chính xác.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_16",
+      "cat": "c8",
+      "question": "Hai bộ ngôn ngữ thiết kế tích hợp sẵn trong Flutter dùng cho phong cách Android và phong cách iOS lần lượt là gì?",
+      "options": [
+        "Material Design và Cupertino",
+        "Bootstrap và Tailwind",
+        "Fluent UI và GTK",
+        "HTML5 và SwiftUI"
+      ],
+      "answer": 0,
+      "explain": "Flutter cung cấp sẵn thư viện `material.dart` (Material Design của Google) và `cupertino.dart` (phong cách thiết kế của Apple/iOS).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_17",
+      "cat": "c8",
+      "question": "Vai trò chính của widget **`Scaffold`** trong ứng dụng Material Design là gì?",
+      "options": [
+        "Cung cấp bộ khung bố cục cơ bản cho một màn hình như `AppBar`, `body`, `floatingActionButton`, `drawer`, `bottomNavigationBar`",
+        "Dùng để gửi yêu cầu HTTP lên máy chủ",
+        "Dùng để lưu trữ biến toàn cục của ứng dụng",
+        "Dùng để biên dịch mã Dart sang mã máy"
+      ],
+      "answer": 0,
+      "explain": "`Scaffold` dựng khung cấu trúc chuẩn cho màn hình Material (thanh tiêu đề `AppBar`, vùng nội dung `body`, nút nổi, thanh điều hướng dưới...).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_18",
+      "cat": "c8",
+      "question": "Quản lý màu sắc và kiểu chữ tập trung thông qua **`ThemeData`** (`ColorScheme`, `TextTheme`) mang lại lợi ích gì?",
+      "options": [
+        "Đảm bảo tính nhất quán về màu sắc, phông chữ trên toàn ứng dụng và dễ dàng thay đổi giao diện (như đổi màu thương hiệu hoặc Light/Dark mode)",
+        "Tự động tạo cơ sở dữ liệu lưu người dùng",
+        "Loại bỏ hoàn toàn lỗi Overflow trong `Row`",
+        "Không cần khai báo widget `Text` nữa"
+      ],
+      "answer": 0,
+      "explain": "`ThemeData` giúp chuẩn hóa hệ thống màu và typography, giữ giao diện đồng bộ và dễ bảo trì.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_19",
+      "cat": "c8",
+      "question": "Yếu tố nào sau đây góp phần quan trọng vào **khả năng đọc (readability)** và **khả năng tiếp cận cơ bản (accessibility)** trên giao diện?",
+      "options": [
+        "Độ tương phản rõ giữa chữ và nền, cỡ chữ hợp lý và kích thước vùng chạm đủ lớn",
+        "Dùng chữ xám rất nhạt trên nền trắng với cỡ chữ 9px để hiển thị được nhiều nội dung hơn",
+        "Tắt mọi phản hồi khi người dùng bấm nút",
+        "Dùng 7 màu nhấn khác nhau trên cùng một thanh tiêu đề"
+      ],
+      "answer": 0,
+      "explain": "Khả năng đọc và tiếp cận cơ bản đòi hỏi độ tương phản đủ cao, phân cấp chữ rõ ràng, vùng chạm đủ rộng và hỗ trợ mô tả ngữ nghĩa khi cần.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_20",
+      "cat": "c8",
+      "question": "Trong UX, tại sao giao diện cần có **phản hồi tương tác (interaction feedback)** khi người dùng nhấn nút hoặc gửi dữ liệu?",
+      "options": [
+        "Giúp người dùng nhận biết thao tác của mình đã được hệ thống tiếp nhận (vd hiệu ứng chạm, trạng thái đang tải, thông báo kết quả)",
+        "Chỉ để làm tăng dung lượng ứng dụng",
+        "Để ngăn người dùng quay lại màn hình trước",
+        "Để bắt buộc ứng dụng luôn chạy trên Web"
+      ],
+      "answer": 0,
+      "explain": "Phản hồi tương tác kịp thời (hiệu ứng chạm, vòng chờ loading, thông báo thành công/lỗi) giúp người dùng an tâm và tránh bấm lặp nhiều lần.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_21",
+      "cat": "c8",
+      "question": "Khi sử dụng `Column`, thuộc tính nào dùng để căn chỉnh các widget con theo **chiều ngang**?",
+      "options": [
+        "`crossAxisAlignment`",
+        "`mainAxisAlignment`",
+        "`mainAxisSize`",
+        "`verticalDirection`"
+      ],
+      "answer": 0,
+      "explain": "Với `Column`, trục chính (Main Axis) là chiều dọc, nên trục phụ (Cross Axis) là chiều ngang → dùng `crossAxisAlignment`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_m1",
+      "cat": "c8",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **Widget Tree và các widget bố cục cơ bản** trong Flutter?",
+      "options": [
+        "Giao diện Flutter được xây dựng bằng cách kết hợp các widget nhỏ thành Widget Tree",
+        "`Row` sắp xếp các widget con theo chiều ngang; `Column` sắp xếp theo chiều dọc",
+        "`Padding` dùng để tạo khoảng đệm, `SizedBox` thường dùng để đặt kích thước cố định hoặc tạo khoảng trống",
+        "`StatelessWidget` luôn bắt buộc phải chứa phương thức `setState()`"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "Material, Cupertino, Widgets, Animation, Gestures, Rendering và Foundation đều thuộc tầng **Framework (Dart)**. Còn Skia/Impeller và Dart VM (C/C++) nằm ở tầng **Engine** bên dưới.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "`StatelessWidget` không có đối tượng `State` nên không có `setState()`; ba phát biểu đầu hoàn toàn chính xác.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c9_k1",
+      "id": "fl1_m2",
       "cat": "c8",
-      "question": "So với cách sử dụng `ListView(children: [...])`, tại sao `ListView.builder` lại được coi là giải pháp tiêu chuẩn về kỹ thuật hiệu năng cho danh sách lớn?",
+      "question": "Những thuộc tính trang trí/bố cục nào thường được hỗ trợ bởi widget **`Container`**?",
       "options": [
-        "Áp dụng cơ chế Lazy Rendering (chỉ khởi tạo, layout và vẽ các phần tử đang nằm trong khung nhìn Viewport, đồng thời tái sử dụng/thu hồi khi cuộn qua)",
-        "Tự động tải trước toàn bộ dữ liệu từ server ngay khi mở app",
-        "Tự động nén kích thước mọi hình ảnh trong danh sách",
-        "Chuyển toàn bộ giao diện danh sách sang chạy trên WebView"
-      ],
-      "answer": [
-        0
-      ],
-      "explain": "`ListView(children: [...])` dựng đồng loạt toàn bộ nghìn widget trong RAM ngay lập tức gây giật lag/OOM; `ListView.builder` áp dụng Lazy Rendering nên mức tiêu thụ bộ nhớ giữ ổn định bất kể danh sách dài bao nhiêu.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c9_fl_m1",
-      "cat": "c8",
-      "question": "Kiến trúc 3 tầng của Flutter (`Framework`, `Engine`, `Embedder`) có những đặc điểm nào sau đây?",
-      "options": [
-        "Tầng `Framework` viết bằng Dart, cung cấp Widgets, Material, Cupertino, Animation và Gestures",
-        "Tầng `Engine` viết bằng C/C++, chứa bộ máy đồ họa Skia/Impeller và Dart VM Runtime",
-        "Tầng `Embedder` là lớp nhúng riêng theo từng hệ điều hành (Android, iOS, Desktop, Web) cấp Canvas và vòng lặp sự kiện",
-        "Tầng `Framework` dịch toàn bộ giao diện thành các thẻ HTML/CSS chạy bên trong WebView"
+        "Khoảng đệm bên trong (`padding`) và lề bên ngoài (`margin`)",
+        "Kích thước (`width`, `height`) và căn chỉnh (`alignment`)",
+        "Màu nền, viền và bo góc (thông qua `color` hoặc `decoration: BoxDecoration(...)`)",
+        "Quản lý ngăn xếp điều hướng nhiều màn hình thay cho `Navigator`"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "Flutter gồm 3 tầng: Framework (Dart) -> Engine (C/C++ Skia/Impeller + Dart VM) -> Embedder (Platform-specific). Flutter không chạy giao diện trên WebView.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "`Container` hỗ trợ `padding`, `margin`, `width`/`height`, `alignment`, màu nền/viền/bo góc; điều hướng là vai trò của `Navigator`.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c9_fl_m2",
+      "id": "fl1_m3",
       "cat": "c8",
-      "question": "Những đặc điểm kỹ thuật nào giải thích tại sao Flutter đạt hiệu năng cao (60–120 FPS) và đồng nhất giao diện trên nhiều hệ điều hành?",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **Main Axis và Cross Axis**?",
       "options": [
-        "Tự vẽ trực tiếp từng điểm ảnh lên Canvas bằng Engine đồ họa riêng (Skia/Impeller) thay vì phụ thuộc vào OEM Native Views",
-        "Không phải đi qua cầu nối tuần tự hóa JSON (JS Bridge) mỗi khi cập nhật giao diện",
-        "Khi phát hành (Release), mã nguồn Dart được biên dịch AOT trực tiếp sang mã máy nhị phân gốc của thiết bị",
-        "Bắt buộc phải tải lại toàn bộ giao diện từ máy chủ đám mây mỗi lần mở màn hình"
+        "Trong `Row`: Main Axis là ngang, Cross Axis là dọc",
+        "Trong `Column`: Main Axis là dọc, Cross Axis là ngang",
+        "`mainAxisAlignment` điều khiển phân bố phần tử dọc theo trục chính (như `start`, `center`, `spaceBetween`)",
+        "Trong cả `Row` và `Column`, Main Axis luôn là chiều dọc"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "Flutter tự vẽ lên Canvas qua Skia/Impeller (bỏ qua JS Bridge và OEM Widgets) kết hợp biên dịch AOT ra mã máy gốc ở chế độ Release.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "Trục chính phụ thuộc vào hướng của widget: `Row` có trục chính ngang, `Column` có trục chính dọc.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c9_fl_m3",
+      "id": "fl1_m4",
       "cat": "c8",
-      "question": "Trong kiến trúc Flutter, `Platform Channels` (`MethodChannel`, `EventChannel`) có những đặc điểm nào sau đây?",
+      "question": "Những giải pháp nào sau đây có thể dùng để **khắc phục lỗi Overflow** trong các bố cục Flutter?",
       "options": [
-        "Cho phép mã Dart giao tiếp hai chiều với mã Native (Kotlin/Java trên Android, Swift/Obj-C trên iOS)",
-        "Hoạt động theo cơ chế truyền thông điệp bất đồng bộ để không chặn luồng giao diện UI",
-        "Được sử dụng khi cần truy cập cảm biến, phần cứng hoặc SDK gốc của hệ điều hành mà Dart chưa hỗ trợ trực tiếp",
-        "Chỉ hỗ trợ duy nhất hệ điều hành Android, không chạy được trên iOS"
+        "Bọc widget con trong `Row`/`Column` bằng `Expanded` hoặc `Flexible`",
+        "Bọc nội dung cao vượt màn hình (như biểu mẫu) bằng `SingleChildScrollView` hoặc `ListView`",
+        "Dùng `Wrap` để các phần tử tự động xuống dòng khi hết chiều ngang",
+        "Đổi tất cả widget sang `StatelessWidget` để tự động co kích thước"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "Platform Channels là cầu nối truyền thông điệp bất đồng bộ giữa Dart và Native (cả Android lẫn iOS) để khai thác tính năng phần cứng/SDK gốc.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_1",
-      "cat": "c9",
-      "question": "Trong kiến trúc dựng hình (Rendering Pipeline) của Flutter, hệ thống tổ chức giao diện dựa trên 3 cây (Three Trees) nào sau đây?",
-      "options": [
-        "Source Tree, Binary Tree và DOM Tree",
-        "Widget Tree (cấu hình bất biến), Element Tree (quản lý vòng đời) và RenderObject Tree (vẽ và tính toán layout)",
-        "HTML Tree, CSS Tree và Virtual DOM Tree",
-        "Activity Tree, Fragment Tree và View Tree"
-      ],
-      "answer": 1,
-      "explain": "Flutter sử dụng 3 cây đồng bộ: (1) Widget Tree: Cực nhẹ, bất biến (immutable), chứa cấu hình UI; (2) Element Tree: Cầu nối quản lý vòng đời và giữ trạng thái (State); (3) RenderObject Tree: Đối tượng nặng chịu trách nhiệm tính toán kích thước (Layout/Constraints) và vẽ trực tiếp lên màn hình (Painting).",
-      "trap": false,
+      "explain": "Đổi sang `StatelessWidget` không liên quan đến ràng buộc kích thước; xử lý overflow cần `Expanded`/`Flexible`, `SingleChildScrollView`/`ListView` hoặc `Wrap`.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c10_2",
-      "cat": "c9",
-      "question": "Sự khác biệt cốt lõi nhất giữa StatelessWidget và StatefulWidget trong Flutter là gì?",
+      "id": "fl1_m5",
+      "cat": "c8",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **`Expanded`, `Flexible`, `Stack` và `Positioned`**?",
       "options": [
-        "StatelessWidget chạy trên CPU, còn StatefulWidget chạy trên GPU",
-        "StatelessWidget là bất biến (không lưu giữ trạng thái thay đổi theo thời gian), trong khi StatefulWidget gắn liền với đối tượng State có thể thay đổi dữ liệu và kích hoạt vẽ lại giao diện bằng setState()",
-        "StatelessWidget chỉ dùng cho hệ điều hành Android, còn StatefulWidget dùng cho iOS",
-        "StatelessWidget có vòng đời phức tạp hơn StatefulWidget"
+        "`Expanded` và `Flexible` đều hỗ trợ thuộc tính `flex` để chia tỷ lệ không gian trong `Row`/`Column`",
+        "`Expanded` bắt buộc con lấp đầy phần không gian được cấp, còn `Flexible` cho phép con chiếm nhỏ hơn",
+        "`Stack` xếp chồng các widget lên nhau, còn `Positioned` định vị con theo các cạnh của `Stack`",
+        "`Positioned` có thể đặt trực tiếp làm con của `Row` để chia tỷ lệ cột"
       ],
-      "answer": 1,
-      "explain": "StatelessWidget là widget bất biến (immutable), một khi đã build thì không thể tự thay đổi. StatefulWidget gồm 2 phần: chính widget đó (vẫn immutable) và đối tượng State đi kèm (mutable) có thể lưu trữ trạng thái và gọi `setState()` để yêu cầu Flutter build lại giao diện.",
-      "trap": false,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`Positioned` chỉ có tác dụng khi là con của `Stack`, không dùng trong `Row`.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c10_3",
-      "cat": "c9",
-      "question": "Vòng đời (Lifecycle) chuẩn của một đối tượng State trong StatefulWidget diễn ra theo thứ tự tuần tự nào sau đây?",
+      "id": "fl1_m6",
+      "cat": "c8",
+      "question": "Những thông tin nào có thể lấy được thông qua **`MediaQuery`** khi xây dựng giao diện Responsive?",
       "options": [
-        "build() &rarr; initState() &rarr; dispose()",
-        "initState() &rarr; didChangeDependencies() &rarr; build() &rarr; didUpdateWidget() &rarr; dispose()",
-        "dispose() &rarr; initState() &rarr; build()",
-        "initState() &rarr; build() &rarr; didChangeDependencies() &rarr; setState()"
+        "Kích thước màn hình (`size.width`, `size.height`)",
+        "Hướng màn hình dọc hay ngang (`orientation`)",
+        "Vùng đệm an toàn hệ thống (`padding` cho tai thỏ/thanh trạng thái) hoặc phần bàn phím ảo (`viewInsets`)",
+        "Danh sách toàn bộ các tệp hình ảnh trong thư mục `assets/`"
       ],
-      "answer": 1,
-      "explain": "Vòng đời chuẩn của State: (1) initState(): Khởi tạo 1 lần duy nhất; (2) didChangeDependencies(): Gọi ngay sau initState hoặc khi InheritedWidget phụ thuộc thay đổi; (3) build(): Vẽ giao diện; (4) didUpdateWidget(): Gọi khi widget cha rebuild và gửi cấu hình mới; (5) dispose(): Giải phóng tài nguyên khi widget bị xóa khỏi cây.",
-      "trap": false,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`MediaQuery` cung cấp dữ liệu môi trường hiển thị như kích thước, hướng xoay, vùng an toàn (`padding`), bàn phím (`viewInsets`) và tỷ lệ chữ.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c10_4",
-      "cat": "c9",
-      "question": "Phương thức nào trong vòng đời của State CHỈ ĐƯỢC GỌI DUY NHẤT MỘT LẦN khi đối tượng State được tạo và gắn vào cây widget?",
+      "id": "fl1_m7",
+      "cat": "c8",
+      "question": "Những nguyên tắc nào thuộc về thiết kế **Responsive & Adaptive UI** tốt?",
       "options": [
-        "build()",
-        "initState()",
-        "didChangeDependencies()",
-        "setState()"
+        "Sử dụng breakpoint hợp lý để chuyển đổi bố cục giữa điện thoại, máy tính bảng và desktop",
+        "Tránh gán cứng kích thước tuyệt đối làm vỡ giao diện trên màn hình nhỏ",
+        "Cân nhắc phương thức nhập liệu khác nhau (cảm ứng trên mobile, chuột và bàn phím trên desktop)",
+        "Chỉ kiểm thử giao diện trên đúng một kích thước điện thoại duy nhất"
       ],
-      "answer": 1,
-      "explain": "Phương thức `initState()` chỉ được gọi đúng 1 lần khi đối tượng State được khởi tạo và chèn vào cây Element. Đây là nơi lý tưởng để khởi tạo controller, đăng ký Stream/Timer hoặc nạp dữ liệu ban đầu.",
-      "trap": false,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Responsive & Adaptive UI cần kiểm thử trên nhiều kích thước màn hình và tính đến phương thức nhập liệu đa dạng.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c10_5",
-      "cat": "c9",
-      "question": "Để tránh hiện tượng rò rỉ bộ nhớ (Memory Leak), các tác vụ hủy bỏ StreamSubscription, Timer hoặc giải phóng TextEditingController bắt buộc phải thực hiện trong phương thức nào?",
+      "id": "fl1_m8",
+      "cat": "c8",
+      "question": "Những thành phần nào sau đây thuộc hệ sinh thái **Material Design** trong Flutter?",
       "options": [
-        "initState()",
-        "build()",
-        "dispose()",
-        "didChangeDependencies()"
+        "`MaterialApp` và `Scaffold`",
+        "`AppBar` và `FloatingActionButton`",
+        "`ThemeData` với `ColorScheme` và `TextTheme`",
+        "`CupertinoNavigationBar` (thanh điều hướng đặc trưng iOS)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`CupertinoNavigationBar` thuộc bộ Cupertino mô phỏng iOS; ba nhóm còn lại thuộc Material Design.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_m9",
+      "cat": "c8",
+      "question": "Những nguyên tắc UX và khả năng tiếp cận cơ bản nào nên áp dụng khi thiết kế màn hình Flutter?",
+      "options": [
+        "Giữ tính nhất quán về màu sắc, kiểu chữ và khoảng cách giữa các màn hình",
+        "Cung cấp phản hồi rõ ràng khi người dùng tương tác hoặc chờ dữ liệu",
+        "Đảm bảo độ tương phản màu dễ đọc, phân cấp tiêu đề rõ ràng và vùng chạm đủ lớn",
+        "Đặt toàn bộ nội dung bằng chữ in hoa cùng một cỡ chữ để đồng bộ"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Phân cấp chữ rõ ràng (heading/body/caption), độ tương phản tốt, nhất quán và phản hồi tương tác rõ ràng là nền tảng UX tốt.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_m10",
+      "cat": "c8",
+      "question": "Khi tổ chức khoảng cách và căn chỉnh trong giao diện Flutter, những cách làm nào là hợp lý?",
+      "options": [
+        "Dùng hệ thống khoảng cách đồng nhất (vd bội số 8px: 8, 16, 24) bằng `Padding` và `SizedBox`",
+        "Kết hợp `mainAxisAlignment` và `crossAxisAlignment` trong `Row`/`Column` để căn lề gọn gàng",
+        "Tách các khối lặp lại (như thẻ thông tin, nút tùy biến) thành widget riêng để tái sử dụng",
+        "Lồng 5 lớp `Container` rỗng liên tiếp chỉ để tạo một khoảng cách 16px"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Dùng `Padding`/`SizedBox` và tách widget tái sử dụng giúp cây widget gọn gàng, sạch sẽ và nhất quán.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl1_m11",
+      "cat": "c8",
+      "question": "Khi so sánh **`Material`** và **`Cupertino`** trong thiết kế đa phong cách, những nhận định nào sau đây là ĐÚNG?",
+      "options": [
+        "Material Design là hệ thống thiết kế của Google, thường dùng làm nền tảng chung cho ứng dụng Flutter",
+        "Cupertino cung cấp các widget mang phong cách iOS (vd `CupertinoButton`, `CupertinoSwitch`)",
+        "Một ứng dụng có thể dùng widget thích ứng (như `Switch.adaptive`) để tự điều chỉnh giao diện theo nền tảng",
+        "Flutter cấm dùng bất kỳ widget Cupertino nào nếu ứng dụng chạy trên Android"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Flutter cho phép dùng Material, Cupertino hoặc các widget `.adaptive` linh hoạt trên cả Android và iOS.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_1",
+      "cat": "c9",
+      "question": "Khi cần hiển thị danh sách dài có hàng trăm hoặc hàng nghìn mục dữ liệu, widget nào nên được ưu tiên để đảm bảo hiệu năng?",
+      "options": [
+        "`ListView.builder` vì áp dụng lazy loading, chỉ dựng các mục đang hiển thị trên màn hình",
+        "`Column` bọc trong `SingleChildScrollView`",
+        "`ListView(children: [...])` dựng trước toàn bộ 1000 mục",
+        "`Stack` xếp chồng 1000 mục"
+      ],
+      "answer": 0,
+      "explain": "`ListView.builder` chỉ tạo widget cho các phần tử nằm trong vùng nhìn thấy (lazy loading), tiết kiệm RAM và giữ cuộn mượt.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_2",
+      "cat": "c9",
+      "question": "Widget **`SingleChildScrollView`** phù hợp nhất trong tình huống nào sau đây?",
+      "options": [
+        "Một màn hình ngắn có số lượng thành phần cố định (như biểu mẫu đăng ký) cần cuộn khi màn hình nhỏ hoặc bàn phím bật lên",
+        "Danh sách 10.000 sản phẩm tải từ máy chủ",
+        "Lưới ảnh cuộn vô hạn",
+        "Thay thế hoàn toàn `Navigator`"
+      ],
+      "answer": 0,
+      "explain": "`SingleChildScrollView` dựng toàn bộ nội dung con một lần nên chỉ phù hợp với màn hình có lượng nội dung vừa phải, không dùng cho danh sách rất dài.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_3",
+      "cat": "c9",
+      "question": "Để hiển thị danh sách sản phẩm theo dạng lưới nhiều cột (ví dụ 2 cột trên mobile, 4 cột trên tablet), ta sử dụng widget nào?",
+      "options": [
+        "`GridView` (ưu tiên `GridView.builder` cho dữ liệu nhiều)",
+        "`Row`",
+        "`SizedBox`",
+        "`TextFormField`"
+      ],
+      "answer": 0,
+      "explain": "`GridView` / `GridView.builder` chuyên dùng để hiển thị tập dữ liệu dạng lưới nhiều cột có thể cuộn.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_4",
+      "cat": "c9",
+      "question": "Khi đặt một `ListView` bên trong một `Column` mà không giới hạn chiều cao cho `ListView`, điều gì thường xảy ra?",
+      "options": [
+        "Lỗi ràng buộc chiều cao vô hạn (Unbounded height) vì `ListView` muốn mở rộng vô hạn trong `Column`",
+        "`ListView` tự động chuyển thành `GridView`",
+        "Ứng dụng tự ẩn tất cả phần tử trong danh sách",
+        "Không có vấn đề gì xảy ra"
+      ],
+      "answer": 0,
+      "explain": "`ListView` cần chiều cao hữu hạn khi nằm trong `Column` — thường khắc phục bằng cách bọc `ListView` bằng `Expanded` hoặc đặt chiều cao cụ thể.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_5",
+      "cat": "c9",
+      "question": "Khi dữ liệu danh sách tải về có `items.isEmpty == true`, cách xử lý giao diện tốt nhất cho trải nghiệm người dùng là gì?",
+      "options": [
+        "Hiển thị trạng thái danh sách rỗng (Empty State) rõ ràng kèm thông báo phù hợp hoặc nút hành động",
+        "Để màn hình trắng hoàn toàn mà không có thông báo nào",
+        "Ném ngoại lệ `RangeError` để người dùng biết",
+        "Tự động đóng ứng dụng"
+      ],
+      "answer": 0,
+      "explain": "Luôn xử lý rõ trạng thái danh sách rỗng để người dùng phân biệt được giữa 'không có dữ liệu' và 'lỗi tải trang'.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_6",
+      "cat": "c9",
+      "question": "Điểm khác biệt chính giữa **`TextField`** và **`TextFormField`** là gì?",
+      "options": [
+        "`TextFormField` tích hợp sẵn với widget `Form`, hỗ trợ thuộc tính `validator` để kiểm tra đồng loạt nhiều trường nhập liệu",
+        "`TextField` chỉ nhập được số, còn `TextFormField` chỉ nhập được chữ",
+        "`TextFormField` không dùng được `TextEditingController`",
+        "Hai widget này hoàn toàn không liên quan đến nhập văn bản"
+      ],
+      "answer": 0,
+      "explain": "`TextFormField` bọc `TextField` bên trong một `FormField` để làm việc chung với `Form` và `GlobalKey<FormState>`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_7",
+      "cat": "c9",
+      "question": "Trong Flutter, **`GlobalKey<FormState>`** gắn vào widget `Form` thường dùng để làm gì?",
+      "options": [
+        "Gọi `_formKey.currentState!.validate()` để kích hoạt kiểm tra hợp lệ cho tất cả `TextFormField` bên trong biểu mẫu",
+        "Đổi màu nền cho toàn bộ ứng dụng",
+        "Tạo hiệu ứng gợn sóng khi chạm vào nút",
+        "Đẩy tác vụ nặng sang Isolate nền"
+      ],
+      "answer": 0,
+      "explain": "`GlobalKey<FormState>` cho phép truy cập `FormState` để gọi `validate()`, `save()` hoặc `reset()` đồng loạt các trường trong biểu mẫu.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_8",
+      "cat": "c9",
+      "question": "Trong hàm `validator: (value) { ... }` của `TextFormField`, giá trị trả về nào cho biết dữ liệu đầu vào là **HỢP LỆ**?",
+      "options": [
+        "`true`",
+        "`\"OK\"`",
+        "`null`",
+        "`\"\"` (chuỗi rỗng)"
       ],
       "answer": 2,
-      "explain": "Phương thức `dispose()` được gọi khi đối tượng State bị loại bỏ vĩnh viễn khỏi cây widget. Lập trình viên bắt buộc phải gọi `.cancel()` hoặc `.dispose()` cho các Controller, Animation, Timer để giải phóng tài nguyên.",
-      "trap": false,
+      "explain": "Hàm `validator` trả về `null` khi dữ liệu hợp lệ; nếu trả về bất kỳ chuỗi `String` nào (kể cả chuỗi rỗng), chuỗi đó sẽ được hiểu là thông báo lỗi.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c10_6",
+      "id": "fl2_9",
       "cat": "c9",
-      "question": "Quy ước về trục chính (Main Axis) và trục phụ (Cross Axis) bên trong widget Row và Column là như thế nào?",
+      "question": "Tại sao cần gọi `dispose()` cho **`TextEditingController`** và **`FocusNode`** trong phương thức `State.dispose()`?",
       "options": [
-        "Cả Row và Column đều có Main Axis là chiều dọc",
-        "Row có Main Axis là chiều ngang (Horizontal), Cross Axis là chiều dọc (Vertical); Column có Main Axis là chiều dọc (Vertical), Cross Axis là chiều ngang (Horizontal)",
-        "Row có Main Axis là chiều dọc, Cross Axis là chiều ngang",
-        "Trục của Row và Column hoàn toàn do người dùng tự đặt tên"
-      ],
-      "answer": 1,
-      "explain": "Theo quy ước Flutter: Row sắp xếp theo chiều ngang nên Main Axis là Horizontal, Cross Axis là Vertical. Column sắp xếp theo chiều dọc nên Main Axis là Vertical, Cross Axis là Horizontal.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_7",
-      "cat": "c9",
-      "question": "Widget nào được sử dụng để bao bọc một widget con bên trong Row hoặc Column nhằm ÉP widget con đó giãn nở chiếm trọn toàn bộ phần không gian còn trống dọc theo trục chính?",
-      "options": [
-        "Container",
-        "Expanded",
-        "SizedBox",
-        "Padding"
-      ],
-      "answer": 1,
-      "explain": "Widget `Expanded` (với mặc định `flex: 1` và `fit: FlexFit.tight`) ép widget con bên trong nó phải co giãn để chiếm hết toàn bộ khoảng không gian còn lại của Row hoặc Column dọc theo Main Axis.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_8",
-      "cat": "c9",
-      "question": "Điểm khác biệt quan trọng nhất giữa widget Flexible và widget Expanded là gì?",
-      "options": [
-        "Expanded chỉ dùng trong Row, còn Flexible chỉ dùng trong Column",
-        "Flexible có thuộc tính fit: FlexFit.loose cho phép widget con giữ kích thước tự nhiên nếu nó nhỏ hơn không gian cho phép, trong khi Expanded ép buộc widget con phải giãn nở tối đa (FlexFit.tight)",
-        "Flexible là một widget hoạt ảnh, còn Expanded là widget cố định",
-        "Không có sự khác biệt nào giữa Flexible và Expanded"
-      ],
-      "answer": 1,
-      "explain": "Thực chất `Expanded` là một lớp con kế thừa từ `Flexible` với thuộc tính cố định `fit: FlexFit.tight`. Ngược lại, `Flexible` cho phép thiết lập `fit: FlexFit.loose`, nghĩa là widget con có thể nhỏ hơn không gian được chia mà không bị ép giãn hết cỡ.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_9",
-      "cat": "c9",
-      "question": "Lỗi giao diện kinh điển xuất hiện dải sọc vàng đen cảnh báo 'RenderFlex overflowed by ... pixels' trong Flutter thường xảy ra do nguyên nhân nào và xử lý bằng cách nào?",
-      "options": [
-        "Do màn hình bị hỏng phần cứng; cần khởi động lại máy",
-        "Do tổng kích thước các widget con vượt quá không gian hiển thị của Row hoặc Column; khắc phục bằng cách bọc widget con trong Expanded hoặc bọc toàn bộ khung chứa bằng SingleChildScrollView",
-        "Do chưa import thư viện dart:math",
-        "Do widget chưa được gắn key định danh"
-      ],
-      "answer": 1,
-      "explain": "Lỗi 'RenderFlex overflowed' (sọc vàng đen) xảy ra khi nội dung con trong Row/Column vượt quá kích thước vật lý của màn hình (hoặc khi bàn phím ảo xuất hiện đẩy khung lên). Cách giải quyết chuẩn là bọc bằng `SingleChildScrollView` (cho phép cuộn) hoặc bọc các phần tử co giãn bằng `Expanded`.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_10",
-      "cat": "c9",
-      "question": "Cặp widget nào trong Flutter cho phép lập trình viên xếp chồng các widget lên nhau theo chiều sâu không gian (trục Z) và ghim vị trí tuyệt đối (top, bottom, left, right)?",
-      "options": [
-        "Row và Column",
-        "Stack và Positioned",
-        "ListView và GridView",
-        "Flex và Spacer"
-      ],
-      "answer": 1,
-      "explain": "Widget `Stack` cho phép các phần tử con xếp chồng lên nhau theo chiều sâu (Z-index). Để định vị tuyệt đối một phần tử con trong Stack (như cách mép trên 10px, mép phải 15px), ta dùng widget `Positioned` bọc ngoài phần tử đó.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_11",
-      "cat": "c9",
-      "question": "Trong thiết kế giao diện đa nền tảng Responsive & Adaptive, sự khác biệt giữa MediaQuery.of(context) và LayoutBuilder là gì?",
-      "options": [
-        "MediaQuery dùng cho di động, còn LayoutBuilder dùng cho web",
-        "MediaQuery cung cấp kích thước toàn màn hình thiết bị và hướng xoay (Orientation); trong khi LayoutBuilder cung cấp BoxConstraints (kích thước tối đa/tối thiểu maxWidth, maxHeight) của chính widget cha chứa nó",
-        "LayoutBuilder chạy nhanh hơn MediaQuery gấp 10 lần",
-        "Cả hai đều trả về thông tin giống nhau tuyệt đối"
-      ],
-      "answer": 1,
-      "explain": "`MediaQuery.of(context)` đọc kích thước tổng thể toàn bộ cửa sổ/màn hình thiết bị. Ngược lại, `LayoutBuilder` đọc `BoxConstraints` của chính khung chứa cha trực tiếp của widget đó (rất hữu ích khi viết custom widget tái sử dụng ở nhiều vị trí có kích thước khác nhau).",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_12",
-      "cat": "c9",
-      "question": "Thành phần giao diện nền tảng nào trong thư viện Material Design cung cấp sẵn cấu trúc khung chuẩn cho một màn hình (bao gồm AppBar, Drawer, Body, BottomNavigationBar và FloatingActionButton)?",
-      "options": [
-        "Container",
-        "Scaffold",
-        "MaterialApp",
-        "SafeArea"
-      ],
-      "answer": 1,
-      "explain": "Widget `Scaffold` đóng vai trò là bộ khung kiến trúc tiêu chuẩn cho một màn hình ứng dụng Material Design, cung cấp sẵn các khe cắm (slots) tiện lợi như `appBar`, `body`, `floatingActionButton`, `drawer`, `bottomNavigationBar`...",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_13",
-      "cat": "c9",
-      "question": "Khi hiển thị danh sách dữ liệu lớn gồm hàng nghìn phần tử, tại sao bắt buộc phải sử dụng ListView.builder thay vì ListView(children: [...])?",
-      "options": [
-        "Vì ListView.builder hỗ trợ kéo để làm mới (Pull-to-refresh) tự động",
-        "Vì ListView(children: [...]) dựng sẵn toàn bộ hàng nghìn widget vào bộ nhớ cùng một lúc gây nghẽn RAM và giật lag, trong khi ListView.builder sử dụng cơ chế Lazy Rendering chỉ dựng và tái sử dụng các phần tử đang hiển thị trên màn hình",
-        "Vì ListView thường chỉ hỗ trợ tối đa 10 phần tử",
-        "Vì ListView.builder không cần truyền BuildContext"
-      ],
-      "answer": 1,
-      "explain": "`ListView(children: [...])` khởi tạo toàn bộ widget con ngay lập tức dù chúng chưa cuộn tới. Ngược lại, `ListView.builder` dùng cơ chế Lazy Rendering (dựng lười): chỉ cấp phát và vẽ những item đang hiển thị trong viewport, giúp ứng dụng mượt mà 60fps và tiết kiệm tối đa bộ nhớ RAM.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_14",
-      "cat": "c9",
-      "question": "Trong xử lý biểu mẫu (Form) của Flutter, đối tượng nào được gắn vào thuộc tính key của widget Form để cho phép kiểm tra tính hợp lệ (Validation) và lưu trạng thái toàn bộ các trường nhập liệu?",
-      "options": [
-        "TextEditingController",
-        "GlobalKey<FormState>",
-        "FocusNode",
-        "ValueNotifier<String>"
-      ],
-      "answer": 1,
-      "explain": "Để quản lý trạng thái của Form, ta khởi tạo `final _formKey = GlobalKey<FormState>();` và truyền vào `Form(key: _formKey, ...)`. Khi người dùng bấm nút Gửi, ta gọi `if (_formKey.currentState!.validate())` để kích hoạt hàm validator của tất cả các ô nhập liệu.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_15",
-      "cat": "c9",
-      "question": "Trong widget TextFormField, thuộc tính nào nhận vào một hàm callback để kiểm tra dữ liệu người dùng nhập vào có hợp lệ hay không (trả về chuỗi thông báo lỗi hoặc null nếu hợp lệ)?",
-      "options": [
-        "onChanged",
-        "validator",
-        "controller",
-        "onSaved"
-      ],
-      "answer": 1,
-      "explain": "Thuộc tính `validator: (value) { if (value == null || value.isEmpty) return 'Vui lòng nhập dữ liệu'; return null; }` được dùng để kiểm tra tính hợp lệ. Trả về `null` nghĩa là dữ liệu hợp lệ, trả về chuỗi `String` sẽ hiển thị cảnh báo lỗi màu đỏ.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_16",
-      "cat": "c9",
-      "question": "Để theo dõi sự thay đổi ký tự theo thời gian thực, đọc giá trị hiện tại hoặc thiết lập nội dung văn bản mặc định cho ô nhập liệu trong Flutter, ta sử dụng lớp tiện ích nào?",
-      "options": [
-        "FocusNode",
-        "TextEditingController",
-        "InputDecoration",
-        "ScrollController"
-      ],
-      "answer": 1,
-      "explain": "Lớp `TextEditingController` cho phép đọc giá trị qua `_controller.text`, thay đổi nội dung bằng code `_controller.text = 'Mới'`, và bắt buộc phải giải phóng trong `dispose()` bằng `_controller.dispose()`.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_17",
-      "cat": "c9",
-      "question": "Điểm khác biệt quan trọng giữa GestureDetector và InkWell khi bắt sự kiện tương tác chạm (onTap) của người dùng là gì?",
-      "options": [
-        "GestureDetector chỉ bắt được sự kiện vuốt ngang",
-        "Cả hai đều bắt được cử chỉ chạm, nhưng InkWell bổ sung hiệu ứng sóng gợn đồ họa (Material Ink Splash Ripple) và yêu cầu phải có một widget Material làm tổ tiên, trong khi GestureDetector không có hiệu ứng đồ họa này",
-        "InkWell chỉ chạy được trên hệ điều hành iOS",
-        "GestureDetector bắt buộc phải bọc trong widget Scaffold"
-      ],
-      "answer": 1,
-      "explain": "`GestureDetector` bắt rất nhiều cử chỉ đa dạng (tap, double tap, long press, drag, scale) nhưng không có hiệu ứng thị giác. `InkWell` tạo ra hiệu ứng sóng gợn (ripple effect) theo chuẩn Material Design, và cần tổ tiên có `Material` để hiển thị vết mực lan tỏa.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_18",
-      "cat": "c9",
-      "question": "Các widget hoạt ảnh ngầm định (Implicit Animations) có sẵn trong Flutter như AnimatedContainer, AnimatedOpacity, AnimatedAlign có ưu điểm gì nổi bật?",
-      "options": [
-        "Không bao giờ làm tiêu tốn chu kỳ GPU",
-        "Lập trình viên không cần tự khởi tạo và quản lý AnimationController hay TickerProvider; Flutter tự động tạo hiệu ứng chuyển tiếp mượt mà mỗi khi thuộc tính (như kích thước, màu sắc, độ mờ) thay đổi trong setState()",
-        "Chỉ có thể chạy hoạt ảnh đúng 1 lần duy nhất khi ứng dụng mở lên",
-        "Bắt buộc phải viết mã nhị phân C++"
-      ],
-      "answer": 1,
-      "explain": "Implicit Animations cực kỳ dễ dùng: chỉ cần thay đổi giá trị thuộc tính (ví dụ chiều rộng từ 100 thành 200 trong `AnimatedContainer`) kèm theo tham số `duration: Duration(milliseconds: 300)`, Flutter sẽ tự động nội suy chuyển đổi mượt mà mà không cần tạo `AnimationController` thủ công.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_19",
-      "cat": "c9",
-      "question": "Trong điều hướng màn hình (Navigation) cơ bản của Flutter, câu lệnh nào được dùng để đẩy một màn hình mới (Route) vào đỉnh của ngăn xếp (Navigation Stack)?",
-      "options": [
-        "Navigator.pop(context)",
-        "Navigator.push(context, MaterialPageRoute(builder: (context) => NextScreen()))",
-        "Navigator.replace(context)",
-        "Navigator.clear(context)"
-      ],
-      "answer": 1,
-      "explain": "Để chuyển đến màn hình mới, Flutter sử dụng mô hình ngăn xếp (LIFO Stack). `Navigator.push()` sẽ đẩy màn hình mới lên đỉnh ngăn xếp che phủ màn hình cũ.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_20",
-      "cat": "c9",
-      "question": "Để đóng màn hình hiện tại và quay trở về màn hình trước đó, đồng thời có thể truyền kết quả trả về (result) cho màn hình trước, lệnh nào là ĐÚNG?",
-      "options": [
-        "Navigator.push(context)",
-        "Navigator.pop(context, [result])",
-        "Navigator.remove(context)",
-        "Navigator.exit(context)"
-      ],
-      "answer": 1,
-      "explain": "`Navigator.pop(context, result)` rút màn hình ở đỉnh ngăn xếp ra khỏi stack, đóng màn hình đó lại và gửi kết quả `result` về cho lời gọi `await Navigator.push()` ở màn hình trước.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_21",
-      "cat": "c9",
-      "question": "Phương thức điều hướng nào thường được sử dụng khi chuyển từ màn hình Splash (chờ khởi động) hoặc màn hình Đăng nhập sang màn hình Trang chủ (Home) để người dùng KHÔNG THỂ bấm nút Back quay lại màn hình trước?",
-      "options": [
-        "Navigator.push()",
-        "Navigator.pushReplacement()",
-        "Navigator.canPop()",
-        "Navigator.maybePop()"
-      ],
-      "answer": 1,
-      "explain": "`Navigator.pushReplacement()` sẽ gỡ bỏ màn hình hiện tại và thay thế nó bằng màn hình mới trên đỉnh ngăn xếp, ngăn người dùng bấm phím Back quay lại màn hình Splash/Login.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_22",
-      "cat": "c9",
-      "question": "Để bảo vệ nội dung hiển thị của ứng dụng không bị che khuất bởi tai thỏ (Notch), camera đục lỗ hoặc thanh điều hướng hệ thống ở đáy màn hình, ta bọc widget trong thành phần nào?",
-      "options": [
-        "Container",
-        "SafeArea",
-        "Center",
-        "Card"
-      ],
-      "answer": 1,
-      "explain": "Widget `SafeArea` tự động chèn khoảng đệm (padding) thích hợp dựa trên hệ điều hành để đảm bảo nội dung UI không bị camera đục lỗ, tai thỏ hay viền bo tròn của thiết bị che lấp.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_24",
-      "cat": "c9",
-      "question": "Bộ thư viện Cupertino trong Flutter được thiết kế chuyên biệt để mô phỏng ngôn ngữ thiết kế của hệ điều hành nào?",
-      "options": [
-        "Android của Google",
-        "iOS / macOS của Apple",
-        "Windows của Microsoft",
-        "Ubuntu Linux"
-      ],
-      "answer": 1,
-      "explain": "Thư viện `package:flutter/cupertino.dart` cung cấp các widget (CupertinoButton, CupertinoNavigationBar, CupertinoSwitch...) mô phỏng chuẩn xác phong cách thiết kế Human Interface Guidelines của Apple iOS.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_25",
-      "cat": "c9",
-      "question": "Thuộc tính mainAxisAlignment và crossAxisAlignment trong Row/Column được dùng để làm gì?",
-      "options": [
-        "Đặt màu nền cho widget",
-        "Căn chỉnh vị trí và phân bổ khoảng cách của các widget con dọc theo trục chính (main) và trục phụ (cross)",
-        "Chuyển đổi kiểu dữ liệu của widget",
-        "Tự động dịch ngôn ngữ giao diện"
-      ],
-      "answer": 1,
-      "explain": "`mainAxisAlignment` (như center, spaceBetween, spaceAround) điều khiển vị trí dọc theo trục chính; `crossAxisAlignment` (như center, start, stretch) điều khiển căn lề vuông góc với trục chính.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_27",
-      "cat": "c9",
-      "question": "Widget Spacer() được sử dụng bên trong Row hoặc Column có tác dụng tương đương với đoạn mã nào sau đây?",
-      "options": [
-        "Container(color: Colors.white)",
-        "Expanded(child: SizedBox())",
-        "Padding(padding: EdgeInsets.zero)",
-        "Align(alignment: Alignment.center)"
-      ],
-      "answer": 1,
-      "explain": "`Spacer(flex: n)` là một widget tiện ích của Flutter, có mã nguồn tương đương với `Expanded(flex: n, child: SizedBox())`, dùng để tạo khoảng trống co giãn đẩy các phần tử khác về hai phía của trục chính.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_30",
-      "cat": "c9",
-      "question": "Để hiển thị dữ liệu dạng lưới 2 chiều (Grid) với số lượng phần tử rất lớn hoặc vô hạn lấy từ API, widget nào tối ưu bộ nhớ nhất?",
-      "options": [
-        "GridView.count()",
-        "GridView.builder()",
-        "Table()",
-        "Wrap()"
-      ],
-      "answer": 1,
-      "explain": "Tương tự như `ListView.builder`, `GridView.builder` áp dụng cơ chế Lazy Rendering: chỉ khởi tạo và vẽ những ô lưới (cells) đang nằm trong tầm nhìn của màn hình, ngăn ngừa việc tràn RAM khi tải lưới ảnh lớn.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_32",
-      "cat": "c9",
-      "question": "Trong Scaffold, nút hành động nổi tròn thường nằm ở góc dưới cùng bên phải màn hình được khai báo qua thuộc tính nào?",
-      "options": [
-        "appBar",
-        "floatingActionButton",
-        "bottomNavigationBar",
-        "drawer"
-      ],
-      "answer": 1,
-      "explain": "Thuộc tính `floatingActionButton: FloatingActionButton(onPressed: ..., child: Icon(...))` trong `Scaffold` cung cấp nút hành động nổi tiêu chuẩn của Material.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_33",
-      "cat": "c9",
-      "question": "Để xây dựng thanh điều hướng chuyển đổi tab ở đáy màn hình di động trong Scaffold, widget nào được sử dụng?",
-      "options": [
-        "TabBarView",
-        "BottomNavigationBar",
-        "AppBar",
-        "Drawer"
-      ],
-      "answer": 1,
-      "explain": "Thuộc tính `bottomNavigationBar: BottomNavigationBar(currentIndex: _idx, onTap: (idx) => setState(...), items: [...])` cung cấp thanh tab điều hướng chuyển đổi màn hình chuẩn ở đáy ứng dụng.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_34",
-      "cat": "c9",
-      "question": "Trong Scaffold, để tạo menu trượt điều hướng từ mép trái màn hình khi người dùng bấm vào biểu tượng 3 dấu gạch ngang (Hamburger icon), ta dùng thuộc tính nào?",
-      "options": [
-        "bottomSheet",
-        "drawer: Drawer(child: ...)",
-        "endDrawer",
-        "persistentFooterButtons"
-      ],
-      "answer": 1,
-      "explain": "Thuộc tính `drawer: Drawer(child: ListView(...))` của `Scaffold` tự động tạo icon menu 3 gạch trên AppBar và hỗ trợ cử chỉ vuốt từ mép trái ra để mở thanh menu bên hông.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_38",
-      "cat": "c9",
-      "question": "Để hiển thị một thanh thông báo thông tin ngắn gọn (Toast/Banner) ở đáy màn hình và tự động biến mất sau vài giây, lệnh chuẩn trong Flutter là gì?",
-      "options": [
-        "print('Thông báo')",
-        "ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('...')))",
-        "showDialog(context: context, ...)",
-        "Navigator.push()"
-      ],
-      "answer": 1,
-      "explain": "`ScaffoldMessenger.of(context).showSnackBar(SnackBar(...))` là API chuẩn để hiển thị thanh thông báo nổi ở đáy màn hình mà không làm block tương tác của người dùng.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_39",
-      "cat": "c9",
-      "question": "Để hiển thị một hộp thoại xác nhận (Popup Modal Dialog) yêu cầu người dùng lựa chọn 'Đồng ý' hoặc 'Hủy bỏ', hàm nào được sử dụng?",
-      "options": [
-        "showModalBottomSheet()",
-        "showDialog(context: context, builder: (context) => AlertDialog(...))",
-        "Navigator.push()",
-        "ScaffoldMessenger.showDialog()"
-      ],
-      "answer": 1,
-      "explain": "`showDialog()` hiển thị một `AlertDialog` đè lên giao diện hiện tại, chặn tương tác nền và trả về kết quả lựa chọn của người dùng khi gọi `Navigator.pop(context, true)`.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_41",
-      "cat": "c9",
-      "question": "Để truy cập màu sắc chủ đạo, kiểu chữ và cấu hình giao diện chung của ứng dụng từ Theme hệ thống, câu lệnh chuẩn là gì?",
-      "options": [
-        "Color.of(context)",
-        "Theme.of(context).colorScheme / textTheme",
-        "MediaQuery.of(context).theme",
-        "MaterialApp.getTheme()"
-      ],
-      "answer": 1,
-      "explain": "`Theme.of(context)` sử dụng cơ chế `InheritedWidget` để truy xuất đối tượng `ThemeData` toàn cục, cho phép lấy màu chính `colorScheme.primary`, màu nền `colorScheme.surface`, phông chữ `textTheme.titleLarge`...",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_m1",
-      "cat": "c9",
-      "question": "Những khẳng định nào sau đây ĐÚNG về kiến trúc Ba cây (Three Trees) cốt lõi của Flutter?",
-      "options": [
-        "Widget Tree chứa các đối tượng bất biến (Immutable), hoạt động như bản vẽ thiết kế (Blueprint) của giao diện",
-        "Element Tree đóng vai trò cầu nối, quản lý vòng đời và lưu trữ trạng thái tại một vị trí xác định trong cây",
-        "RenderObject Tree trực tiếp chịu trách nhiệm tính toán hình học (Layout: đo đạc kích thước constraints, xác định tọa độ) và vẽ (Paint) lên màn hình",
-        "Mỗi khi gọi hàm setState(), Flutter sẽ phá hủy toàn bộ RenderObject Tree cũ để tạo mới lại từ đầu"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "Flutter phân tách rõ ràng 3 cây: Widget Tree (blueprint nhẹ, immutable), Element Tree (cầu nối quản lý lifecycle và state), RenderObject Tree (xử lý layout và paint). Khi `setState()`, Flutter tái sử dụng RenderObject thông qua Element (chỉ cập nhật thông số khi cần), tuyệt đối không hủy và tạo mới lại toàn bộ cây RenderObject.",
-      "trap": false,
-      "difficulty": "hard",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_m2",
-      "cat": "c9",
-      "question": "Những trường hợp nào dưới đây sẽ gây ra lỗi sọc vàng đen `RenderFlex Overflow` trong bố cục Flutter?",
-      "options": [
-        "Đặt một Expanded trực tiếp bên trong một ListView cuộn dọc thông thường không giới hạn kích thước",
-        "Đặt một Row chứa một đoạn Text quá dài mà không bọc Text trong Expanded hoặc Flexible",
-        "Đặt một ListView cuộn dọc bên trong một Column thông thường mà không bọc ListView trong Expanded hoặc SizedBox cố định",
-        "Đặt một SizedBox(width: 50, height: 50) chứa một Container nhỏ bên trong"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "RenderFlex Overflow xảy ra khi con của Row/Column đòi hỏi không gian vượt quá ràng buộc (constraints). `Expanded` trong `ListView` gây lỗi vì ListView có chiều cao vô hạn (unbounded); `Row` chứa `Text` dài gây overflow ngang; `ListView` trong `Column` gây lỗi chiều cao unbounded. Còn `SizedBox` xác định kích thước rõ ràng nên an toàn.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_m3",
-      "cat": "c9",
-      "question": "Những phương thức nào sau đây thuộc Vòng đời (Lifecycle) chuẩn của đối tượng `State` trong `StatefulWidget`?",
-      "options": [
-        "initState(): Được gọi đúng 1 lần duy nhất khi State được chèn vào cây Element",
-        "didChangeDependencies(): Được gọi ngay sau initState() và mỗi khi InheritedWidget phụ thuộc bị thay đổi",
-        "didUpdateWidget(): Được gọi khi Widget cha cấu hình lại và Widget con cần cập nhật theo widget mới cùng runtimeType và key",
-        "dispose(): Được gọi khi đối tượng State bị loại bỏ vĩnh viễn khỏi cây để giải phóng Controller, Timer, Stream"
-      ],
-      "answer": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "explain": "Cả 4 phương thức trên tạo nên vòng đời hoàn chỉnh của một `State`: `initState()` -> `didChangeDependencies()` -> `build()` -> (khi cha rebuild: `didUpdateWidget()` -> `build()`) -> `deactivate()` -> `dispose()`.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_m4",
-      "cat": "c9",
-      "question": "Những Widget nào sau đây thuộc nhóm bố cục cho phép sắp xếp các Widget con xếp chồng đè lên nhau theo trục không gian Z?",
-      "options": [
-        "Stack",
-        "Positioned",
-        "IndexedStack",
-        "Column"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`Stack` xếp chồng các con theo trục Z; `Positioned` căn chỉnh tọa độ tuyệt đối bên trong Stack; `IndexedStack` xếp chồng các con nhưng chỉ hiển thị 1 con theo chỉ số index mà vẫn giữ nguyên state. `Column` xếp các phần tử tuần tự theo chiều dọc Y.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_s1",
-      "cat": "c9",
-      "question": "Trong thiết kế giao diện `Row` và `Column` của Flutter, thuộc tính nào dùng để căn chỉnh vị trí các Widget con dọc theo trục chính (Main Axis)?",
-      "options": [
-        "crossAxisAlignment",
-        "mainAxisAlignment",
-        "textAlign",
-        "alignment"
-      ],
-      "answer": 1,
-      "explain": "`mainAxisAlignment` căn chỉnh các phần tử theo trục chính (ngang với `Row`, dọc với `Column`); còn `crossAxisAlignment` căn chỉnh theo trục phụ vuông góc.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_s2",
-      "cat": "c9",
-      "question": "Khi chỉ cần tạo một khoảng trống kích thước cố định (width/height) hoặc khoảng cách giữa các Widget trong Row/Column mà không cần trang trí màu sắc/viền/bo góc, Widget nào nhẹ và được khuyến nghị dùng hơn `Container`?",
-      "options": [
-        "SizedBox",
-        "Scaffold",
-        "Card",
-        "Expanded"
+        "Để giải phóng bộ nhớ và hủy các listener gắn với chúng khi widget bị loại khỏi cây, tránh rò rỉ bộ nhớ",
+        "Để tự động lưu văn bản lên máy chủ REST API",
+        "Để xóa sạch nội dung của các màn hình khác",
+        "Không cần gọi `dispose()` vì Flutter không bao giờ giữ listener của controller"
       ],
       "answer": 0,
-      "explain": "`SizedBox` là widget siêu nhẹ chỉ xử lý kích thước (`width`/`height`) và còn hỗ trợ constructor `const SizedBox(...)` tối ưu hiệu năng; trong khi `Container` nặng hơn do tích hợp nhiều lớp con (Padding, DecoratedBox, Align...).",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "`TextEditingController` và `FocusNode` giữ các listener và tài nguyên hệ thống nên phải gọi `.dispose()` khi `State` bị hủy.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c10_s3",
+      "id": "fl2_10",
       "cat": "c9",
-      "question": "Trong Flutter, sự khác biệt chính giữa **Implicit Animation** (như `AnimatedContainer`) và **Explicit Animation** (dùng `AnimationController`) là gì?",
+      "question": "**`FocusNode`** trong biểu mẫu Flutter được sử dụng nhằm mục đích chính nào?",
       "options": [
-        "Implicit Animation tự động nội suy chuyển động khi thay đổi thuộc tính kèm `duration`; còn Explicit Animation cho phép lập trình viên kiểm soát chi tiết tiến trình (start, stop, reverse, repeat) thông qua `AnimationController`",
-        "Explicit Animation không bao giờ cần `StatefulWidget`",
-        "Implicit Animation chạy mượt hơn vì dùng Isolate",
-        "Không có sự khác biệt nào về cách điều khiển"
-      ],
-      "answer": [
-        0
-      ],
-      "explain": "Implicit Animation đơn giản (chỉ đổi thuộc tính đích + `duration` là tự chạy); Explicit Animation mạnh mẽ hơn khi cần lặp lại vô hạn, đảo ngược hoặc đồng bộ nhiều hoạt ảnh qua `AnimationController` + `Tween`.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_fl_m1",
-      "cat": "c9",
-      "question": "So sánh `StatelessWidget` và `StatefulWidget` trong Flutter, những phát biểu nào sau đây ĐÚNG?",
-      "options": [
-        "`StatelessWidget` là bất biến, không lưu giữ trạng thái thay đổi nội bộ và chỉ vẽ lại khi Widget cha truyền dữ liệu mới xuống",
-        "`StatefulWidget` tách biệt thành lớp Widget cấu hình bất biến và lớp `State` lưu giữ trạng thái có thể thay đổi theo thời gian",
-        "Bên trong lớp `State`, việc gọi `setState()` sẽ thông báo cho Flutter gọi lại `build()` để cập nhật giao diện",
-        "`StatelessWidget` cũng có sẵn hàm `initState()` và `setState()` giống hệt `StatefulWidget`"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`StatelessWidget` không có đối tượng `State` nên không có `initState()` hay `setState()`. Chỉ `StatefulWidget` mới có vòng đời `State` để lưu trạng thái động.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_fl_m2",
-      "cat": "c9",
-      "question": "Trong bố cục không gian của Flutter, `Row` và `Column` có những đặc điểm nào sau đây?",
-      "options": [
-        "`Row` sắp xếp các phần tử con theo chiều ngang (Main Axis ngang, Cross Axis dọc)",
-        "`Column` sắp xếp các phần tử con theo chiều dọc (Main Axis dọc, Cross Axis ngang)",
-        "Thuộc tính `mainAxisAlignment` căn chỉnh theo trục chính, còn `crossAxisAlignment` căn chỉnh theo trục phụ",
-        "Cả `Row` và `Column` đều tự động sinh thanh cuộn (scroll) khi nội dung vượt quá màn hình"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`Row` có trục chính ngang, `Column` có trục chính dọc. Bản thân `Row`/`Column` KHÔNG hỗ trợ cuộn (muốn cuộn phải bọc `SingleChildScrollView` hoặc dùng `ListView`).",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_fl_m3",
-      "cat": "c9",
-      "question": "Khi phân chia không gian cho các Widget con trong `Row` hoặc `Column`, `Expanded` và `Flexible` có những đặc điểm nào?",
-      "options": [
-        "`Expanded` (`FlexFit.tight`) ép Widget con giãn nở chiếm hết phần không gian trống được phân bổ theo tỷ lệ `flex`",
-        "`Flexible` (`FlexFit.loose`) cho phép Widget con giữ kích thước nhỏ hơn không gian tối đa được phân bổ nếu nội dung ngắn",
-        "Cả hai đều dùng tham số `flex` để chia tỷ lệ không gian còn trống giữa các phần tử anh em",
-        "Cả hai có thể đặt trực tiếp làm con của `Container` hoặc `Stack` mà không cần `Row`/`Column`"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`Expanded` (tight) ép chiếm hết phần chia, `Flexible` (loose) cho phép co giãn tự nhiên. Cả hai chỉ được phép nằm trực tiếp bên trong `Row`, `Column` hoặc `Flex`.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_fl_m4",
-      "cat": "c9",
-      "question": "Về thiết kế Responsive & Adaptive UI trong Flutter, những phát biểu nào sau đây ĐÚNG?",
-      "options": [
-        "`MediaQuery.of(context)` cung cấp kích thước toàn màn hình, hướng xoay (`orientation`) và vùng đệm hệ thống (`padding`)",
-        "`LayoutBuilder` cung cấp `BoxConstraints` (`maxWidth`, `maxHeight`) từ Widget cha trực tiếp truyền xuống",
-        "Chiến lược Breakpoints giúp thay đổi bố cục phù hợp theo độ rộng màn hình (Mobile 1 cột -> Tablet 2 cột -> Desktop nhiều cột)",
-        "`LayoutBuilder` luôn trả về kích thước toàn màn hình vật lý giống hệt `MediaQuery` bất kể kích thước Widget cha"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`MediaQuery` đo toàn màn hình thiết bị, còn `LayoutBuilder` đo đúng ràng buộc không gian của Widget cha trực tiếp bao bọc nó.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_fl_m5",
-      "cat": "c9",
-      "question": "So với `ListView(children: [...])`, `ListView.builder` có những ưu điểm và đặc điểm nào sau đây?",
-      "options": [
-        "Áp dụng cơ chế Lazy Rendering: chỉ khởi tạo và vẽ các phần tử đang nằm trong tầm nhìn (Viewport)",
-        "Tiết kiệm tối đa bộ nhớ RAM và duy trì độ mượt mà ngay cả với danh sách hàng nghìn phần tử",
-        "Tái sử dụng vùng nhớ hiển thị khi người dùng cuộn lên/xuống",
-        "Bắt buộc khởi tạo trước 100% phần tử trong bộ nhớ ngay lúc mở màn hình"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`ListView.builder` dùng Lazy Rendering chỉ render phần tử nhìn thấy trong Viewport, giúp không bị tràn RAM/giật lag khi danh sách dài.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_fl_m6",
-      "cat": "c9",
-      "question": "Trong xử lý Biểu mẫu (`Form`) và Tương tác người dùng của Flutter, những nhận định nào sau đây ĐÚNG?",
-      "options": [
-        "`GlobalKey<FormState>` cho phép gọi `validate()` để kích hoạt kiểm tra đồng loạt mọi `TextFormField` nằm trong `Form`",
-        "`TextEditingController` giúp đọc, lắng nghe và điều khiển nội dung chữ trong `TextField`/`TextFormField`, và phải giải phóng bằng `dispose()`",
-        "`InkWell` tạo hiệu ứng gợn sóng Material Ripple khi chạm (cần tổ tiên `Material`), còn `GestureDetector` bắt cử chỉ thuần túy không tạo hiệu ứng gợn sóng",
-        "`GestureDetector` chỉ hỗ trợ bắt chạm đơn (`onTap`), không hỗ trợ kéo hay nhấn giữ"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`GlobalKey<FormState>` quản lý `Form`; `TextEditingController` điều khiển text và cần `dispose()`; `InkWell` có ripple effect còn `GestureDetector` bắt đa dạng cử chỉ (tap, doubleTap, longPress, pan/drag) nhưng không có ripple.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c10_fl_m7",
-      "cat": "c9",
-      "question": "Về Điều hướng màn hình (`Navigator`) và Hoạt ảnh (`Animation`) trong Flutter, những phát biểu nào sau đây ĐÚNG?",
-      "options": [
-        "`Navigator` quản lý các màn hình theo cấu trúc Ngăn xếp (Stack - LIFO): `push()` thêm màn hình mới lên đỉnh, `pop()` đóng màn hình hiện tại",
-        "`Navigator.pushReplacement()` thay thế màn hình hiện tại bằng màn hình mới (thường dùng từ Splash/Login sang Home)",
-        "Implicit Animations (như `AnimatedContainer`, `AnimatedOpacity`) tự động nội suy chuyển động khi thay đổi thuộc tính kèm `duration`",
-        "Explicit Animations (`AnimationController`) không thể dừng, lặp lại hoặc đảo ngược chuyển động"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`Navigator` dùng ngăn xếp LIFO; `pushReplacement` thay thế route hiện tại; Implicit Animations tự chạy không cần controller, còn Explicit Animations dùng `AnimationController` để điều khiển toàn quyền (forward, reverse, repeat, stop).",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_1",
-      "cat": "c10",
-      "question": "Triết lý cốt lõi của Flutter về mối quan hệ giữa Giao diện người dùng (UI) và Trạng thái dữ liệu (State) được biểu diễn qua công thức toán học nào?",
-      "options": [
-        "State = f(UI)",
-        "UI = f(State)",
-        "UI = State * Time",
-        "State = UI + Logic"
-      ],
-      "answer": 1,
-      "explain": "Triết lý Declarative UI của Flutter: `UI = f(State)`. Giao diện hiển thị là một hàm ánh xạ thuần túy của trạng thái hiện tại. Khi State thay đổi, Flutter sẽ tự động gọi lại hàm build để tính toán và cập nhật lại UI tương ứng.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_2",
-      "cat": "c10",
-      "question": "Khái niệm 'Ephemeral State' (Trạng thái cục bộ) trong Flutter được hiểu là gì?",
-      "options": [
-        "Trạng thái tài khoản người dùng và token đăng nhập lưu trên máy chủ đám mây",
-        "Trạng thái chỉ tồn tại và được quản lý bên trong một widget duy nhất (ví dụ: chỉ số tab đang chọn, trạng thái con trỏ PageView, checkbox bật tắt)",
-        "Trạng thái dữ liệu chia sẻ giữa tất cả các màn hình trong ứng dụng",
-        "Trạng thái pin và sóng mạng của thiết bị di động"
-      ],
-      "answer": 1,
-      "explain": "Ephemeral State (hay UI State cục bộ) là dữ liệu chỉ liên quan đến một widget đơn lẻ, không cần chia sẻ ra ngoài và thường được quản lý gọn gàng bằng `StatefulWidget` và `setState()`.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_3",
-      "cat": "c10",
-      "question": "Hiện tượng 'Prop Drilling' trong Flutter là gì và tại sao nó được xem là một anti-pattern cần tránh?",
-      "options": [
-        "Lỗi tràn bộ nhớ do cấp phát con trỏ không hợp lệ",
-        "Hiện tượng phải truyền dữ liệu và hàm callback qua quá nhiều tầng widget trung gian (dù các widget trung gian đó không hề sử dụng dữ liệu này), làm mã nguồn rối rắm và khó bảo trì",
-        "Hiện tượng widget bị rung lắc khi cuộn nhanh",
-        "Cơ chế tự động tối ưu hóa cây render"
-      ],
-      "answer": 1,
-      "explain": "Prop Drilling xảy ra khi widget A muốn truyền dữ liệu cho widget D ở tầng rất sâu, buộc phải truyền qua widget B và C dù B và C không cần dùng đến. Giải pháp là dùng giải pháp State Management như `InheritedWidget` hoặc `Provider`.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_4",
-      "cat": "c10",
-      "question": "Nguyên tắc 'Lifting State Up' (Đưa trạng thái lên nút tổ tiên chung thấp nhất - LCA) được áp dụng khi nào?",
-      "options": [
-        "Khi muốn lưu dữ liệu vĩnh viễn vào ổ cứng SSD",
-        "Khi hai hoặc nhiều widget anh em cần truy cập và đồng bộ hóa cùng một trạng thái dữ liệu, ta chuyển trạng thái đó lên widget cha chung gần nhất của chúng",
-        "Khi cần dịch ứng dụng sang ngôn ngữ khác",
-        "Khi muốn tắt kiểm tra null-safety"
-      ],
-      "answer": 1,
-      "explain": "Khi hai widget con cần chia sẻ dữ liệu hoặc tương tác lẫn nhau, nguyên tắc chuẩn của Flutter là đẩy trạng thái đó lên widget tổ tiên chung thấp nhất (Lowest Common Ancestor - LCA), rồi truyền trạng thái và callback xuống cho các con.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_5",
-      "cat": "c10",
-      "question": "Ưu điểm kỹ thuật vượt trội của InheritedWidget trong việc chia sẻ trạng thái xuống cây con là gì?",
-      "options": [
-        "Tự động lưu dữ liệu vào cơ sở dữ liệu SQLite",
-        "Cho phép các widget con ở bất kỳ tầng sâu nào tra cứu và truy cập dữ liệu với độ phức tạp thời gian O(1) mà không cần truyền tham số qua từng tầng, đồng thời chỉ rebuild các widget con thực sự lắng nghe",
-        "Chạy mã logic trên luồng nền của hệ điều hành",
-        "Loại bỏ hoàn toàn nhu cầu sử dụng hàm build"
-      ],
-      "answer": 1,
-      "explain": "`InheritedWidget` là nền tảng của các hệ thống quản lý state trong Flutter (như Provider, Theme, MediaQuery). Nhờ bảng băm nội bộ trong Element Tree, việc tra cứu `context.dependOnInheritedWidgetOfExactType<MyInherited>()` đạt tốc độ $O(1)$ cực nhanh.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_6",
-      "cat": "c10",
-      "question": "Khi sử dụng thư viện provider với lớp kế thừa ChangeNotifier, phương thức nào BẮT BUỘC phải được gọi sau khi thay đổi dữ liệu để phát tín hiệu yêu cầu các widget đang lắng nghe rebuild lại giao diện?",
-      "options": [
-        "setState()",
-        "notifyListeners()",
-        "updateState()",
-        "rebuildUI()"
-      ],
-      "answer": 1,
-      "explain": "Trong `ChangeNotifier`, mỗi khi thay đổi thuộc tính dữ liệu, lập trình viên gọi `notifyListeners()`. Phương thức này sẽ phát thông báo đến tất cả các listener (như `context.watch()` hay `Consumer`) để tự động kích hoạt build lại giao diện với dữ liệu mới.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_7",
-      "cat": "c10",
-      "question": "Trong thư viện provider, sự khác biệt CỐT TỬ giữa context.watch<T>() và context.read<T>() là gì?",
-      "options": [
-        "context.watch dùng cho biến số thực, context.read dùng cho biến chuỗi",
-        "context.watch<T>() đăng ký lắng nghe thay đổi và TỰ ĐỘNG REBUILD widget khi T phát notifyListeners() (chỉ dùng trong hàm build); trong khi context.read<T>() chỉ đọc giá trị 1 lần và KHÔNG đăng ký lắng nghe (thường dùng trong hàm callback sự kiện như onPressed)",
-        "context.read<T>() xóa dữ liệu sau khi đọc",
-        "Cả hai hoàn toàn giống nhau có thể thay thế lẫn nhau ở mọi nơi"
-      ],
-      "answer": 1,
-      "explain": "`context.watch<T>()` gắn chặt với vòng đời build: khi T thay đổi thì widget gọi watch sẽ rebuild. Ngược lại, `context.read<T>()` chỉ lấy tham chiếu đến đối tượng để gọi hàm (ví dụ `context.read<CartModel>().addItem()`), không đăng ký rebuild.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_8",
-      "cat": "c10",
-      "question": "Nếu bạn gọi context.watch<MyModel>() bên trong một hàm callback sự kiện như onPressed() của nút bấm, điều gì sẽ xảy ra?",
-      "options": [
-        "Ứng dụng chạy bình thường không có vấn đề gì",
-        "Sẽ văng ngoại lệ runtime thông báo lỗi: Không được phép gọi context.watch() bên ngoài hàm build() hoặc các hàm không có khả năng rebuild",
-        "Nút bấm tự động đổi màu sang màu đỏ",
-        "Dữ liệu của MyModel bị xóa sạch"
-      ],
-      "answer": 1,
-      "explain": "Provider kiểm tra nghiêm ngặt: `context.watch()` chỉ được gọi trực tiếp trong hàm `build()`. Nếu gọi trong callback bất đồng bộ hoặc callback sự kiện (`onPressed`), Provider sẽ ném ngoại lệ vì vị trí đó không thể kích hoạt rebuild widget.",
-      "trap": false,
-      "difficulty": "hard",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_9",
-      "cat": "c10",
-      "question": "Nếu bạn gọi context.read<MyModel>() bên trong hàm build() để hiển thị dữ liệu lên Text widget, điều gì sẽ xảy ra?",
-      "options": [
-        "Ứng dụng bị sập crash ngay lập tức",
-        "Văn bản hiển thị được giá trị ban đầu, nhưng khi MyModel thay đổi và gọi notifyListeners(), giao diện này SẼ KHÔNG BAO GIỜ TỰ ĐỘNG CẬP NHẬT vì context.read không đăng ký lắng nghe",
-        "Màn hình bị nhấp nháy liên tục",
-        "Dữ liệu tự động nhảy sang giá trị null"
-      ],
-      "answer": 1,
-      "explain": "`context.read()` không lắng nghe sự kiện thay đổi. Nếu dùng trong hàm `build` để hiển thị dữ liệu, widget sẽ không bao giờ được rebuild khi dữ liệu thay đổi. Trong hàm `build()`, bắt buộc phải dùng `context.watch()` hoặc `Consumer`.",
-      "trap": false,
-      "difficulty": "hard",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_10",
-      "cat": "c10",
-      "question": "Khi một tác vụ await mạng hoàn tất và bạn gọi setState(), nhưng trước đó người dùng đã bấm Back thoát khỏi màn hình, ứng dụng sẽ gặp lỗi gì và cách khắc phục chuẩn là gì?",
-      "options": [
-        "Lỗi OutOfMemoryError; khắc phục bằng cách tăng RAM máy ảo",
-        "Lỗi 'setState() called after dispose()'; khắc phục bằng cách kiểm tra điều kiện if (mounted) trước khi gọi setState()",
-        "Lỗi Deadlock; khắc phục bằng cách restart ứng dụng",
-        "Không có lỗi nào xảy ra"
-      ],
-      "answer": 1,
-      "explain": "Khi widget đã bị unmount/dispose khỏi cây, việc gọi `setState()` là bất hợp pháp và ném ngoại lệ. Khắc phục chuẩn: luôn kiểm tra thuộc tính getter `if (mounted) { setState(() { ... }); }` sau các bước await bất đồng bộ.",
-      "trap": false,
-      "difficulty": "hard",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_11",
-      "cat": "c10",
-      "question": "Ưu điểm nổi bật của widget Consumer<T> trong thư viện Provider là gì?",
-      "options": [
-        "Cho phép tải ảnh từ internet cực nhanh",
-        "Cho phép tối ưu hóa hiệu năng bằng cách CHỈ REBUILD một phạm vi widget con nhỏ nhất định được bọc bên trong Consumer, thay vì phải rebuild toàn bộ cây widget lớn của cả hàm build()",
-        "Tự động chuyển đổi dữ liệu sang định dạng XML",
-        "Bảo vệ ứng dụng khỏi mã độc"
-      ],
-      "answer": 1,
-      "explain": "Thay vì gọi `context.watch()` ở đầu hàm `build` khiến cả trang màn hình lớn phải rebuild, ta dùng `Consumer<T>(builder: (context, model, child) => ...)` bọc đúng nút bấm hoặc text cần cập nhật. Tham số `child` của Consumer còn giúp giữ nguyên không rebuild các widget con tĩnh.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_12",
-      "cat": "c10",
-      "question": "Để tự động cập nhật và dựng lại giao diện mỗi khi có sự kiện dữ liệu mới phát ra từ một Stream bất đồng bộ, Flutter cung cấp widget chuyên dụng nào?",
-      "options": [
-        "FutureBuilder<T>",
-        "StreamBuilder<T>",
-        "AnimatedBuilder",
-        "StatefulBuilder"
-      ],
-      "answer": 1,
-      "explain": "Widget `StreamBuilder<T>` lắng nghe một `Stream<T>` và tự động gọi lại hàm `builder(context, AsyncSnapshot<T> snapshot)` mỗi khi stream phát ra item mới, có lỗi hoặc hoàn thành.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_13",
-      "cat": "c10",
-      "question": "Trong AsyncSnapshot của FutureBuilder hoặc StreamBuilder, các giá trị thuộc tính connectionState gồm những trạng thái tuần tự nào?",
-      "options": [
-        "start, run, stop, end",
-        "ConnectionState.none, ConnectionState.waiting, ConnectionState.active, ConnectionState.done",
-        "loading, success, error",
-        "open, pending, closed"
-      ],
-      "answer": 1,
-      "explain": "4 trạng thái ConnectionState: `none` (chưa kết nối stream), `waiting` (đang chờ sự kiện đầu tiên), `active` (stream đang phát dữ liệu - chỉ có ở Stream), và `done` (future hoặc stream đã hoàn thành).",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_14",
-      "cat": "c10",
-      "question": "Để thực hiện một tác vụ tính toán toán học hoặc phân tích tệp dữ liệu cực nặng ngốn CPU (CPU-intensive) trên một Isolate nền riêng biệt trong Flutter mà không làm đóng băng giao diện (UI Freeze), hàm tiện ích tiêu chuẩn nào được sử dụng?",
-      "options": [
-        "Future.sync()",
-        "compute(callbackFunction, message)",
-        "scheduleMicrotask()",
-        "Timer.run()"
-      ],
-      "answer": 1,
-      "explain": "Hàm `compute()` trong `package:flutter/foundation.dart` tự động tạo ra một Isolate nền mới, chạy hàm callback với dữ liệu truyền vào, nhận kết quả trả về và tự động giải phóng Isolate đó mà không làm đơ Main Thread (giữ vững 60 FPS).",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_15",
-      "cat": "c10",
-      "question": "Điều kiện BẮT BUỘC đối với hàm callback truyền vào hàm compute(callback, message) trong Flutter là gì?",
-      "options": [
-        "Hàm phải là một hàm private bên trong StatefulWidget",
-        "Hàm phải là một hàm toàn cục (Top-level function) hoặc phương thức tĩnh (Static method), không được là một closure bắt biến ngữ cảnh xung quanh",
-        "Hàm phải trả về kiểu void",
-        "Hàm bắt buộc phải có từ khóa async*"
-      ],
-      "answer": 1,
-      "explain": "Vì hàm chạy trên Isolate riêng biệt (bộ nhớ tách biệt hoàn toàn), nó không thể truy cập con trỏ `this` hay closure của Isolate chính. Do đó, hàm truyền vào `compute()` bắt buộc phải là Top-level function hoặc static method.",
-      "trap": false,
-      "difficulty": "hard",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_16",
-      "cat": "c10",
-      "question": "Trong kiến trúc phần mềm 4 tầng MVVM (Model - View - ViewModel) áp dụng cho ứng dụng Flutter, tầng ViewModel có trách nhiệm chính là gì?",
-      "options": [
-        "Vẽ các widget giao diện như Scaffold, Text, Container",
-        "Quản lý trạng thái dữ liệu (State), tiếp nhận các hành động từ View, gọi tầng Service để xử lý nghiệp vụ/API, và thông báo cho View cập nhật giao diện thông qua notifyListeners()",
-        "Chứa mã nguồn kết nối trực tiếp với cổng phần cứng Bluetooth",
-        "Định nghĩa bảng cơ sở dữ liệu SQLite"
-      ],
-      "answer": 1,
-      "explain": "Tầng ViewModel (thường kế thừa `ChangeNotifier`) đứng làm cầu nối trung gian: tách biệt hoàn toàn logic nghiệp vụ ra khỏi giao diện (View). View chỉ việc hiển thị dữ liệu từ ViewModel và gửi hành vi người dùng về cho ViewModel xử lý.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_17",
-      "cat": "c10",
-      "question": "Trong kiến trúc MVVM của Flutter, luồng truyền dữ liệu và sự kiện tuân thủ theo nguyên tắc nào sau đây?",
-      "options": [
-        "Luồng dữ liệu hai chiều tự do không kiểm soát",
-        "Luồng dữ liệu một chiều (Unidirectional Data Flow): Người dùng tương tác &rarr; View gửi Event đến ViewModel &rarr; ViewModel gọi Service &rarr; Cập nhật State &rarr; Phát notifyListeners() &rarr; View tự động render lại",
-        "View gọi trực tiếp cơ sở dữ liệu không qua ViewModel",
-        "Service tự động vẽ giao diện"
-      ],
-      "answer": 1,
-      "explain": "Luồng dữ liệu 1 chiều (Unidirectional Data Flow) đảm bảo tính minh bạch, dễ viết unit test và kiểm soát lỗi: State chỉ đi từ ViewModel xuống View, và Event chỉ đi từ View lên ViewModel.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_18",
-      "cat": "c10",
-      "question": "Để đảm bảo trải nghiệm người dùng chuyên nghiệp khi tải dữ liệu bất đồng bộ từ mạng, tầng View trong kiến trúc MVVM bắt buộc phải xử lý đủ 3 trạng thái nào sau đây?",
-      "options": [
-        "Start, Run, Stop",
-        "Loading (đang nạp dữ liệu - hiện vòng xoay), Success (thành công - hiện danh sách), và Error (thất bại - hiện thông báo lỗi kèm nút 'Thử lại')",
-        "Open, Pending, Closed",
-        "Fast, Normal, Slow"
-      ],
-      "answer": 1,
-      "explain": "Một ứng dụng chuẩn production không bao giờ để màn hình trống rỗng. Luôn cần 3 trạng thái: (1) Loading: hiển thị `CircularProgressIndicator`; (2) Success: hiển thị dữ liệu chính; (3) Error: hiển thị thông báo lỗi rõ ràng kèm nút 'Thử lại' (Retry).",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_19",
-      "cat": "c10",
-      "question": "Trong lập trình OOP nâng cao của Flutter, Factory Constructor thường được ứng dụng phổ biến nhất trong tình huống nào?",
-      "options": [
-        "Dùng để xóa đối tượng khỏi bộ nhớ",
-        "Xây dựng mẫu thiết kế Singleton (đảm bảo chỉ có 1 instance duy nhất) và phân tích cú pháp dữ liệu JSON từ API thành đối tượng Model (phương thức fromJson)",
-        "Chỉ dùng khi cần ép kiểu số nguyên sang số thực",
-        "Dùng để thay thế hoàn toàn StatefulWidget"
-      ],
-      "answer": 1,
-      "explain": "`factory Constructor` có thể trả về một instance đã tồn tại từ cache/singleton hoặc trả về instance của một lớp con. Ứng dụng phổ biến nhất là `factory Model.fromJson(Map<String, dynamic> json)` và triển khai Singleton pattern.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_20",
-      "cat": "c10",
-      "question": "Tính năng Mixin trong ngôn ngữ Dart giải quyết bài toán kiến trúc quan trọng nào cho lập trình viên Flutter?",
-      "options": [
-        "Thay thế hoàn toàn bộ nhớ RAM",
-        "Tái sử dụng mã nguồn và chia sẻ hành vi trên nhiều nhánh cây lớp phân cấp khác nhau mà không bị ràng buộc bởi giới hạn kế thừa đơn (Single Inheritance)",
-        "Tự động nén dung lượng file ảnh PNG",
-        "Ngăn chặn việc sửa đổi mã nguồn ứng dụng"
-      ],
-      "answer": 1,
-      "explain": "Dart chỉ hỗ trợ đơn kế thừa (`extends 1 lớp cha`). `Mixin` (dùng từ khóa `with`) cho phép 'nhúng' các đoạn mã chức năng (như log audit, kiểm tra quyền, ticker animation) vào bất kỳ lớp nào một cách linh hoạt.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_21",
-      "cat": "c10",
-      "question": "Kỹ thuật 'Safe Execution Wrapper' trong tầng Service / Repository của Flutter được thiết kế nhằm mục đích chính là gì?",
-      "options": [
-        "Tăng tốc độ mạng internet lên gấp đôi",
-        "Bọc các lệnh gọi mạng / tệp bằng khối try-catch tập trung, chuyển đổi các ngoại lệ kỹ thuật thô thành các Custom Exception có ngữ nghĩa rõ ràng, ngăn ngừa ứng dụng bị sập đột ngột (Crash)",
-        "Tự động sinh mã nguồn giao diện",
-        "Mã hóa màn hình hiển thị"
-      ],
-      "answer": 1,
-      "explain": "Safe Execution Wrapper bắt toàn bộ các lỗi tiềm ẩn (SocketException, HttpException, TimeoutException) tại tầng Service và bọc lại thành các lỗi nghiệp vụ dễ hiểu (NetworkException, ServerException), ngăn chặn hoàn toàn việc văng lỗi unhandled exception làm crash app.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_22",
-      "cat": "c10",
-      "question": "Để chuyển một luồng Stream từ dạng 'Single-subscription' (chỉ cho phép 1 listener duy nhất) sang dạng cho phép NHIỀU listener cùng đồng thời lắng nghe trong Flutter, phương thức nào được sử dụng?",
-      "options": [
-        "stream.toList()",
-        "stream.asBroadcastStream()",
-        "stream.distinct()",
-        "stream.expand()"
-      ],
-      "answer": 1,
-      "explain": "Mặc định `Stream` trong Dart chỉ cho phép 1 đối tượng đăng ký `listen()`. Nếu gọi `listen()` lần thứ hai sẽ ném `StateError`. Sử dụng `stream.asBroadcastStream()` để chuyển đổi thành Broadcast Stream cho phép nhiều widget cùng lắng nghe.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_23",
-      "cat": "c10",
-      "question": "Khi sử dụng AnimationController trong Flutter, tại sao State của StatefulWidget bắt buộc phải sử dụng mixin TickerProviderStateMixin hoặc SingleTickerProviderStateMixin?",
-      "options": [
-        "Để có thể dùng được hàm print()",
-        "Để cung cấp Ticker (bộ đếm nhịp đồng hồ đồng bộ với tần số quét của màn hình 60/120 Hz) cho AnimationController, đồng thời tự động dừng Ticker khi widget không còn hiển thị để tiết kiệm pin",
-        "Để tải video từ mạng",
-        "Để cho phép xoay màn hình ngang"
-      ],
-      "answer": 1,
-      "explain": "`AnimationController` cần tham số `vsync: this`. Mixin `SingleTickerProviderStateMixin` biến State thành một `TickerProvider`, giúp hoạt ảnh đồng bộ chính xác với chu kỳ vẽ khung hình (vSync) của phần cứng và ngừng đếm khi màn hình bị ẩn.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_24",
-      "cat": "c10",
-      "question": "Lớp CurvedAnimation trong hệ thống hoạt ảnh Flutter được dùng nhằm mục đích gì?",
-      "options": [
-        "Bo tròn góc của Container",
-        "Áp dụng đường cong gia tốc (Curve) phi tuyến tính (như Curves.easeInOut, Curves.bounceOut) lên giá trị tiến trình hoạt ảnh của AnimationController để chuyển động trông tự nhiên và có độ nảy",
-        "Tự động tăng tốc độ CPU",
-        "Vẽ đường cong parabol trên đồ thị"
-      ],
-      "answer": 1,
-      "explain": "`AnimationController` tăng giá trị tuyến tính đều đặn từ 0.0 đến 1.0 (nhìn rất cứng nhắc). `CurvedAnimation(parent: controller, curve: Curves.bounceOut)` biến đổi tiến trình này theo các hàm phi tuyến tính, tạo ra các hiệu ứng chuyển động chân thực (nảy, giảm tốc, đàn hồi).",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_25",
-      "cat": "c10",
-      "question": "Trong kiến trúc Flutter, 'Platform Channels' (Kênh nền tảng) đóng vai trò gì?",
-      "options": [
-        "Kênh truyền hình trực tuyến dành riêng cho lập trình viên Flutter",
-        "Cơ chế truyền thông điệp nhị phân bất đồng bộ cho phép mã Dart gọi các API native bản địa của hệ điều hành (như pin, camera, cảm biến) và nhận kết quả trả về từ mã Java/Kotlin hoặc Swift/Objective-C",
-        "Công cụ tự động dịch giao diện sang tiếng Việt",
-        "Hệ thống phân phối gói thư viện pub.dev"
-      ],
-      "answer": 1,
-      "explain": "Flutter sử dụng `MethodChannel` (thuộc Platform Channels) làm cầu nối gửi các thông điệp có cấu trúc giữa mã Dart và mã Native (Android: Kotlin/Java; iOS: Swift/Obj-C) để truy cập các tính năng phần cứng độc quyền mà framework chưa bọc sẵn.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_26",
-      "cat": "c10",
-      "question": "Trong thư viện provider, phương thức context.select<T, R>(R Function(T) selector) được sử dụng nhằm mục đích tối ưu hóa hiệu năng nào sau đây?",
-      "options": [
-        "Tự động giải phóng bộ nhớ của model T",
-        "Chỉ lắng nghe một trường dữ liệu (thuộc tính) cụ thể trong model T; widget chỉ rebuild khi trường dữ liệu R này thực sự thay đổi giá trị, bỏ qua các thay đổi của những trường khác",
-        "Xóa bỏ hoàn toàn nhu cầu sử dụng hàm build()",
-        "Chuyển đổi kiểu dữ liệu của T sang kiểu R"
-      ],
-      "answer": 1,
-      "explain": "`context.select<T, R>()` là kỹ thuật tối ưu hóa re-render vi mô (fine-grained re-rendering): widget chỉ rebuild khi kết quả trả về của hàm selector thay đổi (ví dụ: `context.select<CartModel, int>((c) => c.itemCount)` chỉ rebuild khi số lượng item đổi, giá trị tổng tiền đổi không làm rebuild widget này).",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_27",
-      "cat": "c10",
-      "question": "Widget Selector<A, S> trong Provider có điểm khác biệt nổi bật gì so với widget Consumer<A>?",
-      "options": [
-        "Selector chạy trên luồng nền của hệ điều hành",
-        "Consumer lắng nghe toàn bộ model A và rebuild mỗi khi A gọi notifyListeners(), trong khi Selector nhận vào hàm selector: (context, a) => ... để lọc lấy giá trị S và CHỈ REBUILD khi giá trị S bị thay đổi",
-        "Selector chỉ có thể dùng cho số nguyên int",
-        "Selector không có tham số builder"
-      ],
-      "answer": 1,
-      "explain": "`Selector<A, S>` kết hợp sức mạnh của `Consumer` và `context.select`: nó lọc một phần dữ liệu từ model A thông qua hàm selector, và chỉ khi giá trị được chọn thay đổi thì builder của Selector mới chạy lại, giúp tối ưu hiệu năng tối đa cho màn hình phức tạp.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_28",
-      "cat": "c10",
-      "question": "Widget MultiProvider được thiết kế để giải quyết vấn đề cấu trúc mã nguồn nào khi một ứng dụng cần cung cấp nhiều Provider khác nhau ở gốc (Root)?",
-      "options": [
-        "Tự động kết nối cơ sở dữ liệu Firebase",
-        "Tránh hiện tượng 'Pyramid of Doom' (lồng nhau quá nhiều tầng Provider con lùi sâu vào góc màn hình), giúp định nghĩa danh sách các Provider một cách phẳng và gọn gàng",
-        "Chạy các provider song song trên đa nhân CPU",
-        "Tăng dung lượng lưu trữ của máy ảo"
-      ],
-      "answer": 1,
-      "explain": "Thay vì viết lồng nhau: `ProviderA(child: ProviderB(child: ProviderC(child: MyApp())))`, ta dùng `MultiProvider(providers: [ProviderA(), ProviderB(), ProviderC()], child: MyApp())` để mã nguồn phẳng, rõ ràng và dễ bảo trì.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_29",
-      "cat": "c10",
-      "question": "Tại sao việc gọi phương thức notifyListeners() trực tiếp bên trong hàm build() của một Widget lại bị nghiêm cấm trong Flutter?",
-      "options": [
-        "Vì notifyListeners() chỉ được phép viết bằng tiếng Anh",
-        "Vì hàm build() đang trong quá trình tính toán dựng cây giao diện; nếu gọi notifyListeners() sẽ kích hoạt một chu kỳ rebuild mới ngay trong lúc đang build, dẫn đến vòng lặp vô tận (Infinite Rebuild Loop) và ném ngoại lệ FlutterError",
-        "Vì notifyListeners() sẽ xóa sạch biến State của widget",
-        "Vì nó làm ứng dụng tự động đóng lại"
-      ],
-      "answer": 1,
-      "explain": "Gọi `notifyListeners()` (hoặc `setState()`) trong hàm `build()` sẽ gây lỗi: 'setState() or markNeedsBuild() called during build'. Khi đang dựng giao diện, không được phép phát tín hiệu yêu cầu dựng lại giao diện, gây crash hoặc vòng lặp vô tận.",
-      "trap": false,
-      "difficulty": "hard",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_30",
-      "cat": "c10",
-      "question": "Sự khác biệt kỹ thuật giữa ValueNotifier<T> và ChangeNotifier trong Flutter là gì?",
-      "options": [
-        "ValueNotifier không thể dùng được trên mobile",
-        "ChangeNotifier quản lý nhiều trạng thái phức tạp và yêu cầu lập trình viên phải tự gọi notifyListeners(); trong khi ValueNotifier<T> là lớp con kế thừa quản lý một giá trị đơn lẻ và TỰ ĐỘNG gọi notifyListeners() mỗi khi thuộc tính .value được gán giá trị mới",
-        "ValueNotifier chỉ lưu được kiểu chuỗi String",
-        "ChangeNotifier không hỗ trợ mô hình hướng đối tượng"
-      ],
-      "answer": 1,
-      "explain": "`ValueNotifier<T>` bọc một giá trị đơn lẻ. Khi ta gán `notifier.value = newValue;`, setter nội bộ sẽ so sánh và tự động kích hoạt `notifyListeners()` nếu giá trị thay đổi, không cần lập trình viên phải gọi hàm thông báo thủ công.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_31",
-      "cat": "c10",
-      "question": "Widget ValueListenableBuilder<T> có ưu điểm kiến trúc gì khi muốn quản lý trạng thái phản ứng mà KHÔNG CẦN cài đặt thêm bất kỳ thư viện bên ngoài nào?",
-      "options": [
-        "Tự động vẽ đồ thị hình tròn",
-        "Lắng nghe trực tiếp một ValueNotifier<T> (đã có sẵn trong core Flutter) và tự động rebuild phần widget con mỗi khi .value thay đổi, mang lại giải pháp State Management cực nhẹ không phụ thuộc third-party",
-        "Chỉ có thể chạy trên trình duyệt web",
-        "Không nhận tham số builder"
-      ],
-      "answer": 1,
-      "explain": "`ValueListenableBuilder<T>` là widget dựng sẵn của Flutter core, nhận vào `valueListenable: myNotifier` và `builder: (context, value, child) => ...`. Đây là cách quản lý state cực nhẹ cho các màn hình đơn giản mà không cần cài thêm package `provider`.",
-      "trap": false,
-      "difficulty": "medium",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_35",
-      "cat": "c10",
-      "question": "Thực nghiệm đối chứng giữa 2 nút bấm xử lý bài toán nặng (như tính số Fibonacci thứ 45) chứng minh điều gì?",
-      "options": [
-        "Nút 1 chạy trên Main Thread làm con quay CircularProgressIndicator bị đơ cứng (UI Freeze); trong khi Nút 2 chạy qua hàm compute() chuyển tác vụ sang Isolate nền giúp con quay vẫn xoay mượt mà 60 FPS",
-        "Cả 2 nút bấm đều làm treo ứng dụng như nhau",
-        "Hàm compute() chỉ chạy được trên điện thoại iPhone",
-        "Main Thread luôn xử lý toán học nhanh hơn Isolate gấp 10 lần"
+        "Điều khiển tiêu điểm nhập liệu (focus), như tự động chuyển con trỏ sang ô tiếp theo hoặc ẩn bàn phím khi hoàn tất",
+        "Kiểm tra định dạng email bằng biểu thức chính quy",
+        "Tạo danh sách cuộn dạng lưới",
+        "Quản lý định tuyến giữa các màn hình"
       ],
       "answer": 0,
-      "explain": "Vì Dart chạy đơn luồng trên Main UI Thread, nếu chạy vòng lặp tính toán nặng trực tiếp, UI Thread sẽ bị nghẽn (con quay progress bị đông cứng). Khi dùng `compute()`, tác vụ được đẩy sang Isolate chạy trên nhân CPU khác, giúp Main Thread thảnh thơi vẽ khung hình 60/120 FPS.",
-      "trap": false,
+      "explain": "`FocusNode` giúp quản lý trạng thái focus của các ô nhập liệu và hỗ trợ luồng nhập liệu mượt mà cho người dùng.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_36",
-      "cat": "c10",
-      "question": "Khi sử dụng hàm tiện ích compute(callbackFunction, message), nếu cần truyền NHIỀU THAM SỐ khác nhau vào hàm xử lý nền, cách giải quyết chuẩn mực trong Dart là gì?",
+      "id": "fl2_11",
+      "cat": "c9",
+      "question": "Sự khác biệt dễ thấy nhất giữa **`GestureDetector`** và **`InkWell`** khi bắt sự kiện `onTap` là gì?",
       "options": [
-        "Không thể truyền nhiều tham số; hàm compute chỉ hỗ trợ đúng 1 biến số nguyên",
-        "Gom toàn bộ các tham số cần thiết vào một cấu trúc dữ liệu duy nhất (như Map<String, dynamic>, List, một đối tượng Data Class hoặc Dart 3 Record) rồi truyền vào đối số message",
-        "Gán các tham số vào biến toàn cục static rồi đọc trong callback",
-        "Gọi hàm compute liên tiếp nhiều lần"
+        "`InkWell` hiển thị thêm hiệu ứng gợn sóng (ripple) chuẩn Material khi chạm, còn `GestureDetector` chỉ bắt cử chỉ mà không tạo hiệu ứng thị giác",
+        "`GestureDetector` không hỗ trợ sự kiện `onTap`",
+        "`InkWell` chỉ dùng được cho việc nhập văn bản",
+        "`GestureDetector` bắt buộc phải nằm trong `Scaffold`"
       ],
-      "answer": 1,
-      "explain": "Hàm `compute()` chỉ nhận duy nhất một đối số thứ hai là `message`. Để truyền nhiều tham số (ví dụ: chuỗi json, mã khóa token, đường dẫn tệp), ta đóng gói chúng vào một `Map`, `Record` (ví dụ `(data, threshold)`) hoặc một custom data class.",
-      "trap": false,
+      "answer": 0,
+      "explain": "`InkWell` cung cấp phản hồi thị giác (Material ripple) giúp người dùng thấy rõ vùng có thể bấm; `GestureDetector` dùng khi muốn bắt nhiều loại cử chỉ mà không cần hiệu ứng ripple.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_37",
-      "cat": "c10",
-      "question": "Trong kiến trúc 4 tầng MVVM, tầng View giao tiếp với tầng Service (API / Database) theo quy tắc nào để đảm bảo tính chuẩn mực?",
+      "id": "fl2_12",
+      "cat": "c9",
+      "question": "Trong Flutter, khi truyền `VoidCallback onPressed` từ widget cha xuống một widget nút con, vai trò của **sự kiện tương tác** và **nơi lưu giữ trạng thái** được phân tách như thế nào?",
       "options": [
-        "Tầng View gọi trực tiếp các hàm của Service để nhận kết quả cho nhanh",
-        "Tầng View TUYỆT ĐỐI KHÔNG giao tiếp trực tiếp với Service; mọi yêu cầu lấy dữ liệu phải thông qua ViewModel, và View chỉ lắng nghe trạng thái (State) từ ViewModel",
-        "Tầng Service sẽ tự động khởi tạo View khi có dữ liệu mạng trả về",
-        "Tầng View và Service hợp nhất vào làm một file duy nhất"
+        "Widget con chỉ phát hiện thao tác và gọi callback `onPressed`; widget cha (nơi giữ state) xử lý logic và cập nhật trạng thái",
+        "Widget con tự ý sửa biến `final` của widget cha trực tiếp",
+        "Cả sự kiện lẫn trạng thái đều phải đặt trong hàm `main()`",
+        "Callback chỉ dùng để đổi màu chữ, không thể thay đổi trạng thái"
       ],
-      "answer": 1,
-      "explain": "Trong MVVM, nguyên tắc phân tách trách nhiệm (Separation of Concerns) quy định: View không được biết đến Service. View chỉ tương tác với ViewModel. Điều này giúp View độc lập với nguồn dữ liệu, và logic trong ViewModel có thể dễ dàng viết Unit Test mà không cần render UI.",
-      "trap": false,
+      "answer": 0,
+      "explain": "Tách sự kiện tương tác (nút con gọi callback) khỏi nơi sở hữu state giúp widget con gọn nhẹ và dễ tái sử dụng ở nhiều ngữ cảnh.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_38",
-      "cat": "c10",
-      "question": "Để quản lý trạng thái tải dữ liệu bất đồng bộ một cách trực quan trong ViewModel, việc sử dụng một Enum ViewState (như enum ViewState { idle, busy, error }) mang lại lợi ích gì?",
+      "id": "fl2_13",
+      "cat": "c9",
+      "question": "Trong một nút chuẩn như `ElevatedButton(onPressed: null, child: Text('Gửi'))`, việc truyền `onPressed: null` có ý nghĩa gì?",
       "options": [
-        "Giảm kích thước file cài đặt APK xuống một nửa",
-        "Rõ ràng hóa các pha trạng thái của màn hình; tầng View có thể switch-case trên ViewState để hiển thị chính xác: vòng xoay đang tải (busy), giao diện dữ liệu (idle) hoặc thông báo lỗi (error)",
-        "Tự động giải phóng con trỏ bộ nhớ",
-        "Tắt toàn bộ thông báo lỗi của hệ điều hành"
+        "Vô hiệu hóa nút (disabled state) — người dùng không thể bấm và nút tự hiển thị kiểu bị khóa",
+        "Gây crash ứng dụng ngay lập tức",
+        "Tự động bấm nút liên tục mỗi giây",
+        "Xóa nút khỏi màn hình"
       ],
-      "answer": 1,
-      "explain": "Sử dụng `enum ViewState { idle, busy, error }` là mẫu thiết kế chuẩn trong Flutter MVVM. Thay vì dùng nhiều cờ boolean rời rạc (`isLoading`, `hasError`), một biến trạng thái duy nhất giúp tránh các trạng thái mâu thuẫn (như vừa loading vừa error).",
-      "trap": false,
+      "answer": 0,
+      "explain": "Truyền `onPressed: null` là cách chuẩn trong Flutter để đưa nút về trạng thái vô hiệu hóa (disabled), ví dụ khi biểu mẫu đang gửi dữ liệu.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_41",
-      "cat": "c10",
-      "question": "Để xây dựng bảng giá chứng khoán cập nhật liên tục hoặc đồng hồ đếm ngược, tại sao StreamBuilder lại vượt trội hơn dùng Timer kết hợp setState()?",
+      "id": "fl2_14",
+      "cat": "c9",
+      "question": "Để cập nhật giao diện ở mức cơ bản ngay sau khi người dùng bấm nút tăng bộ đếm trong một `StatefulWidget`, ta cần gọi gì bên trong callback `onPressed`?",
       "options": [
-        "Vì StreamBuilder không tiêu tốn pin của thiết bị",
-        "Vì StreamBuilder thu hẹp phạm vi re-render: chỉ có chính widget hiển thị giá tiền/đồng hồ được vẽ lại cục bộ, không làm rebuild toàn bộ cây giao diện của trang màn hình như setState()",
-        "Vì StreamBuilder tự động kết nối mạng vệ tinh",
-        "Vì Timer bị cấm sử dụng trong Flutter"
+        "Gọi `setState(() { count++; });`",
+        "Chỉ cần viết `count++;` mà không cần gọi gì thêm",
+        "Gọi `dispose()`",
+        "Gọi `Navigator.pop(context)`"
       ],
-      "answer": 1,
-      "explain": "Gọi `setState()` trong StatefulWidget sẽ làm chạy lại toàn bộ hàm `build()` của màn hình (kể cả Header, Background, các nút bấm tĩnh). Dùng `StreamBuilder` bao bọc riêng ô hiển thị số đếm sẽ chỉ rebuild đúng ô đó, giữ giao diện cực kỳ mượt mà.",
-      "trap": false,
+      "answer": 0,
+      "explain": "Thay đổi biến trong `setState(...)` báo cho Flutter biết trạng thái đã thay đổi và cần chạy lại hàm `build()` để cập nhật giao diện.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_43",
-      "cat": "c10",
-      "question": "Kỹ thuật Safe Execution Wrapper bọc các lời gọi hàm nghiệp vụ bằng khối try-catch và chuyển đổi sang Custom Exception (như NetworkException, ServerException) mang lại lợi ích gì?",
+      "id": "fl2_15",
+      "cat": "c9",
+      "question": "Khi một phần tử giao diện tùy biến (như một thẻ card sản phẩm) cần có phản hồi chạm trực quan rõ ràng trên giao diện Material, ta nên bọc nó bằng widget nào?",
       "options": [
-        "Tự động sửa lỗi phần cứng cho máy tính",
-        "Ngăn chặn triệt để lỗi ngoại lệ không được kiểm soát (Unhandled Exception) làm sập (crash) ứng dụng, đồng thời chuẩn hóa thông báo lỗi thân thiện cho tầng giao diện người dùng",
-        "Tăng tốc độ truy vấn cơ sở dữ liệu lên 200%",
-        "Thay thế hoàn toàn ngôn ngữ lập trình Dart"
+        "`InkWell` (kết hợp `onTap` bên trong ngữ cảnh `Material`)",
+        "`SizedBox`",
+        "`Padding`",
+        "`FutureBuilder`"
       ],
-      "answer": 1,
-      "explain": "Safe Execution Wrapper là kỹ thuật phòng vệ: bắt tất cả các lỗi hạ tầng (SocketException, TimeoutException) tại Service và bọc lại thành các ngoại lệ có ý nghĩa nghiệp vụ (Custom Exception). Tầng UI chỉ cần bắt các Custom Exception này và hiển thị thông báo rõ ràng cho người dùng.",
-      "trap": false,
+      "answer": 0,
+      "explain": "`InkWell` mang lại hiệu ứng ripple rõ ràng khi chạm, tăng trải nghiệm phản hồi tương tác.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_44",
-      "cat": "c10",
-      "question": "Trong mô hình luồng dữ liệu một chiều (Unidirectional Data Flow) của kiến trúc MVVM, thứ tự các bước diễn ra khi người dùng bấm nút 'Tải lại danh sách' là gì?",
+      "id": "fl2_16",
+      "cat": "c9",
+      "question": "Đặc trưng của **Implicit Animation** (như `AnimatedContainer`, `AnimatedOpacity`) trong Flutter là gì?",
       "options": [
-        "View &rarr; Service &rarr; Database &rarr; View",
-        "View tiếp nhận sự kiện bấm &rarr; View gọi hàm trên ViewModel qua context.read() &rarr; ViewModel cập nhật state sang Busy & phát notifyListeners() &rarr; ViewModel gọi Service lấy dữ liệu &rarr; ViewModel cập nhật dữ liệu & phát notifyListeners() &rarr; View tự động render lại kết quả",
-        "Service gọi ViewModel &rarr; ViewModel gọi View &rarr; View gọi Database",
-        "ViewModel tự động bấm nút trên View"
+        "Chỉ cần cung cấp `duration` và thay đổi giá trị thuộc tính (kích thước, màu sắc, độ mờ...), Flutter tự động tạo chuyển động mượt mà không cần tự quản lý `AnimationController`",
+        "Bắt buộc phải tự tạo `AnimationController`, `Tween` và tự gọi `dispose()` thủ công",
+        "Chỉ chạy được trên máy tính để bàn",
+        "Không thể thay đổi kích thước hay màu sắc"
       ],
-      "answer": 1,
-      "explain": "Luồng dữ liệu một chiều chuẩn: Sự kiện người dùng đi từ View lên ViewModel. ViewModel gọi Service lấy dữ liệu, thay đổi trạng thái và phát `notifyListeners()`. Dữ liệu mới và trạng thái giao diện chảy từ ViewModel xuống View qua `context.watch()`.",
-      "trap": false,
+      "answer": 0,
+      "explain": "Implicit animation rất đơn giản cho các hiệu ứng chuyển trạng thái cơ bản: chỉ cần đổi thuộc tính trong `setState` kèm `duration`.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_49",
-      "cat": "c10",
-      "question": "Trong mô hình MVVM, tại sao việc khởi tạo đối tượng Service trực tiếp bằng `final _service = MyService();` bên trong ViewModel lại kém linh hoạt hơn việc truyền qua Constructor (Dependency Injection)?",
+      "id": "fl2_17",
+      "cat": "c9",
+      "question": "Khi nào nên sử dụng **`AnimationController`** thay vì Implicit Animation cơ bản?",
       "options": [
-        "Vì MyService() sẽ chiếm gấp đôi dung lượng bộ nhớ RAM",
-        "Vì khởi tạo cứng sẽ tạo ra sự phụ thuộc chặt chẽ (Tightly Coupled), khiến lập trình viên KHÔNG THỂ tráo đổi sang MockService (dịch vụ giả lập) khi viết Unit Test tự động cho ViewModel",
-        "Vì Dart không cho phép khởi tạo đối tượng trong class",
-        "Vì MyService bắt buộc phải có từ khóa late"
+        "Khi cần kiểm soát chi tiết tiến trình hoạt ảnh như chủ động chạy, dừng, lặp lại hoặc đảo ngược chuyển động",
+        "Khi chỉ cần đổi màu nền một nút bấm trong 200ms",
+        "Khi không muốn viết bất kỳ mã quản lý tài nguyên nào",
+        "Khi cần kiểm tra hợp lệ dữ liệu biểu mẫu"
       ],
-      "answer": 1,
-      "explain": "Áp dụng Dependency Injection (DI) qua constructor `MyViewModel({MyService? service}) : _service = service ?? MyService();` cho phép ta dễ dàng truyền `MockService` khi viết Unit Test mà không cần phải gọi API thực tế.",
-      "trap": false,
+      "answer": 0,
+      "explain": "`AnimationController` (Explicit Animation) cho phép điều khiển linh hoạt (`forward`, `reverse`, `repeat`, `stop`) mà Implicit Animation không đáp ứng đủ.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_50",
-      "cat": "c10",
-      "question": "Tóm kết kiến trúc State Management trong Flutter: Khi nào nên sử dụng `setState()`, khi nào nên sử dụng `Provider`, và khi nào nên sử dụng `compute()`?",
+      "id": "fl2_18",
+      "cat": "c9",
+      "question": "Nguyên tắc quan trọng nhất khi quản lý tài nguyên của **`AnimationController`** trong `StatefulWidget` là gì?",
       "options": [
-        "Luôn luôn dùng setState() cho mọi tình huống bất kể kích thước ứng dụng",
-        "Dùng setState() cho Ephemeral State cục bộ (1 widget nhỏ); dùng Provider cho App State chia sẻ nhiều màn hình và tách biệt MVVM; dùng compute() khi có tác vụ tính toán nặng ngốn CPU cần chạy trên Isolate nền để không giật lag UI",
-        "Dùng compute() để hiển thị văn bản Text, dùng setState() cho mạng, dùng Provider để đóng ứng dụng",
-        "Không có quy tắc nào, sử dụng tùy hứng"
+        "Luôn gọi `controller.dispose()` bên trong phương thức `State.dispose()` để tránh rò rỉ tài nguyên",
+        "Khởi tạo `AnimationController` mới bên trong mỗi lần chạy `build()`",
+        "Không bao giờ dừng controller kể cả khi đã thoát màn hình",
+        "Lưu `AnimationController` trong biến `const`"
       ],
-      "answer": 1,
-      "explain": "Quy chuẩn kiến trúc Flutter: (1) `setState`: Quản lý UI state nhỏ cục bộ (index tab, ẩn hiện textfield); (2) `Provider`: Quản lý App state toàn cục, logic nghiệp vụ tách tầng MVVM; (3) `compute()`: Xử lý tác vụ tính toán CPU-intensive trên luồng Isolate độc lập để giữ vững 60 FPS mượt mà.",
-      "trap": false,
+      "answer": 0,
+      "explain": "Giống các controller khác, `AnimationController` giữ ticker theo nhịp khung hình nên bắt buộc phải `dispose()` khi widget bị hủy.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_m1",
-      "cat": "c10",
-      "question": "Những cách nào sau đây khi đọc dữ liệu từ `Provider` trong Flutter sẽ KHÔNG gây Rebuild lại Widget khi State thay đổi?",
+      "id": "fl2_19",
+      "cat": "c9",
+      "question": "Nhận định nào sau đây ĐÚNG về **thời điểm sử dụng animation và tác động tới UX**?",
       "options": [
-        "context.read<MyModel>()",
-        "Provider.of<MyModel>(context, listen: false)",
-        "context.watch<MyModel>()",
-        "Consumer<MyModel>(builder: ...)"
+        "Animation nên ngắn gọn, mượt và có mục đích rõ ràng (dẫn hướng sự chú ý, phản hồi thao tác); lạm dụng animation quá chậm sẽ gây khó chịu cho người dùng",
+        "Mọi màn hình càng có nhiều hiệu ứng nhấp nháy kéo dài 3–5 giây thì UX càng tốt",
+        "Animation hoàn toàn không ảnh hưởng đến trải nghiệm người dùng",
+        "Chỉ nên thêm animation sau khi tắt hết phản hồi tương tác"
       ],
-      "answer": [
-        0,
-        1
-      ],
-      "explain": "`context.read<T>()` và `Provider.of<T>(context, listen: false)` chỉ lấy tham chiếu hiện tại của Model một lần duy nhất mà không đăng ký lắng nghe thay đổi, do đó không trigger rebuild Widget (thường dùng trong callback hàm `onPressed`). Ngược lại, `watch` và `Consumer` đều đăng ký lắng nghe và sẽ rebuild Widget mỗi khi `notifyListeners()` được gọi.",
-      "trap": false,
+      "answer": 0,
+      "explain": "Animation hiệu quả giúp giao diện tự nhiên và dễ hiểu trạng thái thay đổi, nhưng nếu quá dài hoặc thừa thãi sẽ làm chậm thao tác người dùng.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_m2",
-      "cat": "c10",
-      "question": "Những phát biểu nào sau đây ĐÚNG về `InheritedWidget` trong nền tảng Flutter?",
+      "id": "fl2_20",
+      "cat": "c9",
+      "question": "Trong các cử chỉ nâng cao (`GestureDetector`), ngoài chạm đơn (`onTap`), những cử chỉ phổ biến nào thường kết hợp với animation phản hồi?",
       "options": [
-        "Là cơ chế cấp thấp giúp phân phối dữ liệu hiệu quả từ tổ tiên xuống các Widget con ở mọi độ sâu trong cây",
-        "Widget con tra cứu dữ liệu từ InheritedWidget tổ tiên với độ phức tạp thời gian O(1) thông qua bảng băm của Element",
-        "Phương thức updateShouldNotify() quyết định việc có thông báo cho các Widget con phụ thuộc rebuild lại khi dữ liệu thay đổi hay không",
-        "Bản thân InheritedWidget có thể lưu trữ trạng thái biến đổi (mutable state) và trực tiếp gọi setState()"
+        "Chạm đúp (`onDoubleTap`), nhấn giữ (`onLongPress`) và kéo/vuốt (`onPanUpdate` / `Dismissible`)",
+        "Chỉ có duy nhất sự kiện `onBuild`",
+        "Chỉ có sự kiện `onDispose`",
+        "Không thể kết hợp cử chỉ với animation trong Flutter"
+      ],
+      "answer": 0,
+      "explain": "Kết hợp cử chỉ (`onDoubleTap`, `onLongPress`, kéo/vuốt) với animation phản hồi giúp giao diện trực quan và tự nhiên hơn.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_21",
+      "cat": "c9",
+      "question": "Widget **`Navigator`** trong Flutter quản lý các màn hình (routes) theo cấu trúc dữ liệu nào?",
+      "options": [
+        "Ngăn xếp (Stack — vào sau ra trước): `push` để mở màn hình mới, `pop` để quay lại màn hình trước",
+        "Hàng đợi vòng tròn không thể quay lại",
+        "Bảng băm ngẫu nhiên không có thứ tự",
+        "Tệp văn bản tuần tự"
+      ],
+      "answer": 0,
+      "explain": "`Navigator` quản lý các `Route` theo ngăn xếp: `Navigator.push` đẩy màn hình mới lên đỉnh stack và `Navigator.pop` gỡ màn hình hiện tại để quay lại.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_22",
+      "cat": "c9",
+      "question": "Cách phổ biến và an toàn kiểu (type-safe) nhất để **truyền tham số** sang màn hình chi tiết khi dùng `Navigator.push` là gì?",
+      "options": [
+        "Truyền trực tiếp dữ liệu qua **constructor** của widget màn hình đích trong `MaterialPageRoute`",
+        "Ghi dữ liệu vào một tệp tạm trên ổ cứng rồi đọc lại",
+        "Nối tất cả dữ liệu vào tiêu đề `AppBar`",
+        "Dùng biến toàn cục `dynamic` cho mọi màn hình"
+      ],
+      "answer": 0,
+      "explain": "Truyền tham số trực tiếp qua constructor (vd `DetailScreen(product: item)`) rõ ràng, dễ kiểm tra kiểu lúc biên dịch.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_23",
+      "cat": "c9",
+      "question": "Để màn hình B trả một kết quả (ví dụ lựa chọn của người dùng) về lại màn hình A khi quay về, ta kết hợp cặp thao tác nào?",
+      "options": [
+        "Màn hình A dùng `final result = await Navigator.push(...);` và màn hình B gọi `Navigator.pop(context, data);`",
+        "Màn hình B gọi `setState()` của màn hình A trực tiếp",
+        "Màn hình A gọi `Navigator.pop()` trước khi mở màn hình B",
+        "Không thể trả dữ liệu ngược về màn hình trước trong Flutter"
+      ],
+      "answer": 0,
+      "explain": "`Navigator.push` trả về một `Future` sẽ hoàn thành với giá trị truyền vào `Navigator.pop(context, data)`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_24",
+      "cat": "c9",
+      "question": "Khi ứng dụng có luồng điều hướng phức tạp (nhiều tầng lồng nhau, cần đồng bộ URL trên Web hoặc hỗ trợ deep linking), giải pháp điều hướng nào được Flutter khuyến nghị tìm hiểu?",
+      "options": [
+        "Router API (Navigator 2.0 / các gói xây dựng trên Router API như `go_router`)",
+        "Chỉ dùng duy nhất `setState()` để ẩn hiện toàn bộ ứng dụng trong một `Column`",
+        "Tạo nhiều hàm `main()` khác nhau",
+        "Dùng `SingleChildScrollView` thay cho điều hướng"
+      ],
+      "answer": 0,
+      "explain": "Named routes phù hợp ứng dụng nhỏ/vừa, còn khi luồng phức tạp (deep link, Web URL, điều hướng lồng nhau) nên dùng Router API (như `go_router`).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_25",
+      "cat": "c9",
+      "question": "Khi người dùng đăng nhập thành công và chuyển sang màn hình chính (Home), tại sao thường dùng `Navigator.pushReplacement` thay vì `Navigator.push`?",
+      "options": [
+        "Để thay thế màn hình Đăng nhập trong stack, tránh việc người dùng bấm nút Back lại quay ngược về màn hình Đăng nhập",
+        "Vì `Navigator.push` không mở được màn hình chính",
+        "Để giữ lại 10 bản sao của màn hình Đăng nhập trong bộ nhớ",
+        "Để tắt hoàn toàn nút bấm trên màn hình chính"
+      ],
+      "answer": 0,
+      "explain": "Quản lý stack điều hướng hợp lý (như `pushReplacement` sau đăng nhập) giúp luồng quay lại tự nhiên và đúng kỳ vọng UX.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_26",
+      "cat": "c9",
+      "question": "Trong Named Routes, câu lệnh `Navigator.pushNamed(context, '/settings')` thực hiện việc gì?",
+      "options": [
+        "Mở màn hình đã được đăng ký tương ứng với tên đường dẫn `'/settings'` trong bảng `routes` của ứng dụng",
+        "Đóng toàn bộ ứng dụng ngay lập tức",
+        "Xóa đường dẫn `'/settings'` khỏi bộ nhớ",
+        "Tải lại tệp `pubspec.yaml`"
+      ],
+      "answer": 0,
+      "explain": "Named routes ánh xạ chuỗi tên đường dẫn (như `'/settings'`) tới màn hình tương ứng giúp quản lý điểm đến tập trung.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m1",
+      "cat": "c9",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **danh sách, lưới dữ liệu và cuộn** trong Flutter?",
+      "options": [
+        "`ListView.builder` áp dụng lazy loading ở mức giao diện nên rất hiệu quả cho danh sách dài",
+        "`SingleChildScrollView` thích hợp cho bố cục ngắn có thể cuộn như trang biểu mẫu",
+        "`GridView` dùng để trình bày các phần tử theo dạng lưới nhiều cột",
+        "`ListView(children: [...])` tự động lazy load 100.000 mục mà không tốn bộ nhớ"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "`InheritedWidget` là nền tảng của Provider/Theme/MediaQuery, cho phép tra cứu $O(1)$ thông qua bảng băm của Element và điều phối rebuild qua `updateShouldNotify()`. Tuy nhiên, bản thân InheritedWidget là `Widget` (luôn immutable), nó không thể tự lưu mutable state hay gọi `setState()` trực tiếp mà phải được quản lý bởi một `StatefulWidget` bao bọc bên ngoài.",
-      "trap": false,
-      "difficulty": "hard",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_m3",
-      "cat": "c10",
-      "question": "Trong kiến trúc chuẩn 4 tầng MVVM của dự án Flutter chuyên nghiệp, những tầng nào sau đây KHÔNG ĐƯỢC PHÉP chứa code giao diện (BuildContext, Widget UI)?",
-      "options": [
-        "Models (Thực thể dữ liệu & Serialization)",
-        "Services (Gọi API qua mạng, cơ sở dữ liệu local)",
-        "ViewModels (Quản lý State và logic nghiệp vụ, kế thừa ChangeNotifier)",
-        "Views (Các màn hình, trang và custom Widget giao diện)"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "Trong kiến trúc MVVM: Models, Services và ViewModels là các tầng logic nghiệp vụ hoàn toàn độc lập với UI framework, tuyệt đối không được dính líu đến `BuildContext` hay các Widget cụ thể để đảm bảo khả năng Unit Test tự động. Chỉ có tầng Views mới chịu trách nhiệm hiển thị UI và nhận tương tác từ người dùng.",
-      "trap": false,
+      "explain": "`ListView(children: [...])` khởi tạo sẵn toàn bộ danh sách con; muốn lazy loading phải dùng `ListView.builder` hoặc `GridView.builder`.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_m4",
-      "cat": "c10",
-      "question": "Những Widget nào sau đây có khả năng tự động lắng nghe và rebuild lại giao diện khi có dữ liệu mới từ các luồng bất đồng bộ mà KHÔNG cần gọi `setState()` thủ công?",
+      "id": "fl2_m2",
+      "cat": "c9",
+      "question": "Khi xử lý **cuộn lồng nhau (nested scrolling)** và **tập dữ liệu dài**, những lưu ý nào sau đây là ĐÚNG?",
       "options": [
-        "FutureBuilder",
-        "StreamBuilder",
-        "ListenableBuilder",
-        "Container"
+        "Lạm dụng `shrinkWrap: true` trên danh sách dài bên trong vùng cuộn khác có thể làm giảm hiệu năng vì mất lợi thế lazy loading",
+        "Cần xử lý rõ ràng trạng thái danh sách rỗng (Empty State) khi không có dữ liệu",
+        "Có thể dùng `NeverScrollableScrollPhysics` cho danh sách con ngắn hoặc tổ chức lại thành một vùng cuộn thống nhất",
+        "Luôn đặt 3 `ListView` không giới hạn chiều cao lồng trực tiếp vào nhau để tăng tốc độ"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "`FutureBuilder` tự động theo dõi tiến trình của `Future`; `StreamBuilder` tự động lắng nghe sự kiện từ `Stream`; `ListenableBuilder` tự động rebuild khi `Listenable` (như ChangeNotifier/ValueNotifier) phát tín hiệu. `Container` là widget bố cục thông thường, không có cơ chế tự lắng nghe bất đồng bộ.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_m5",
-      "cat": "c10",
-      "question": "Những phát biểu nào sau đây ĐÚNG về tiện ích `Selector` trong thư viện `provider` của Flutter?",
-      "options": [
-        "Giúp chọn lọc (select) chính xác một trường dữ liệu cụ thể từ ViewModel mà Widget con thực sự cần",
-        "Chỉ kích hoạt rebuild Widget khi và chỉ khi giá trị của trường dữ liệu được chọn bị thay đổi (tối ưu hiệu năng triệt để)",
-        "Giúp tránh hiện tượng Rebuild lan truyền không cần thiết trên các cây Widget phức tạp",
-        "Selector đã bị Google khai tử và cấm sử dụng trong các dự án Flutter hiện đại"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "`Selector` là công cụ tối ưu hóa hiệu năng cực mạnh trong Provider: nó lọc ra đúng trường cần quan tâm và chỉ rebuild khi giá trị trường đó thay đổi, giúp tránh rebuild thừa toàn bộ subtree. `Selector` là tính năng chính thức của thư viện Provider, không hề bị khai tử.",
-      "trap": false,
+      "explain": "Thiết kế một vùng cuộn thống nhất và tránh `shrinkWrap` trên danh sách dài giúp duy trì hiệu năng cuộn mượt.",
+      "trap": "",
       "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_s1",
-      "cat": "c10",
-      "question": "Trong kiến trúc 4 tầng MVVM của ứng dụng Flutter, 4 tầng chuẩn bao gồm những tầng nào?",
+      "id": "fl2_m3",
+      "cat": "c9",
+      "question": "Những thành phần nào sau đây thường phối hợp với nhau khi xây dựng **Biểu mẫu có kiểm tra dữ liệu (Form Validation)**?",
       "options": [
-        "Model (Thực thể dữ liệu)",
-        "Service (Tầng truy xuất dữ liệu: API, Database, Cache)",
-        "ViewModel (Quản lý State & logic nghiệp vụ)",
-        "View (Giao diện người dùng UI Widgets)"
+        "Widget `Form` và `GlobalKey<FormState>`",
+        "Các trường nhập `TextFormField` có thuộc tính `validator`",
+        "`TextEditingController` để đọc/điều khiển văn bản và `FocusNode` để quản lý tiêu điểm",
+        "`AnimatedOpacity` để kiểm tra định dạng email"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`Form`, `GlobalKey<FormState>`, `TextFormField` (`validator`), `TextEditingController` và `FocusNode` là bộ công cụ chuẩn của biểu mẫu Flutter.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m4",
+      "cat": "c9",
+      "question": "Những nguyên tắc nào sau đây là TỐT khi kiểm tra dữ liệu đầu vào và phản hồi người dùng trên biểu mẫu?",
+      "options": [
+        "Hiển thị thông báo lỗi rõ ràng, cụ thể ngay bên dưới trường nhập sai",
+        "Gọi `dispose()` cho `TextEditingController` và `FocusNode` khi widget bị hủy",
+        "Phản hồi rõ trạng thái khi người dùng gửi biểu mẫu (thành công, đang xử lý hoặc lỗi)",
+        "Chỉ hiển thị duy nhất dòng chữ `'Lỗi'` chung chung mà không chỉ rõ trường nào bị sai"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Thông báo lỗi cụ thể theo từng trường và giải phóng tài nguyên đúng cách giúp biểu mẫu thân thiện và ổn định.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m5",
+      "cat": "c9",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **sự kiện và tương tác người dùng** trong Flutter?",
+      "options": [
+        "Các nút như `ElevatedButton`, `IconButton` dùng callback `onPressed`",
+        "`GestureDetector` bắt được nhiều loại cử chỉ nhưng không tự có hiệu ứng gợn sóng",
+        "`InkWell` hỗ trợ `onTap` kèm hiệu ứng ripple phản hồi trực quan theo Material Design",
+        "Sự kiện tương tác luôn bắt buộc phải trực tiếp lưu giữ toàn bộ trạng thái ứng dụng bên trong nút bấm"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Nên tách biệt rõ sự kiện tương tác (callback) với nơi lưu giữ trạng thái (widget cha / lớp quản lý state).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m6",
+      "cat": "c9",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **Implicit Animation** (như `AnimatedContainer`)?",
+      "options": [
+        "Tự động nội suy mượt giữa giá trị cũ và mới khi thuộc tính thay đổi",
+        "Cần khai báo thuộc tính `duration` (và tùy chọn `curve`)",
+        "Không cần lập trình viên tự khởi tạo và hủy `AnimationController`",
+        "Chỉ hoạt động khi viết mã C++ trong tầng Engine"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Implicit Animation cực kỳ tiện lợi cho chuyển đổi thuộc tính đơn giản vì Flutter tự quản lý vòng đời hoạt ảnh.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m7",
+      "cat": "c9",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **`AnimationController`** và quản lý tài nguyên animation?",
+      "options": [
+        "Cho phép kiểm soát chi tiết việc chạy (`forward`), đảo ngược (`reverse`), lặp (`repeat`) hoặc dừng (`stop`)",
+        "Bắt buộc gọi `dispose()` khi widget bị hủy để tránh rò rỉ tài nguyên",
+        "Chỉ nên dùng khi các Implicit Animation không đáp ứng được yêu cầu kiểm soát chuyển động",
+        "Không bao giờ cần hủy vì `AnimationController` không tiêu tốn tài nguyên"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`AnimationController` cần được `dispose()` trong `State.dispose()` và nên dùng khi cần kiểm soát chi tiết hoạt ảnh.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m8",
+      "cat": "c9",
+      "question": "Những thao tác điều hướng cơ bản nào được thực hiện thông qua **`Navigator`**?",
+      "options": [
+        "`Navigator.push(...)` để mở màn hình mới lên đỉnh ngăn xếp",
+        "`Navigator.pop(context, result)` để quay lại màn hình trước và tùy chọn trả dữ liệu về",
+        "`Navigator.pushNamed(...)` để chuyển tới màn hình theo tên đường dẫn đã khai báo",
+        "`Navigator.validateForm()` để kiểm tra trường nhập email"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`Navigator` chịu trách nhiệm đẩy/gỡ các route trong ngăn xếp điều hướng (`push`, `pop`, `pushNamed`, `pushReplacement`...).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m9",
+      "cat": "c9",
+      "question": "Những cách nào sau đây giúp **truyền hoặc trao đổi dữ liệu giữa hai màn hình** khi điều hướng trong Flutter?",
+      "options": [
+        "Truyền tham số trực tiếp qua constructor của widget màn hình đích",
+        "Truyền qua thuộc tính `arguments` khi sử dụng Named Routes",
+        "Nhận dữ liệu trả về qua `await Navigator.push(...)` kết hợp `Navigator.pop(context, value)`",
+        "Dùng `SizedBox` để gửi dữ liệu qua mạng"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Constructor, `arguments` (Named Routes) và `await push` + `pop(context, value)` là 3 cách trao đổi dữ liệu điều hướng chuẩn.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m10",
+      "cat": "c9",
+      "question": "Khi so sánh **Named Routes** với **Router API** (như `go_router`), những nhận định nào là ĐÚNG?",
+      "options": [
+        "Named routes đơn giản, phù hợp các ứng dụng có cấu trúc màn hình không quá phức tạp",
+        "Router API hữu ích khi ứng dụng có luồng điều hướng phức tạp, điều hướng lồng nhau hoặc cần deep link / đồng bộ URL Web",
+        "Thiết kế luồng điều hướng và hành vi nút quay lại (Back) rõ ràng có ảnh hưởng trực tiếp tới UX",
+        "Router API chỉ dùng được cho ứng dụng không có nút quay lại"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Router API xử lý mạnh các tình huống phức tạp như deep link, URL trình duyệt và nested navigation.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m11",
+      "cat": "c9",
+      "question": "Trong việc xử lý tương tác và cập nhật giao diện ở mức cơ bản, những trường hợp nào thể hiện **phản hồi UX tốt**?",
+      "options": [
+        "Hiển thị hiệu ứng chạm (`InkWell` / nút Material) ngay khi người dùng nhấn",
+        "Vô hiệu hóa nút gửi (`onPressed: null`) và hiện chỉ báo chờ trong lúc đang xử lý",
+        "Hiển thị thông báo ngắn (vd `SnackBar`) sau khi thực hiện xong thao tác xóa hoặc lưu",
+        "Không thay đổi bất cứ hiển thị nào sau khi người dùng bấm nút lưu"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Phản hồi tức thì bằng hiệu ứng chạm, trạng thái loading/disabled và `SnackBar` giúp người dùng nắm rõ trạng thái ứng dụng.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m12",
+      "cat": "c9",
+      "question": "Những nguyên nhân nào sau đây có thể gây **giảm hiệu năng** khi hiển thị danh sách dữ liệu lớn?",
+      "options": [
+        "Dùng `ListView(children: [...])` hoặc `Column` trong `SingleChildScrollView` cho hàng nghìn mục",
+        "Dùng `shrinkWrap: true` cho danh sách quá dài lồng trong một vùng cuộn khác",
+        "Thực hiện các phép tính nặng lặp lại ngay trong hàm xây dựng từng item khi cuộn",
+        "Sử dụng `ListView.builder` với `itemCount` rõ ràng"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`ListView.builder` là giải pháp tối ưu hiệu năng; 3 trường hợp đầu đều làm tốn bộ nhớ hoặc gây giật khi cuộn.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m13",
+      "cat": "c9",
+      "question": "Trong `TextFormField`, những công việc nào có thể thực hiện bằng **`TextEditingController`**?",
+      "options": [
+        "Đọc giá trị văn bản người dùng đã nhập qua thuộc tính `.text`",
+        "Gán trước giá trị mặc định hoặc xóa trắng ô nhập bằng `.clear()`",
+        "Lắng nghe thay đổi nội dung khi người dùng đang gõ",
+        "Tự động tạo bảng điều hướng Named Routes"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`TextEditingController` quản lý nội dung văn bản (đọc, gán, xóa, lắng nghe thay đổi) và cần được gọi `dispose()` khi hủy widget.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl2_m14",
+      "cat": "c9",
+      "question": "Những yếu tố nào nên cân nhắc khi thêm **animation** vào một màn hình Flutter?",
+      "options": [
+        "Mục đích sử dụng rõ ràng (chuyển trạng thái mượt, dẫn hướng mắt người dùng, phản hồi cử chỉ)",
+        "Thời lượng hợp lý (thường vài trăm mili-giây) để không làm chậm thao tác",
+        "Giải phóng `AnimationController` trong `dispose()` nếu dùng Explicit Animation",
+        "Chạy thật nhiều animation vô hạn đồng thời dù không liên quan đến nội dung"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Animation tốt cần có mục đích, thời lượng gọn nhẹ và quản lý tài nguyên cẩn thận.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_1",
+      "cat": "c10",
+      "question": "Trong Flutter, khái niệm **State (trạng thái)** và mối quan hệ của nó với giao diện được hiểu như thế nào?",
+      "options": [
+        "State là dữ liệu có thể thay đổi theo thời gian và quyết định giao diện hiển thị (`UI = f(State)`); khi state đổi, giao diện được dựng lại tương ứng",
+        "State là các tệp hình ảnh cố định trong thư mục `assets/`",
+        "State chỉ tồn tại trong `StatelessWidget` và không bao giờ thay đổi",
+        "Giao diện và State hoàn toàn độc lập, thay đổi State không ảnh hưởng đến giao diện"
+      ],
+      "answer": 0,
+      "explain": "Trong Flutter (lập trình giao diện khai báo), giao diện là hàm của trạng thái (`UI = f(State)`): đổi state → rebuild UI.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_2",
+      "cat": "c10",
+      "question": "Trong vòng đời cơ bản của `State` (`StatefulWidget`), phương thức nào chỉ chạy **một lần duy nhất khi `State` vừa được khởi tạo** (thích hợp để khởi tạo controller hoặc dữ liệu ban đầu)?",
+      "options": [
+        "`build()`",
+        "`initState()`",
+        "`dispose()`",
+        "`setState()`"
+      ],
+      "answer": 1,
+      "explain": "`initState()` chạy một lần khi `State` được gắn vào cây widget; `build()` chạy lại nhiều lần mỗi khi cần vẽ lại; `dispose()` chạy một lần khi hủy `State`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_3",
+      "cat": "c10",
+      "question": "Phương thức **`dispose()`** trong vòng đời của `State` được gọi vào thời điểm nào và dùng để làm gì?",
+      "options": [
+        "Được gọi ngay trước khi `State` bị hủy vĩnh viễn khỏi cây, dùng để dọn dẹp tài nguyên (controller, stream subscription, focus node...)",
+        "Được gọi trước `initState()` để tạo biến mới",
+        "Được gọi mỗi khi người dùng bấm nút tăng bộ đếm",
+        "Dùng để tải dữ liệu từ Internet"
+      ],
+      "answer": 0,
+      "explain": "`dispose()` là nơi giải phóng tài nguyên tránh rò rỉ bộ nhớ (memory leak) khi widget không còn trên màn hình.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_4",
+      "cat": "c10",
+      "question": "Gọi **`setState(() { ... })`** bên trong `StatefulWidget` có tác dụng gì?",
+      "options": [
+        "Cập nhật biến trạng thái và thông báo cho Flutter lên lịch gọi lại `build()` để cập nhật giao diện",
+        "Khởi động lại toàn bộ ứng dụng từ hàm `main()`",
+        "Tự động lưu trạng thái lên cơ sở dữ liệu đám mây",
+        "Hủy bỏ widget hiện tại khỏi màn hình"
+      ],
+      "answer": 0,
+      "explain": "`setState()` đánh dấu widget là cần cập nhật để Flutter chạy lại phương thức `build()` với dữ liệu trạng thái mới.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_5",
+      "cat": "c10",
+      "question": "Trường hợp nào sau đây là ví dụ điển hình của **trạng thái cục bộ (local/ephemeral state)** nên quản lý đơn giản bằng `setState()`?",
+      "options": [
+        "Trạng thái hiện/ẩn mật khẩu của một ô nhập hoặc tab đang chọn trong một màn hình",
+        "Giỏ hàng mua sắm cần đồng bộ giữa màn hình danh sách, chi tiết và thanh toán",
+        "Trạng thái đăng nhập và thông tin người dùng dùng chung toàn ứng dụng",
+        "Chủ đề Sáng/Tối (Theme) áp dụng cho mọi màn hình"
+      ],
+      "answer": 0,
+      "explain": "Trạng thái chỉ ảnh hưởng nội bộ một widget duy nhất là trạng thái cục bộ; các trạng thái nhiều màn hình cùng dùng là trạng thái chia sẻ (shared/app state).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_6",
+      "cat": "c10",
+      "question": "Nếu thay đổi giá trị biến trạng thái (vd `counter++`) trong `StatefulWidget` mà **quên gọi `setState()`**, điều gì sẽ xảy ra trên giao diện?",
+      "options": [
+        "Giá trị biến trong bộ nhớ đổi nhưng giao diện không được tự động dựng lại để hiển thị giá trị mới",
+        "Flutter tự động chạy lại `initState()` ngay lập tức",
+        "Ứng dụng bị lỗi biên dịch",
+        "Widget tự động chuyển thành `StatelessWidget`"
+      ],
+      "answer": 0,
+      "explain": "Flutter chỉ lên lịch rebuild widget khi `setState()` được gọi (hoặc khi listener từ cơ chế state management thông báo).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_7",
+      "cat": "c10",
+      "question": "Cách đơn giản nhất để một widget cha chia sẻ dữ liệu và nhận sự kiện thay đổi từ một widget con trực tiếp là gì?",
+      "options": [
+        "Truyền dữ liệu xuống qua **constructor** của widget con và truyền hàm **callback** để con báo ngược lên cha",
+        "Dùng biến `const` ở widget con để sửa trực tiếp widget cha",
+        "Tạo một `Navigator` mới mỗi lần đổi số",
+        "Gọi `dispose()` từ widget con"
+      ],
+      "answer": 0,
+      "explain": "Truyền dữ liệu xuống qua constructor và báo sự kiện lên qua callback là cơ chế chuẩn cho quan hệ cha – con gần nhau.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_8",
+      "cat": "c10",
+      "question": "Vấn đề **Prop Drilling** trong cây widget Flutter là gì?",
+      "options": [
+        "Phải truyền lặp đi lặp lại dữ liệu/callback qua nhiều tầng widget trung gian dù các widget trung gian đó không hề sử dụng dữ liệu",
+        "Lỗi khi `Row` bị tràn chiều ngang",
+        "Lỗi khi `Future` vượt quá thời gian timeout",
+        "Việc tách một file Dart lớn thành nhiều file nhỏ"
+      ],
+      "answer": 0,
+      "explain": "Prop drilling khiến mã rườm rà, khó bảo trì khi cây widget sâu — đó là lý do cần các cơ chế chia sẻ như `InheritedWidget` hoặc `Provider`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_9",
+      "cat": "c10",
+      "question": "Theo nguyên tắc xác định **nơi sở hữu trạng thái (Lifting State Up)**, nếu hai widget anh em cùng cần đọc và cập nhật một dữ liệu chung, trạng thái đó nên đặt ở đâu?",
+      "options": [
+        "Ở widget cha chung gần nhất của cả hai widget (hoặc ở lớp quản lý trạng thái dùng chung phía trên chúng)",
+        "Tạo hai bản sao dữ liệu rời rạc ở mỗi widget con",
+        "Đặt ngẫu nhiên trong một widget cháu ở nhánh khác",
+        "Chỉ lưu trong `TextEditingController`"
+      ],
+      "answer": 0,
+      "explain": "Đưa trạng thái lên widget cha chung gần nhất (hoặc Provider ở phía trên) giúp đảm bảo một nguồn dữ liệu duy nhất (single source of truth).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_10",
+      "cat": "c10",
+      "question": "Vai trò nền tảng của **`InheritedWidget`** trong Flutter là gì?",
+      "options": [
+        "Cho phép truyền và chia sẻ dữ liệu từ widget phía trên xuống các widget con cháu ở sâu bên dưới trong cây mà không cần truyền thủ công qua từng constructor",
+        "Dùng để tạo hiệu ứng hoạt ảnh ẩn hiện",
+        "Dùng để chạy tác vụ nặng trên luồng nền",
+        "Dùng để kiểm tra dữ liệu nhập của `Form`"
+      ],
+      "answer": 0,
+      "explain": "`InheritedWidget` là cơ chế tích hợp sẵn của Flutter (nền tảng của `Theme.of`, `MediaQuery.of`, `Provider`) giúp chia sẻ dữ liệu theo cây widget tránh prop drilling.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_11",
+      "cat": "c10",
+      "question": "Khi nào nên sử dụng **`ValueNotifier<T>`** thay vì viết một lớp `ChangeNotifier` đầy đủ?",
+      "options": [
+        "Khi chỉ cần chia sẻ và lắng nghe sự thay đổi của **một giá trị đơn lẻ** (như một biến `int`, `bool` hoặc `ThemeMode`)",
+        "Khi cần quản lý 20 trường dữ liệu phức tạp kèm nhiều phương thức nghiệp vụ",
+        "Khi cần định tuyến đa màn hình với Router API",
+        "Khi cần gọi API mạng song song"
+      ],
+      "answer": 0,
+      "explain": "`ValueNotifier<T>` gọn nhẹ cho một giá trị đơn duy nhất (tự thông báo mỗi khi `.value` thay đổi), còn `ChangeNotifier` phù hợp cho trạng thái gồm nhiều thuộc tính/nghiệp vụ.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_12",
+      "cat": "c10",
+      "question": "Trong lớp kế thừa **`ChangeNotifier`**, phương thức nào phải được gọi sau khi cập nhật dữ liệu trạng thái để báo cho các widget đang lắng nghe cập nhật lại giao diện?",
+      "options": [
+        "`setState()`",
+        "`notifyListeners()`",
+        "`rebuildAll()`",
+        "`initState()`"
+      ],
+      "answer": 1,
+      "explain": "`ChangeNotifier` sử dụng `notifyListeners()` để thông báo tới tất cả listener (như `Consumer`, `context.watch`, `ListenableBuilder`) rằng trạng thái đã thay đổi.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_13",
+      "cat": "c10",
+      "question": "Vai trò của **`ChangeNotifierProvider`** trong gói `provider` là gì?",
+      "options": [
+        "Khởi tạo/cung cấp thể hiện của `ChangeNotifier` xuống toàn bộ cây widget con bên dưới và tự động dọn dẹp (`dispose`) khi không còn dùng",
+        "Thay thế hoàn toàn `MaterialApp` và `Scaffold`",
+        "Dùng để gửi yêu cầu HTTP GET",
+        "Chỉ dùng để tạo danh sách cuộn"
+      ],
+      "answer": 0,
+      "explain": "`ChangeNotifierProvider` đặt ở phía trên các widget cần dùng state, cung cấp đối tượng `ChangeNotifier` và quản lý vòng đời của nó.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_14",
+      "cat": "c10",
+      "question": "Sự khác biệt quan trọng nhất giữa **`context.watch<T>()`** và **`context.read<T>()`** trong Provider là gì?",
+      "options": [
+        "`context.watch<T>()` lắng nghe và khiến widget **rebuild khi state thay đổi**; `context.read<T>()` chỉ lấy đối tượng để gọi phương thức và **không lắng nghe rebuild**",
+        "`context.read<T>()` tự động rebuild widget, còn `context.watch<T>()` thì không",
+        "`context.watch<T>()` chỉ dùng trong `onPressed`, còn `context.read<T>()` chỉ dùng trong `build()`",
+        "Hai phương thức hoàn toàn giống nhau"
+      ],
+      "answer": 0,
+      "explain": "Quy tắc cốt lõi: `context.watch<T>()` dùng trong `build()` để hiển thị và tự cập nhật UI; `context.read<T>()` dùng trong callback (như `onPressed`) để gọi hành động.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_15",
+      "cat": "c10",
+      "question": "Trong callback `onPressed` của một nút bấm tăng giỏ hàng, cách gọi đúng theo Provider là gì?",
+      "options": [
+        "`onPressed: () => context.read<CartModel>().addItem(item)`",
+        "`onPressed: () => context.watch<CartModel>().addItem(item)`",
+        "`onPressed: () => CartModel().notifyListeners()`",
+        "`onPressed: () => setState(() => context.watch<CartModel>())`"
+      ],
+      "answer": 0,
+      "explain": "Trong callback sự kiện (`onPressed`, `onTap`) luôn dùng `context.read<T>()` để gọi hành động; dùng `context.watch<T>()` trong callback sẽ gây lỗi runtime.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": true
+    },
+    {
+      "id": "fl3_16",
+      "cat": "c10",
+      "question": "Ưu điểm chính của việc dùng widget **`Consumer<T>`** khi xây dựng một màn hình lớn là gì?",
+      "options": [
+        "Giới hạn phạm vi rebuild chỉ trong phần giao diện nhỏ cần hiển thị dữ liệu thay đổi (và giữ nguyên phần tĩnh qua tham số `child`)",
+        "Tự động tạo cơ sở dữ liệu cục bộ",
+        "Cho phép bỏ qua việc gọi `notifyListeners()`",
+        "Thay thế `ChangeNotifierProvider` ở gốc ứng dụng"
+      ],
+      "answer": 0,
+      "explain": "`Consumer<T>` giúp khoanh vùng rebuild nhỏ gọn thay vì dựng lại toàn bộ màn hình lớn mỗi khi state đổi.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_17",
+      "cat": "c10",
+      "question": "Lợi ích cốt lõi của việc quản lý trạng thái bằng **Provider + ChangeNotifier** so với nhồi nhét toàn bộ logic vào `setState()` trong widget là gì?",
+      "options": [
+        "Tách biệt rõ giao diện (Widget), trạng thái và logic nghiệp vụ; dễ chia sẻ state giữa nhiều màn hình và dễ kiểm thử",
+        "Không cần viết bất kỳ phương thức `build()` nào nữa",
+        "Loại bỏ hoàn toàn nhu cầu dùng `Navigator`",
+        "Tự động biến ứng dụng thành ứng dụng web tĩnh"
+      ],
+      "answer": 0,
+      "explain": "Provider + ChangeNotifier giúp mã sạch sẽ, phân tách rõ trách nhiệm UI vs State/Logic và tránh prop drilling.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_18",
+      "cat": "c10",
+      "question": "Nếu một widget gọi `context.watch<CounterModel>()` bên trong `build()`, nhưng quên không đặt `ChangeNotifierProvider<CounterModel>` ở bất kỳ widget cha nào phía trên, điều gì sẽ xảy ra?",
+      "options": [
+        "Flutter/Provider sẽ báo lỗi `ProviderNotFoundException` vì không tìm thấy provider tương ứng trên cây widget",
+        "Provider tự động tạo mới một `CounterModel` ngầm ở ngoài màn hình",
+        "Ứng dụng bỏ qua lỗi và in số `0`",
+        "Widget tự động chuyển sang dùng `ValueNotifier`"
+      ],
+      "answer": 0,
+      "explain": "Provider tìm kiếm theo cây widget từ dưới lên trên; bắt buộc phải bọc `ChangeNotifierProvider` ở một widget tổ tiên phía trên nơi đọc/watch.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_19",
+      "cat": "c10",
+      "question": "Trong `ChangeNotifier`, tại sao các phương thức cập nhật dữ liệu (vd `increment()`, `addToCart()`) nên đặt **bên trong lớp `ChangeNotifier`** thay vì để widget tự sửa trực tiếp danh sách rồi gọi `notifyListeners()`?",
+      "options": [
+        "Để đóng gói logic nghiệp vụ tập trung một chỗ, đảm bảo dữ liệu luôn nhất quán và gọi `notifyListeners()` đúng lúc",
+        "Vì Dart cấm widget gọi phương thức của lớp khác",
+        "Vì `ChangeNotifier` không thể chứa biến private",
+        "Để tăng số lần gọi `setState()` trong widget"
+      ],
+      "answer": 0,
+      "explain": "Đặt logic nghiệp vụ trong lớp `ChangeNotifier` giúp tách rời hoàn toàn logic khỏi giao diện và dễ viết unit test.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_20",
+      "cat": "c10",
+      "question": "Trong Flutter, khi quyết định chọn giữa `setState()`, `ValueNotifier` và `Provider + ChangeNotifier`, nguyên tắc chung nào là hợp lý nhất?",
+      "options": [
+        "State cục bộ đơn giản trong 1 widget dùng `setState()`; một giá trị đơn chia sẻ nhẹ dùng `ValueNotifier`; state phức tạp chia sẻ nhiều màn hình dùng `Provider + ChangeNotifier`",
+        "Mọi biến dù chỉ dùng để bật/tắt 1 biểu tượng cũng bắt buộc tạo Provider toàn cục",
+        "Tuyệt đối không bao giờ dùng `setState()` trong Flutter",
+        "Chỉ dùng `InheritedWidget` viết tay cho mọi bài toán nhỏ"
+      ],
+      "answer": 0,
+      "explain": "Chọn công cụ phù hợp quy mô trạng thái giúp mã đơn giản, dễ hiểu và tránh phức tạp hóa không cần thiết.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m1",
+      "cat": "c10",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **State và vòng đời `StatefulWidget`** trong Flutter?",
+      "options": [
+        "Giao diện phản ánh trạng thái hiện tại theo nguyên tắc `UI = f(State)`",
+        "`initState()` chạy một lần khi khởi tạo `State`, thích hợp cho thiết lập ban đầu",
+        "`setState()` thông báo Flutter chạy lại `build()` để phản ánh trạng thái mới",
+        "`dispose()` chạy một lần trước khi `State` bị hủy để dọn dẹp tài nguyên"
       ],
       "answer": [
         0,
@@ -5697,59 +5541,189 @@ const APP_DATA = {
         2,
         3
       ],
-      "explain": "Mô hình 4 tầng phân tách trách nhiệm rõ ràng gồm: Model -> Service -> ViewModel (`ChangeNotifier`) -> View (UI).",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "Cả 4 phát biểu mô tả chính xác nền tảng State và vòng đời cơ bản của `StatefulWidget`.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_s2",
+      "id": "fl3_m2",
       "cat": "c10",
-      "question": "Khi hiển thị dữ liệu từ một `Future` bất đồng bộ (ví dụ gọi API một lần khi mở màn hình) và muốn giao diện tự cập nhật theo các trạng thái chờ/có dữ liệu/lỗi mà không cần gọi `setState()` thủ công, nên dùng Widget nào?",
+      "question": "Những ví dụ nào sau đây thường được xếp vào **trạng thái cần chia sẻ (shared/app state)** thay vì trạng thái cục bộ?",
       "options": [
-        "StreamBuilder",
-        "FutureBuilder",
-        "ListView.builder",
-        "LayoutBuilder"
-      ],
-      "answer": 1,
-      "explain": "`FutureBuilder` lắng nghe một `Future` (cho kết quả 1 lần) qua `AsyncSnapshot`; còn `StreamBuilder` lắng nghe một `Stream` (phát dữ liệu nhiều lần liên tục).",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_fl_m1",
-      "cat": "c10",
-      "question": "Những đặc điểm nào sau đây mô tả ĐÚNG về nguyên lý Quản lý Trạng thái trong Flutter?",
-      "options": [
-        "Tuân theo triết lý khai báo `UI = f(State)`: cập nhật dữ liệu State để Flutter tự dựng lại giao diện tương ứng",
-        "**Ephemeral State** là trạng thái cục bộ trong 1 Widget đơn lẻ (quản lý bằng `setState()`), còn **App State** là trạng thái dùng chung giữa nhiều màn hình",
-        "**Lifting State Up** đưa State lên nút tổ tiên chung thấp nhất (LCA) để các Widget con cùng chia sẻ",
-        "**Prop Drilling** (truyền tham số thủ công qua nhiều tầng Widget trung gian không dùng tới) là kiến trúc tối ưu nhất cho dự án lớn"
+        "Thông tin phiên đăng nhập của người dùng hiện tại",
+        "Danh sách sản phẩm trong giỏ hàng hiển thị ở nhiều màn hình",
+        "Cài đặt ngôn ngữ hoặc giao diện Sáng/Tối toàn ứng dụng",
+        "Trạng thái đóng/mở tạm thời của một ô nhập mật khẩu duy nhất"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "Flutter dùng `UI = f(State)`, phân biệt Ephemeral vs App State và dùng Lifting State Up cho state chia sẻ gần nhau. Prop Drilling là anti-pattern cần tránh bằng InheritedWidget/Provider.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "Trạng thái ẩn/hiện mật khẩu chỉ dùng nội bộ 1 widget nên là trạng thái cục bộ; 3 trường hợp đầu cần chia sẻ xuyên suốt nhiều màn hình.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_fl_m2",
+      "id": "fl3_m3",
       "cat": "c10",
-      "question": "Trong quản lý trạng thái với thư viện `Provider`, những phát biểu nào sau đây ĐÚNG?",
+      "question": "Những nhược điểm nào phát sinh từ vấn đề **Prop Drilling** khi chỉ truyền dữ liệu qua constructor trên cây widget sâu?",
       "options": [
-        "Lớp quản lý trạng thái kế thừa `ChangeNotifier` phải gọi `notifyListeners()` để thông báo cho các Widget đang theo dõi cập nhật lại",
-        "`context.watch<T>()` chỉ dùng trong `build()` để lắng nghe thay đổi và tự động rebuild Widget",
-        "`context.read<T>()` dùng trong các callback (như `onPressed`) để đọc và gọi hàm xử lý mà KHÔNG đăng ký rebuild",
-        "`Consumer<T>` và `Selector<T, V>` giúp thu hẹp phạm vi rebuild Widget để tối ưu hiệu năng"
+        "Các widget trung gian phải nhận và chuyển tiếp nhiều tham số dù không hề dùng đến chúng",
+        "Khi thêm hoặc đổi kiểu một tham số, phải sửa hàng loạt widget trung gian trên đường đi",
+        "Mã nguồn trở nên rườm rà, khó đọc và khó tái sử dụng widget",
+        "Làm cho `StatelessWidget` không thể hiển thị văn bản `Text`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Prop drilling gây phụ thuộc chặt chẽ giữa nhiều tầng widget và khó bảo trì khi dự án lớn lên.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m4",
+      "cat": "c10",
+      "question": "Những cơ chế nào sau đây được dùng để **chia sẻ trạng thái giữa các widget** mà không cần prop drilling thủ công?",
+      "options": [
+        "`InheritedWidget` (cơ chế nền tảng của Flutter)",
+        "`ValueNotifier` kết hợp `ValueListenableBuilder`",
+        "`ChangeNotifier` kết hợp `ListenableBuilder` hoặc gói `Provider`",
+        "`SizedBox` và `Padding`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`InheritedWidget`, `ValueNotifier` và `ChangeNotifier` (cùng `Provider`) là các cơ chế chia sẻ trạng thái chuẩn trong Flutter.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m5",
+      "cat": "c10",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **`ChangeNotifier` và `notifyListeners()`**?",
+      "options": [
+        "Lớp trạng thái kế thừa hoặc dùng mixin `ChangeNotifier`",
+        "Gọi `notifyListeners()` sau khi thay đổi dữ liệu để thông báo cho các widget đang lắng nghe",
+        "Giúp tách trạng thái và logic nghiệp vụ ra khỏi mã dựng giao diện của Widget",
+        "`ChangeNotifier` tự động gửi thông báo sau mỗi dòng gán biến mà không cần gọi `notifyListeners()`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Khác với `ValueNotifier` (tự gọi khi `.value` đổi), `ChangeNotifier` yêu cầu gọi `notifyListeners()` khi muốn phát tín hiệu cập nhật.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m6",
+      "cat": "c10",
+      "question": "Những cách sử dụng **`context.watch()`**, **`context.read()`** và **`Consumer`** nào sau đây là ĐÚNG chuẩn?",
+      "options": [
+        "Dùng `context.watch<T>()` trong phương thức `build()` để lấy dữ liệu và tự động rebuild khi dữ liệu thay đổi",
+        "Dùng `context.read<T>()` trong `onPressed` hoặc `onTap` để gọi hàm cập nhật trạng thái",
+        "Dùng `Consumer<T>` để chỉ rebuild một nhánh giao diện nhỏ cần cập nhật",
+        "Dùng `context.watch<T>()` bên trong `onPressed` của nút bấm"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Không dùng `context.watch<T>()` trong `onPressed` (gây lỗi); trong callback chỉ dùng `context.read<T>()`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m7",
+      "cat": "c10",
+      "question": "Những nguyên tắc nào giúp **xác định đúng nơi sở hữu trạng thái** trong ứng dụng Flutter?",
+      "options": [
+        "Nếu chỉ 1 widget cần dữ liệu đó, giữ state cục bộ ngay trong widget đó",
+        "Nếu nhiều widget cần cùng một dữ liệu, nâng state lên widget cha chung gần nhất (Lifting State Up)",
+        "Nếu state cần truy cập ở nhiều màn hình khác nhau, đặt vào lớp quản lý trạng thái (`ChangeNotifier` / `Provider`) ở tầng trên",
+        "Nhân bản cùng một dữ liệu vào 4 biến riêng biệt ở 4 màn hình rồi tự đồng bộ tay"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Tránh nhân bản state ở nhiều nơi gây lệch dữ liệu; luôn đặt state ở vị trí chung hợp lý nhất.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m8",
+      "cat": "c10",
+      "question": "Trong gói `provider`, **`ChangeNotifierProvider`** đảm nhận những nhiệm vụ nào?",
+      "options": [
+        "Cung cấp đối tượng `ChangeNotifier` cho các widget con trong cây",
+        "Lắng nghe thay đổi từ `ChangeNotifier` để thông báo cho các widget sử dụng `watch`/`Consumer`",
+        "Tự động gọi `dispose()` trên `ChangeNotifier` khi `ChangeNotifierProvider` bị gỡ khỏi cây",
+        "Tự động chuyển đổi mọi `Future` thành `Isolate`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`ChangeNotifierProvider` tạo, chia sẻ, lắng nghe và tự động `dispose()` đối tượng `ChangeNotifier`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m9",
+      "cat": "c10",
+      "question": "Những lợi ích nào đạt được khi **tách giao diện, trạng thái và logic nghiệp vụ** bằng Provider + ChangeNotifier?",
+      "options": [
+        "Widget chỉ tập trung hiển thị UI và chuyển tiếp sự kiện người dùng",
+        "Logic nghiệp vụ có thể kiểm thử độc lập (unit test) mà không cần dựng toàn bộ giao diện",
+        "Nhiều màn hình có thể dùng chung và phản ứng đồng bộ với cùng một nguồn trạng thái",
+        "Không cần khai báo bất kỳ `Widget` nào trong ứng dụng"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Tách biệt UI và State/Logic giúp mã rõ ràng, dễ test và dễ mở rộng.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl3_m10",
+      "cat": "c10",
+      "question": "Khi so sánh **`ValueNotifier`** và **`ChangeNotifier`**, những điểm nào sau đây là CHÍNH XÁC?",
+      "options": [
+        "`ValueNotifier<T>` là lớp con tiện lợi của `ChangeNotifier` dành cho một giá trị đơn lẻ `.value`",
+        "`ValueNotifier` tự động gọi `notifyListeners()` khi gán giá trị mới khác giá trị cũ vào `.value`",
+        "`ChangeNotifier` linh hoạt hơn khi trạng thái gồm nhiều thuộc tính và nhiều hành động nghiệp vụ",
+        "Cả hai đều có thể lắng nghe từ giao diện mà không cần truyền prop qua nhiều tầng nếu kết hợp cơ chế chia sẻ"
       ],
       "answer": [
         0,
@@ -5757,42 +5731,550 @@ const APP_DATA = {
         2,
         3
       ],
-      "explain": "Cả 4 phát biểu đều hoàn toàn chính xác về cơ chế hoạt động chuẩn của Provider trong Flutter.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "Cả 4 nhận định đều chính xác về `ValueNotifier` và `ChangeNotifier` trong Flutter.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_fl_m3",
-      "cat": "c10",
-      "question": "Trong Flutter, `FutureBuilder` và `StreamBuilder` có những đặc điểm chung và riêng nào sau đây?",
+      "id": "fl4_1",
+      "cat": "c11",
+      "question": "Trong Flutter, khi cần thực hiện một tác vụ chờ một lần (như tải thông tin hồ sơ từ API) mà không làm đơ giao diện, ta dùng cơ chế nào?",
       "options": [
-        "Đều tự động lắng nghe dữ liệu bất đồng bộ và dựng lại giao diện mà không cần gọi `setState()` thủ công",
-        "Đều cung cấp đối tượng `AsyncSnapshot` chứa trạng thái kết nối (`ConnectionState`), dữ liệu (`data`) và lỗi (`error`)",
-        "`FutureBuilder` dùng cho tác vụ trả về 1 kết quả duy nhất, còn `StreamBuilder` dùng cho luồng sự kiện liên tục theo thời gian",
-        "Cả hai Widget đều tự động tạo Isolate mới cho mọi tác vụ bên trong"
+        "`Future` kết hợp cú pháp `async` / `await`",
+        "Vòng lặp `while (true)` chờ trên Main Thread",
+        "Chỉ dùng `SizedBox`",
+        "`GlobalKey<FormState>`"
+      ],
+      "answer": 0,
+      "explain": "`Future` + `async`/`await` xử lý gọn gàng các tác vụ chờ đơn lẻ mà không chặn luồng giao diện chính.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_2",
+      "cat": "c11",
+      "question": "Trong Flutter, widget nào dùng để tự động lắng nghe một **`Stream`** dữ liệu liên tục và cập nhật giao diện mỗi khi có sự kiện mới?",
+      "options": [
+        "`StreamBuilder`",
+        "`SingleChildScrollView`",
+        "`AnimatedContainer`",
+        "`GestureDetector`"
+      ],
+      "answer": 0,
+      "explain": "`StreamBuilder` đăng ký lắng nghe `Stream` và tự gọi lại hàm `builder(context, snapshot)` mỗi khi có dữ liệu, lỗi hoặc thay đổi trạng thái kết nối.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_3",
+      "cat": "c11",
+      "question": "Khi kết hợp **`StreamController`** với **`StreamBuilder`** trong Flutter, vai trò của `StreamController` là gì?",
+      "options": [
+        "Quản lý và phát dữ liệu mới vào luồng (qua `.add()` / `.addError()`), cung cấp `.stream` cho `StreamBuilder` lắng nghe",
+        "Vẽ trực tiếp các nút bấm lên màn hình",
+        "Thay thế hoàn toàn `Navigator`",
+        "Tạo các breakpoint responsive"
+      ],
+      "answer": 0,
+      "explain": "`StreamController` là đầu phát sự kiện (`add`, `addError`, `close`) và cung cấp thuộc tính `.stream` để `StreamBuilder` lắng nghe và cập nhật UI.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_4",
+      "cat": "c11",
+      "question": "Trong hàm `builder: (context, snapshot)` của `StreamBuilder`, đối tượng **`snapshot` (`AsyncSnapshot`)** cho biết những thông tin gì để dựng giao diện?",
+      "options": [
+        "Trạng thái kết nối (`connectionState`), đã có dữ liệu hay chưa (`hasData`, `data`) và có lỗi hay không (`hasError`, `error`)",
+        "Chỉ cho biết chiều rộng màn hình",
+        "Chỉ cho biết tên hệ điều hành Android hay iOS",
+        "Danh sách tất cả các route trong `Navigator`"
+      ],
+      "answer": 0,
+      "explain": "Dựa vào `snapshot` (`connectionState`, `hasError`, `hasData`, `data`), giao diện hiển thị linh hoạt trạng thái đang chờ, lỗi hoặc dữ liệu mới nhất.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_5",
+      "cat": "c11",
+      "question": "Tại sao bắt buộc phải **hủy lắng nghe (`subscription.cancel()`) và đóng `StreamController` (`controller.close()`)** trong phương thức `dispose()`?",
+      "options": [
+        "Để tránh rò rỉ bộ nhớ (memory leak) và ngăn các sự kiện tiếp tục gọi vào widget đã bị hủy khỏi màn hình",
+        "Để tăng số lượng dữ liệu phát ra sau khi thoát màn hình",
+        "Vì Flutter không cho phép khai báo `StreamController` nếu thiếu `async*`",
+        "Để xóa dữ liệu trên máy chủ backend"
+      ],
+      "answer": 0,
+      "explain": "Nếu không `cancel()`/`close()` trong `dispose()`, stream/subscription vẫn tồn tại trong bộ nhớ gây memory leak và có thể gây lỗi khi cập nhật UI đã unmount.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_6",
+      "cat": "c11",
+      "question": "Khi gọi `setState()` sau khi một tác vụ `await` hoàn tất trong `StatefulWidget`, tại sao nên kiểm tra **`if (mounted)`** trước khi gọi `setState()`?",
+      "options": [
+        "Để đảm bảo widget vẫn còn tồn tại trên màn hình (người dùng chưa thoát màn hình trong lúc chờ `await`), tránh lỗi gọi `setState()` sau `dispose()`",
+        "Để buộc `Future` chạy lại lần thứ hai",
+        "Để hủy `StreamController`",
+        "Để đổi từ `StatelessWidget` sang `StatefulWidget`"
+      ],
+      "answer": 0,
+      "explain": "Nếu người dùng đã rời màn hình trước khi `await` xong, `mounted` sẽ là `false`; kiểm tra `if (mounted)` giúp tránh lỗi runtime.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_7",
+      "cat": "c11",
+      "question": "Hiện tượng **UI Jank / Freeze** (giật khung hình hoặc đơ giao diện) trong Flutter xảy ra khi nào?",
+      "options": [
+        "Khi thực hiện các tác vụ tính toán hoặc xử lý dữ liệu nặng (vd parse JSON rất lớn, xử lý ảnh) trực tiếp trên Main Thread (luồng giao diện chính)",
+        "Khi sử dụng `StatelessWidget` cho các nhãn văn bản ngắn",
+        "Khi dùng `SizedBox(height: 8)` giữa hai nút bấm",
+        "Khi gọi `Navigator.pop(context)`"
+      ],
+      "answer": 0,
+      "explain": "Main Thread vừa lo vẽ giao diện vừa xử lý sự kiện; nếu bị chiếm dụng bởi tác vụ CPU nặng, khung hình sẽ bị nghẽn gây giật hoặc đơ UI.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_8",
+      "cat": "c11",
+      "question": "Giải pháp xử lý đa luồng đơn giản tích hợp sẵn trong Flutter để đẩy một tác vụ tính toán nặng chạy ngầm mà không làm đơ giao diện là gì?",
+      "options": [
+        "Sử dụng hàm **`compute()`** (chạy tác vụ trên một Isolate nền và trả về `Future`)",
+        "Đặt tác vụ nặng vào trong `setState()`",
+        "Gọi tác vụ nặng bên trong phương thức `build()`",
+        "Tăng `duration` của `AnimatedContainer`"
+      ],
+      "answer": 0,
+      "explain": "Hàm `compute(callback, message)` tự động tạo Isolate nền để xử lý tác vụ nặng song song với Main Thread, giữ UI luôn mượt mà.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_9",
+      "cat": "c11",
+      "question": "Tại sao chỉ dùng `async`/`await` với `Future` **vẫn không đủ** để chống đơ giao diện nếu bên trong là một vòng lặp tính toán CPU rất nặng?",
+      "options": [
+        "Vì `Future` và `async`/`await` vẫn chạy trên cùng Main Thread (cùng một Isolate); chỉ khi đẩy sang **Isolate** khác (như qua `compute()`) mới giải phóng Main Thread",
+        "Vì `async`/`await` chỉ chạy trên Android",
+        "Vì `Future` không thể trả về số hoặc danh sách",
+        "Vì `async`/`await` tự động tạo 100 luồng gây hết RAM"
+      ],
+      "answer": 0,
+      "explain": "`async`/`await` tốt cho tác vụ chờ I/O (mạng, file), còn tác vụ tốn nhiều CPU cần đẩy sang Isolate nền qua `compute()`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_10",
+      "cat": "c11",
+      "question": "Hàm xử lý nặng truyền vào tham số đầu tiên của **`compute(heavyTask, input)`** trong Flutter cần thỏa mãn yêu cầu nào?",
+      "options": [
+        "Phải là một hàm cấp cao nhất (top-level function) hoặc phương thức tĩnh (`static`), không phụ thuộc trực tiếp vào trạng thái `this` của widget",
+        "Bắt buộc phải là phương thức `build()` của `StatelessWidget`",
+        "Bắt buộc phải gọi `setState()` trực tiếp bên trong",
+        "Chỉ được trả về kiểu `void`"
+      ],
+      "answer": 0,
+      "explain": "Do các Isolate không dùng chung bộ nhớ, hàm truyền vào `compute()` cần là top-level function hoặc `static` method để tách biệt hoàn toàn với đối tượng widget.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_11",
+      "cat": "c11",
+      "question": "Tác vụ nào sau đây là trường hợp phù hợp nhất để dùng hàm **`compute()`**?",
+      "options": [
+        "Phân tích (parse) một chuỗi JSON rất lớn chứa hàng chục nghìn bản ghi hoặc xử lý nén/lọc ảnh nặng",
+        "Cộng hai số `a + b` khi người dùng bấm nút",
+        "Đổi màu nền của một nút bấm từ trắng sang xanh",
+        "Kiểm tra một chuỗi email có chứa ký tự `@` hay không"
+      ],
+      "answer": 0,
+      "explain": "`compute()` dành cho tác vụ tốn nhiều CPU có nguy cơ gây nghẽn khung hình; không cần dùng cho các phép tính siêu nhẹ vì tạo Isolate cũng có chi phí khởi tạo nhỏ.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_12",
+      "cat": "c11",
+      "question": "Kiểu giá trị trả về khi gọi `compute(parseLargeJson, rawString)` là gì?",
+      "options": [
+        "Một `Future<R>` chứa kết quả tính toán từ Isolate nền, có thể chờ bằng `await`",
+        "Một `Widget` để gắn trực tiếp vào `Scaffold.body`",
+        "Một `GlobalKey`",
+        "Luôn trả về `null`"
+      ],
+      "answer": 0,
+      "explain": "`compute<M, R>(callback, message)` trả về `Future<R>`, giúp mã gọi dùng `await compute(...)` gọn gàng như bất kỳ tác vụ bất đồng bộ nào.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_13",
+      "cat": "c11",
+      "question": "Trong kiến trúc **MVVM** của Flutter, vai trò chính của tầng **Model** là gì?",
+      "options": [
+        "Biểu diễn cấu trúc dữ liệu nghiệp vụ và logic chuyển đổi dữ liệu (như parse JSON với `fromJson` / `toJson`)",
+        "Vẽ các widget `Scaffold`, `AppBar`, `ListView` lên màn hình",
+        "Bắt sự kiện chạm nút của người dùng",
+        "Điều hướng chuyển giữa các trang"
+      ],
+      "answer": 0,
+      "explain": "Model là lớp dữ liệu thuần Dart (ví dụ `Product`, `User`) cùng các phương thức ánh xạ dữ liệu như `fromJson` / `toJson`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_14",
+      "cat": "c11",
+      "question": "Trong mô hình **MVVM**, tầng **View** (các widget giao diện) nên đảm nhiệm trách nhiệm nào?",
+      "options": [
+        "Hiển thị dữ liệu theo trạng thái từ ViewModel và chuyển tiếp tương tác người dùng cho ViewModel xử lý",
+        "Gọi trực tiếp REST API bằng `http.get()` và tự parse JSON ngay trong hàm `build()`",
+        "Lưu trữ toàn bộ quy tắc nghiệp vụ phức tạp và truy vấn cơ sở dữ liệu",
+        "Tự tạo lớp `Model` mới thay cho ViewModel"
+      ],
+      "answer": 0,
+      "explain": "View chỉ lo hiển thị UI và gửi hành động người dùng sang ViewModel — giữ tầng giao diện mỏng, gọn và dễ bảo trì.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_15",
+      "cat": "c11",
+      "question": "Trong mô hình **MVVM**, tầng **ViewModel** đảm nhận vai trò gì?",
+      "options": [
+        "Chứa logic nghiệp vụ, quản lý trạng thái màn hình (loading, dữ liệu, lỗi), gọi tầng Service lấy dữ liệu và thông báo cập nhật cho View",
+        "Chỉ định nghĩa bảng màu và font chữ của `ThemeData`",
+        "Chỉ chứa các widget `Row`, `Column`, `Container`",
+        "Thay thế hoàn toàn lớp `Model`"
+      ],
+      "answer": 0,
+      "explain": "ViewModel đóng vai trò cầu nối giữa Model/Service và View: xử lý nghiệp vụ, giữ state màn hình và phát thông báo cập nhật (thường qua `ChangeNotifier`).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_16",
+      "cat": "c11",
+      "question": "Trình tự nào mô tả đúng **Luồng dữ liệu một chiều (Unidirectional Data Flow)** trong kiến trúc MVVM?",
+      "options": [
+        "Người dùng tương tác (View) → ViewModel xử lý logic & cập nhật state → View tự động cập nhật giao diện theo state mới",
+        "View tự sửa dữ liệu trên máy chủ → Model vẽ lại màn hình → ViewModel chỉ đứng xem",
+        "Model bắt sự kiện bấm nút → View gọi API → ViewModel bị bỏ qua",
+        "Dữ liệu chạy ngẫu nhiên hai chiều không theo trình tự"
+      ],
+      "answer": 0,
+      "explain": "Unidirectional Data Flow: User Action (View) → ViewModel xử lý & đổi State → View phản ánh State mới.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_17",
+      "cat": "c11",
+      "question": "Tại sao cần **tách biệt tầng Dịch vụ Mạng (Network Service)** dùng `http`/`dio` thành lớp độc lập không phụ thuộc vào widget?",
+      "options": [
+        "Để đóng gói logic gọi REST API tập trung, dễ tái sử dụng cho nhiều ViewModel, dễ thay thế thư viện và dễ viết kiểm thử (mock/test)",
+        "Vì thư viện `http`/`dio` không thể chạy nếu gọi từ bên ngoài widget",
+        "Để bắt buộc mọi màn hình phải truyền `BuildContext` vào lớp gọi API",
+        "Để bỏ qua việc xử lý lỗi mạng"
+      ],
+      "answer": 0,
+      "explain": "Network Service độc lập (không nhận `BuildContext` hay widget) giúp tách rõ tầng dữ liệu khỏi UI, dễ bảo trì và kiểm thử.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_18",
+      "cat": "c11",
+      "question": "Cơ chế phổ biến và nhẹ nhàng nhất trong Flutter để **liên kết View với ViewModel** (kế thừa `ChangeNotifier`) mà không cần phụ thuộc phức tạp là gì?",
+      "options": [
+        "Dùng **`ListenableBuilder`** (tích hợp sẵn trong Flutter) hoặc **`Provider`** cơ bản (`ChangeNotifierProvider` / `Consumer` / `context.watch`)",
+        "Dùng vòng lặp `Timer` gọi `setState()` mỗi 10 mili-giây",
+        "Dùng `SingleChildScrollView`",
+        "Dùng `GlobalKey<FormState>`"
+      ],
+      "answer": 0,
+      "explain": "ViewModel kế thừa `ChangeNotifier` có thể liên kết rất gọn với View bằng `ListenableBuilder` có sẵn của Flutter hoặc `Provider` cơ bản.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_19",
+      "cat": "c11",
+      "question": "Trong ViewModel thực hiện tải danh sách từ Network Service, 3 trạng thái giao diện cơ bản nào nên được quản lý rõ ràng để View hiển thị?",
+      "options": [
+        "Đang tải (Loading), Thành công có dữ liệu (Success) và Có lỗi (Error)",
+        "Chỉ cần trạng thái Thành công, bỏ qua lỗi mạng",
+        "Chỉ cần trạng thái Đang tải",
+        "Trạng thái `Padding`, `Margin` và `Border`"
+      ],
+      "answer": 0,
+      "explain": "Quản lý rõ Loading / Success / Error trong ViewModel giúp View luôn phản hồi rõ ràng (vòng chờ, dữ liệu, hoặc thông báo lỗi kèm nút thử lại).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_20",
+      "cat": "c11",
+      "question": "Khi ViewModel kế thừa `ChangeNotifier` cập nhật xong biến `isLoading = false` và `items = data`, ViewModel cần gọi lệnh nào để `ListenableBuilder` / `Provider` cập nhật View?",
+      "options": [
+        "`notifyListeners();`",
+        "`Navigator.pop();`",
+        "`compute();`",
+        "`stream.close();`"
+      ],
+      "answer": 0,
+      "explain": "Gọi `notifyListeners()` là tín hiệu chuẩn của `ChangeNotifier` giúp `ListenableBuilder` hoặc `Provider` dựng lại phần View liên quan.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m1",
+      "cat": "c11",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **lập trình bất đồng bộ với `Future` & `Stream` trong Flutter**?",
+      "options": [
+        "`Future` và `async`/`await` dùng để xử lý tác vụ chờ một lần như gọi API",
+        "`StreamController` dùng để phát chuỗi sự kiện/dữ liệu liên tục vào `Stream`",
+        "`StreamBuilder` lắng nghe `Stream` và tự động cập nhật giao diện theo `AsyncSnapshot`",
+        "Không cần đóng `StreamController` hay hủy `StreamSubscription` khi màn hình bị đóng"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explain": "`FutureBuilder` và `StreamBuilder` đều dựa trên `AsyncSnapshot` để cập nhật UI phản ứng theo Future (1 lần) hoặc Stream (nhiều lần). Chúng chạy trên Event Loop chính chứ không tự tạo Isolate.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "Luôn phải `cancel()` subscription và `close()` `StreamController` trong `dispose()` để tránh rò rỉ bộ nhớ.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     },
     {
-      "id": "c11_fl_m4",
-      "cat": "c10",
-      "question": "Trong kiến trúc 4 tầng MVVM (`Model - Service - ViewModel - View`) của ứng dụng Flutter, những khẳng định nào sau đây ĐÚNG?",
+      "id": "fl4_m2",
+      "cat": "c11",
+      "question": "Những hành động **dọn dẹp tài nguyên** nào nên thực hiện trong phương thức `dispose()` để tránh rò rỉ bộ nhớ (memory leak)?",
       "options": [
-        "Tầng **Model** chứa cấu trúc thực thể dữ liệu thuần túy (`fromJson` / `toJson`)",
-        "Tầng **Service** giao tiếp với nguồn dữ liệu bên ngoài (API, Database, Cache) và xử lý lỗi tập trung",
-        "Tầng **ViewModel** kế thừa `ChangeNotifier`, quản lý trạng thái (Loading, Success, Error) và logic nghiệp vụ",
-        "Tầng **View** chỉ hiển thị UI từ ViewModel và chuyển tiếp hành động người dùng, tuân theo luồng dữ liệu một chiều"
+        "Gọi `subscription.cancel()` với các `StreamSubscription` đang lắng nghe thủ công",
+        "Gọi `controller.close()` với các `StreamController` do widget sở hữu",
+        "Gọi `.dispose()` với các controller như `TextEditingController`, `AnimationController`, `FocusNode`",
+        "Gọi `setState()` liên tục trong `dispose()`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Không bao giờ gọi `setState()` trong `dispose()`; ba hành động đầu là các bước dọn dẹp quan trọng chống memory leak.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m3",
+      "cat": "c11",
+      "question": "Những phát biểu nào sau đây ĐÚNG về **UI Jank/Freeze và hàm `compute()` (Isolate)** trong Flutter?",
+      "options": [
+        "Chạy tính toán nặng trực tiếp trên Main Thread sẽ làm nghẽn khung hình gây giật (UI Jank) hoặc đơ (Freeze)",
+        "Hàm `compute()` giúp đẩy tác vụ tính toán nặng chạy trên một Isolate nền độc lập mà không làm đơ giao diện",
+        "Kết quả từ `compute()` được trả về dưới dạng `Future` để giao diện chờ bằng `await`",
+        "Mọi tác vụ đơn giản như tăng `counter++` đều nên chạy bằng `compute()`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`compute()` chỉ dùng cho tác vụ tính toán nặng (parse JSON lớn, xử lý ảnh/dữ liệu phức tạp), không cần cho thao tác cực nhẹ.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m4",
+      "cat": "c11",
+      "question": "Trong kiến trúc **MVVM** của Flutter, những phân công trách nhiệm nào sau đây là CHÍNH XÁC?",
+      "options": [
+        "**Model:** định nghĩa cấu trúc dữ liệu nghiệp vụ và parse JSON (`fromJson`/`toJson`)",
+        "**View:** hiển thị giao diện và chuyển tiếp thao tác người dùng cho ViewModel",
+        "**ViewModel:** chứa logic nghiệp vụ, quản lý trạng thái màn hình và điều phối gọi dữ liệu",
+        "**Model:** trực tiếp dựng `Scaffold` và `AppBar` của màn hình"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Model chỉ chứa dữ liệu và parse JSON, hoàn toàn không dính dáng đến widget giao diện.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m5",
+      "cat": "c11",
+      "question": "Những đặc điểm nào sau đây ĐÚNG với **Luồng dữ liệu một chiều (Unidirectional Data Flow)** trong MVVM?",
+      "options": [
+        "Người dùng tương tác trên View và kích hoạt hành động của ViewModel",
+        "ViewModel xử lý nghiệp vụ, cập nhật trạng thái và phát thông báo thay đổi",
+        "View lắng nghe trạng thái từ ViewModel để tự động cập nhật giao diện",
+        "View tự ý sửa ngầm dữ liệu nội bộ của Network Service mà không qua ViewModel"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Luồng một chiều đi theo vòng khép kín rõ ràng: View (tương tác) → ViewModel (xử lý & đổi state) → View (cập nhật UI).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m6",
+      "cat": "c11",
+      "question": "Những lợi ích nào có được khi **tách biệt tầng Network Service (`http`/`dio`)** độc lập khỏi widget?",
+      "options": [
+        "Đóng gói logic gọi REST API ở một nơi duy nhất, không lặp mã gọi mạng trong nhiều widget",
+        "Không phụ thuộc vào widget hay `BuildContext`, dễ tái sử dụng cho nhiều ViewModel",
+        "Dễ dàng thay thế mock service khi viết kiểm thử (unit test) cho ViewModel",
+        "Giúp ứng dụng tự động hoạt động mà không cần kết nối Internet"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Tách tầng Network Service giúp tái sử dụng, bảo trì dễ dàng và kiểm thử ViewModel độc lập.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m7",
+      "cat": "c11",
+      "question": "Những công cụ nào sau đây phù hợp để **liên kết View với ViewModel** kế thừa `ChangeNotifier`?",
+      "options": [
+        "`ListenableBuilder` (widget tích hợp sẵn trong Flutter)",
+        "`ChangeNotifierProvider` kết hợp `Consumer` hoặc `context.watch` (từ gói `provider`)",
+        "Truyền hàm hành động của ViewModel cho nút bấm (qua `viewModel.loadData()` hoặc `context.read<VM>().loadData()`)",
+        "`GridView.count` (tự động lắng nghe mọi `ChangeNotifier`)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "`ListenableBuilder` và `Provider` cơ bản (`ChangeNotifierProvider`, `Consumer`, `context.watch`/`read`) đều liên kết rất gọn View với `ChangeNotifier` ViewModel.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m8",
+      "cat": "c11",
+      "question": "Khi sử dụng **`StreamBuilder`** trong Flutter, những trạng thái nào của `snapshot` thường cần kiểm tra trong hàm `builder`?",
+      "options": [
+        "`snapshot.connectionState == ConnectionState.waiting` để hiển thị trạng thái đang chờ dữ liệu đầu tiên",
+        "`snapshot.hasError` để hiển thị thông báo lỗi thân thiện khi luồng gặp sự cố",
+        "`snapshot.hasData` để lấy `snapshot.data` và hiển thị nội dung lên giao diện",
+        "`snapshot.isAnimationFinished` để hủy `Navigator`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Ba kiểm tra chuẩn trên `AsyncSnapshot` gồm `connectionState`, `hasError` và `hasData`.",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m9",
+      "cat": "c11",
+      "question": "Khi nào nên dùng **`Future` (`async`/`await`)**, khi nào dùng **`Stream` (`StreamBuilder`)**, và khi nào dùng **`compute()` (Isolate)**?",
+      "options": [
+        "`Future` (`async`/`await`): tác vụ bất đồng bộ trả về **một kết quả duy nhất** (vd gọi 1 API lấy chi tiết sản phẩm)",
+        "`Stream` (`StreamBuilder`): luồng dữ liệu phát ra **liên tục theo thời gian** (vd bộ đếm thời gian, tin nhắn realtime, trạng thái kết nối)",
+        "`compute()` (Isolate): tác vụ **tính toán CPU nặng** có nguy cơ gây giật/đơ Main Thread",
+        "`StreamBuilder`: dùng để thay thế mọi nút bấm `ElevatedButton`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Chọn đúng công cụ: `Future` (1 kết quả chờ I/O), `Stream` (nhiều sự kiện liên tục), `compute()` (tác vụ CPU nặng tránh đơ UI).",
+      "trap": "",
+      "difficulty": "medium",
+      "theory": true,
+      "syntax": false
+    },
+    {
+      "id": "fl4_m10",
+      "cat": "c11",
+      "question": "Khi xây dựng một tính năng tải danh sách bài viết theo chuẩn **MVVM** trong Flutter, bộ thành phần nào phối hợp đúng vai trò?",
+      "options": [
+        "`PostModel` chứa thuộc tính bài viết và `factory PostModel.fromJson(Map<String, dynamic> json)`",
+        "`PostApiService` dùng `http`/`dio` để gọi REST API lấy danh sách JSON",
+        "`PostViewModel extends ChangeNotifier` gọi `PostApiService`, quản lý `isLoading`/`posts`/`error` và gọi `notifyListeners()`",
+        "`PostListView` lắng nghe `PostViewModel` (qua `ListenableBuilder` hoặc `Provider`) để hiển thị danh sách"
       ],
       "answer": [
         0,
@@ -5800,30 +6282,9 @@ const APP_DATA = {
         2,
         3
       ],
-      "explain": "Tất cả 4 tầng trên phân tách trách nhiệm rõ ràng (Separation of Concerns), giúp mã nguồn sạch, dễ bảo trì và dễ viết Unit Test.",
-      "trap": false,
-      "difficulty": "easy",
-      "theory": true,
-      "syntax": false
-    },
-    {
-      "id": "c11_fl_m5",
-      "cat": "c10",
-      "question": "Để phòng tránh rò rỉ bộ nhớ (Memory Leak) và lỗi `setState() called after dispose()` trong Flutter, lập trình viên cần thực hiện những nguyên tắc nào?",
-      "options": [
-        "Giải phóng `TextEditingController`, `AnimationController`, `FocusNode`, `Timer` và `StreamSubscription` trong hàm `dispose()`",
-        "Đóng `StreamController` bằng phương thức `close()` khi Widget hoặc ViewModel bị hủy",
-        "Kiểm tra `if (mounted)` trước khi gọi `setState()` sau khi một lệnh `await` kết thúc",
-        "Đặt lệnh gọi API `Future` trực tiếp bên trong hàm `build()` để Flutter tự dọn dẹp"
-      ],
-      "answer": [
-        0,
-        1,
-        2
-      ],
-      "explain": "Luôn dọn dẹp controller/subscription ở `dispose()` và kiểm tra `mounted` sau `await`. Không gọi trực tiếp API tạo `Future` mới trong `build()` vì sẽ gây gọi lại API lặp đi lặp lại mỗi lần rebuild.",
-      "trap": false,
-      "difficulty": "easy",
+      "explain": "Cả 4 thành phần phối hợp chuẩn xác theo kiến trúc MVVM tách biệt tầng dịch vụ mạng trong Flutter.",
+      "trap": "",
+      "difficulty": "medium",
       "theory": true,
       "syntax": false
     }
